@@ -1,32 +1,32 @@
 {
  "review": {
-  "time": "2026-11-21T09:38:05.171308-06:00",
+  "time": "2026-11-28T09:39:44.849880-06:00",
   "cards": [
    {
     "style": "short",
-    "wins": 46,
-    "losses": 102,
-    "n": 149,
-    "rate": 0.3087248322147651,
-    "dollars": -539.1302855118462,
-    "open": 1
+    "wins": 64,
+    "losses": 127,
+    "n": 193,
+    "rate": 0.3316062176165803,
+    "dollars": -30.5937559708305,
+    "open": 7
    },
    {
     "style": "swing",
-    "wins": 93,
-    "losses": 139,
-    "n": 232,
-    "rate": 0.40086206896551724,
-    "dollars": 2350.0,
-    "open": 23
+    "wins": 96,
+    "losses": 180,
+    "n": 280,
+    "rate": 0.34285714285714286,
+    "dollars": 770.4969351269986,
+    "open": 75
    },
    {
     "style": "lottery",
-    "wins": 23,
-    "losses": 17,
-    "n": 40,
-    "rate": 0.575,
-    "dollars": 600.0,
+    "wins": 44,
+    "losses": 46,
+    "n": 90,
+    "rate": 0.4888888888888889,
+    "dollars": -52.272813970392384,
     "open": 0,
     "lotto": true
    }
@@ -65,7 +65,7 @@
     "strike": 96.0,
     "expiry": "2026-11-27",
     "peak": 13.461539341853214,
-    "now": 12.870192307692308,
+    "now": 5.076922783484825,
     "style": "swing"
    },
    {
@@ -78,12 +78,12 @@
     "style": "short"
    },
    {
-    "ticker": "NKE",
+    "ticker": "AMZN",
     "side": "put",
-    "strike": 35.5,
-    "expiry": "2026-11-20",
-    "peak": 12.050003051757812,
-    "now": 11.900009155273438,
+    "strike": 242.5,
+    "expiry": "2026-11-25",
+    "peak": 12.624986012776693,
+    "now": -1.0,
     "style": "lotto"
    }
   ],
@@ -91,38 +91,38 @@
    {
     "group": "defensive",
     "side": "call",
-    "wins": 4,
-    "n": 23
+    "wins": 5,
+    "n": 31
    },
    {
     "group": "defensive",
     "side": "put",
     "wins": 1,
-    "n": 7
-   },
-   {
-    "group": "other",
-    "side": "call",
-    "wins": 3,
-    "n": 72
-   },
-   {
-    "group": "other",
-    "side": "put",
-    "wins": 53,
-    "n": 70
-   },
-   {
-    "group": "tech",
-    "side": "call",
-    "wins": 3,
-    "n": 24
-   },
-   {
-    "group": "tech",
-    "side": "put",
-    "wins": 10,
     "n": 15
+   },
+   {
+    "group": "other",
+    "side": "call",
+    "wins": 19,
+    "n": 108
+   },
+   {
+    "group": "other",
+    "side": "put",
+    "wins": 69,
+    "n": 128
+   },
+   {
+    "group": "tech",
+    "side": "call",
+    "wins": 11,
+    "n": 48
+   },
+   {
+    "group": "tech",
+    "side": "put",
+    "wins": 12,
+    "n": 22
    }
   ]
  },
@@ -970,16 +970,16 @@
   }
  },
  "futures_review": {
-  "time": "2026-11-21T09:38:05.171308-06:00",
+  "time": "2026-11-28T09:39:44.849880-06:00",
   "stats": [
    {
     "name": "ALL",
-    "logged": 10,
+    "logged": 12,
     "filled": 4,
     "wins": 2,
     "losses": 1,
     "timed": 1,
-    "nofill": 6,
+    "nofill": 8,
     "open": 0,
     "total_r": 4.203888888888889,
     "avg_r": 1.0509722222222222,
@@ -987,12 +987,12 @@
    },
    {
     "name": "MES",
-    "logged": 6,
+    "logged": 7,
     "filled": 3,
     "wins": 1,
     "losses": 1,
     "timed": 1,
-    "nofill": 3,
+    "nofill": 4,
     "open": 0,
     "total_r": 2.205,
     "avg_r": 0.735,
@@ -1013,12 +1013,12 @@
    },
    {
     "name": "MNQ",
-    "logged": 2,
+    "logged": 3,
     "filled": 1,
     "wins": 1,
     "losses": 0,
     "timed": 0,
-    "nofill": 1,
+    "nofill": 2,
     "open": 0,
     "total_r": 1.998888888888889,
     "avg_r": 1.998888888888889,
@@ -1026,6 +1026,24 @@
    }
   ],
   "recent": [
+   {
+    "contract": "MNQ",
+    "tf": "15m",
+    "dir": -1,
+    "time": "2026-11-24T21:00:09.432612-06:00",
+    "entry": 26142.25,
+    "grade": "NO FILL",
+    "result_r": 0.0
+   },
+   {
+    "contract": "MES",
+    "tf": "15m",
+    "dir": -1,
+    "time": "2026-11-24T21:00:09.432612-06:00",
+    "entry": 7189.75,
+    "grade": "NO FILL",
+    "result_r": 0.0
+   },
    {
     "contract": "MES",
     "tf": "15m",
