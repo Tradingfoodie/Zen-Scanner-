@@ -1,18 +1,15 @@
 # Zen Futures (Asia session)
 
-**asia mid** · Mon 11/30 09:41 PM Central
+**asia open** · Tue 12/01 05:45 PM Central
 
 ```
-===== FUTURES · ASIA ASIA MID · Mon 11/30 09:41 PM Central =====
-1. MNQ 15m LONG  retest   entry 27,198.75  stop 27,086.00  target 27,424.00  R 2.0  risk $226/micro ($2,255 full)
-   15m trend UP
+===== FUTURES · ASIA ASIA OPEN · Tue 12/01 05:45 PM Central =====
+No box breakouts retesting right now.
 
 Key levels (15-min bars, Central):
-  MES now 7,374.75 | Prior day high 7,383.75  Prior day low 7,310.50  NY high 7,383.75  NY low 7,314.50  NY close 7,346.25  Overnight high 7,384.25  Overnight low 7,342.25
-  MNQ now 27,226.25 | Prior day high 27,239.50  Prior day low 26,782.75  NY high 27,239.50  NY low 26,892.75  NY close 27,083.75  Overnight high 27,317.50  Overnight low 27,036.75
-  MGC now 3,644.7 | Prior day high 3,731.3  Prior day low 3,634.6  NY high 3,686.9  NY low 3,639.4  NY close 3,651.6  Overnight high 3,661.4  Overnight low 3,613.1
-
-Phone alert sent for 1 new setup(s).
+  MES now 7,412.00 | Prior day high 7,428.25  Prior day low 7,342.25  NY high 7,428.25  NY low 7,359.25  NY close 7,418.00  Overnight high 7,414.00  Overnight low 7,403.00
+  MNQ now 27,524.50 | Prior day high 27,613.25  Prior day low 27,036.75  NY high 27,613.25  NY low 27,140.50  NY close 27,572.25  Overnight high 27,536.25  Overnight low 27,448.25
+  MGC now 3,627.1 | Prior day high 3,704.2  Prior day low 3,613.1  NY high 3,679.3  NY low 3,620.4  NY close 3,634.7  Overnight high 3,635.0  Overnight low 3,625.3
 ```
 
 Entry = broken box edge, stop = box 50%, target = next box. Research tool, not financial advice.
