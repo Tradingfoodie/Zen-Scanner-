@@ -104,16 +104,24 @@ MAX_SPREAD_PCT = 0.20  # skip contracts with (ask - bid) / mid above 20%
 REQUIRE_BOX = False    # True = only list/log picks with a clean box breakout/retest (B tag)
 SKIP_WARNINGS = True   # never list picks carrying a WARNING (! tag)
 BREAK_MARGIN_ATR = 0.15  # Box Watch: price must clear the edge by this many ATRs to count as breaking
-SCANNER_VERSION = "v32"  # written to the log so the review can tell versions apart
+SCANNER_VERSION = "v33"  # written to the log so the review can tell versions apart
+# v33 (Potter tweaks): strike picked by its payoff at the box target (empty space),
+#   cheap-IV bonus (option IV vs the stock's own 20-day realized volatility),
+#   high-beta bonus (vs SPY), and a box break closed YESTERDAY now counts as a setup.
 
 WEIGHTS = {  # max points per signal; total = 100
-    "unusual_flow": 25,   # near-the-money volume vs open interest
-    "catalyst": 15,       # earnings before the option expires
-    "cheap_ntm": 20,      # payoff if the stock makes a normal-sized move
+    "unusual_flow": 20,   # near-the-money volume vs open interest
+    "catalyst": 10,       # earnings before the option expires (earnings also make options pricier)
+    "cheap_ntm": 15,      # payoff if the stock makes a normal-sized move
     "momentum": 15,       # trend + relative volume in the trade's direction
     "squeeze": 10,        # Bollinger width near its 6-month low
     "box": 15,            # broke out of a consolidation box and is retesting the edge
+    "cheap_iv": 8,        # option IV low vs the stock's realized volatility (quiet = cheap contracts)
+    "beta": 7,            # high-beta stock: moves more than the market, so options can pay
 }
+IV_HV_CHEAP, IV_HV_RICH = 0.9, 1.5   # IV/HV at or below 0.9 = full points, 1.5+ = none
+BETA_LOW, BETA_HIGH = 0.8, 1.6       # beta at or below 0.8 = no points, 1.6+ = full
+SPY_RET = None                       # SPY daily returns, loaded once per scan for beta
 
 
 def nz(x):
@@ -144,8 +152,23 @@ def stock_signals(hist):
         above = price > ma
         return 1 if (above and ret > 0) else -1 if (not above and ret < 0) else 0
 
+    # Realized volatility (20-day, annualized) to judge whether option IV is cheap.
+    logret = np.log(c / c.shift()).dropna()
+    hv20 = float(logret.iloc[-20:].std() * math.sqrt(252)) if len(logret) >= 20 else 0.0
+    # Beta vs SPY over the last ~6 months (None when SPY data isn't loaded).
+    beta = None
+    try:
+        if SPY_RET is not None:
+            r = c.pct_change().dropna()
+            r.index = pd.to_datetime(r.index).tz_localize(None).normalize()
+            j = pd.concat([r, SPY_RET], axis=1, join="inner").dropna().iloc[-126:]
+            if len(j) >= 60 and j.iloc[:, 1].var() > 0:
+                beta = float(j.iloc[:, 0].cov(j.iloc[:, 1]) / j.iloc[:, 1].var())
+    except Exception:
+        beta = None
+
     return dict(price=price, atr=atr, rel_vol=rel_vol, ret5=ret5, ret20=ret20,
-                squeeze_pct=squeeze_pct,
+                squeeze_pct=squeeze_pct, hv20=hv20, beta=beta,
                 trend_short=trend(sma20.iloc[-1], ret5),
                 trend_swing=trend(sma50.iloc[-1], ret20))
 
@@ -210,7 +233,7 @@ def next_box_target(boxes, d, edge, a):
     return max(cands) if cands else None              # (near edge = its roof, its floor)
 
 
-def box_signal(hist):
+def box_signal(hist, min_age=3):
     """Potter-style box: roof and floor drawn on candle BODIES (wicks may poke through),
     10-40 days long and tight vs ATR. Finds the most recent box that price broke out of
     in the last 3-15 days and says whether price is now retesting the broken edge.
@@ -223,7 +246,8 @@ def box_signal(hist):
     px, a_now = float(c.iloc[-1]), float(atr.iloc[-1])
     if not a_now > 0:
         return None
-    for e in range(3, 16):              # box ended e bars ago (most recent first)
+    for e in range(min_age, 16):        # box ended e bars ago (most recent first);
+                                        # min_age=2: the breakout candle CLOSED yesterday
         for L in (40, 30, 20, 15, 10):  # box length in bars (longest first)
             if e + L + 15 > len(c):
                 continue
@@ -261,7 +285,8 @@ def box_signal(hist):
                 nxt = (min(nb), max(nb))
             state = "failed" if dist < -0.5 else "retest" if dist <= 1.0 else "extended"
             return dict(dir=d, top=top, bot=bot, mid=(top + bot) / 2,
-                        target=target, kind=kind, next_box=nxt, state=state, age=e)
+                        target=target, kind=kind, next_box=nxt, state=state, age=e,
+                        fresh=(e == 2))
     return None
 
 
@@ -372,15 +397,27 @@ def score_side(side, o, s, earn, style, box=None, today=None):
     if aligned:
         tgt = box["target"]
         past = (s["price"] >= tgt) if side == "call" else (s["price"] <= tgt)
+    by_target = False
     if aligned and not past:
         at_tgt = (tgt - liq["strike"]).clip(lower=0) if side == "call" else (liq["strike"] - tgt).clip(lower=0)
         liq = liq.assign(tgt_mult=at_tgt / liq["mid"])
         reach = liq[liq["tgt_mult"] >= 1.0]
         if not reach.empty:
             liq = reach
+            by_target = True
         else:
             reach_note = "target short of strike"
-    pick = liq.sort_values(["vol_oi", "dist"], ascending=[False, True]).iloc[0]
+    if by_target:
+        # Potter: the contract comes from the empty space. Among strikes worth at least
+        # 2x their cost if price reaches the next box (your +100% exit), take the one
+        # closest to the price (most likely to pay). If none reach 2x, take the best multiple.
+        dbl = liq[liq["tgt_mult"] >= 2.0]
+        if not dbl.empty:
+            pick = dbl.sort_values(["dist", "vol_oi"], ascending=[True, False]).iloc[0]
+        else:
+            pick = liq.sort_values(["tgt_mult", "vol_oi"], ascending=[False, False]).iloc[0]
+    else:
+        pick = liq.sort_values(["vol_oi", "dist"], ascending=[False, True]).iloc[0]
 
     pts, why = {}, []
     # 1. Unusual flow
@@ -412,12 +449,34 @@ def score_side(side, o, s, earn, style, box=None, today=None):
     pts["squeeze"] = WEIGHTS["squeeze"] * max(0, (0.5 - s["squeeze_pct"]) / 0.5)
     if s["squeeze_pct"] < 0.25:
         why.append("squeeze")
+    # 7. Cheap IV: when price stops moving, contracts get cheaper (Potter). Compare the
+    #    contract's IV with the stock's own 20-day realized volatility.
+    iv_hv = None
+    if pick["iv"] > 0 and s.get("hv20", 0) > 0:
+        iv_hv = pick["iv"] / s["hv20"]
+        frac = (IV_HV_RICH - iv_hv) / (IV_HV_RICH - IV_HV_CHEAP)
+        pts["cheap_iv"] = WEIGHTS["cheap_iv"] * min(max(frac, 0), 1)
+        if iv_hv <= 1.0:
+            why.append(f"cheap IV {iv_hv:.1f}x HV")
+        elif iv_hv >= IV_HV_RICH:
+            why.append(f"rich IV {iv_hv:.1f}x HV")
+    else:
+        pts["cheap_iv"] = 0
+    # 8. High beta: stocks that move more than the market give options room to pay.
+    beta = s.get("beta")
+    if beta is not None:
+        pts["beta"] = WEIGHTS["beta"] * min(max((beta - BETA_LOW) / (BETA_HIGH - BETA_LOW), 0), 1)
+        if beta >= 1.3:
+            why.append(f"beta {beta:.1f}")
+    else:
+        pts["beta"] = 0
     # 6. Box breakout in the trade's direction: retest = full points, extended = partial
     box_state = ""
     if aligned:
         box_state = box["state"]
         pts["box"] = WEIGHTS["box"] * (1.0 if box_state == "retest" else 0.4)
-        why.append(f"box {box_state} {box['bot']:.2f}-{box['top']:.2f}")
+        fresh = " (broke yesterday)" if box.get("fresh") else ""
+        why.append(f"box {box_state}{fresh} {box['bot']:.2f}-{box['top']:.2f}")
         if box.get("next_box"):
             nb_lo, nb_hi = box["next_box"]
             why.append(f"next box {nb_lo:.2f}-{nb_hi:.2f}")
@@ -431,7 +490,7 @@ def score_side(side, o, s, earn, style, box=None, today=None):
             pts["box"] *= 0.5           # chart agrees, but no affordable strike reaches the target
             why.append(f"WARNING: {reach_note}")
         else:
-            why.append(f"worth {pick['tgt_mult']:.1f}x cost at target")
+            why.append(f"strike set by target; worth {pick['tgt_mult']:.1f}x cost at target")
     elif box and box["dir"] == -want and box["state"] in ("retest", "extended"):
         box_state = "against"   # fresh breakout the OTHER way: this pick fights the chart
         pts["box"] = -WEIGHTS["box"]
@@ -449,6 +508,9 @@ def score_side(side, o, s, earn, style, box=None, today=None):
                 expiry=pick["expiry"], dte=int(pick["dte"]), mid=round(pick["mid"], 2),
                 opt_vol=int(pick["volume"]), vol_oi=round(pick["vol_oi"], 1),
                 iv=round(pick["iv"], 2), contract=pick["contract"], why="; ".join(why),
+                hv20=round(s.get("hv20", 0), 2),
+                iv_hv=round(iv_hv, 2) if iv_hv is not None else None,
+                beta=round(beta, 2) if beta is not None else None,
                 **{f"pts_{k}": round(v, 1) for k, v in pts.items()})
 
 
@@ -458,7 +520,7 @@ def scan_ticker(sym, today, styles):
     if len(hist) < 60:
         return [], None
     s = stock_signals(hist)
-    box = box_signal(hist)
+    box = box_signal(hist, min_age=2)   # stocks: count a break that closed yesterday
     earn = next_earnings(tk, today)
     cur = current_box(hist)
     watch = dict(ticker=sym, earn=earn, **cur) if cur else None
@@ -662,6 +724,13 @@ def run_scan(tickers, today, styles=("swing", "short", "lotto")):
     except Exception:
         pass
     print(f"Scanning {len(tickers)} tickers... (3-6 min)", flush=True)
+    global SPY_RET
+    try:                                # SPY returns for beta; a failure just means no beta points
+        spy = yf.Ticker("SPY").history(period="1y", interval="1d", auto_adjust=False)["Close"]
+        SPY_RET = spy.pct_change().dropna()
+        SPY_RET.index = pd.to_datetime(SPY_RET.index).tz_localize(None).normalize()
+    except Exception:
+        SPY_RET = None
     for i, sym in enumerate(tickers, 1):
         try:
             picks, watch = scan_ticker(sym, today, styles)
