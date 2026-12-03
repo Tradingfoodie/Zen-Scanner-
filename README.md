@@ -1,6 +1,6 @@
 # Zen Scanner
 
-**Scan 2026-12-02** · Wed 12/02 12:23 PM Central
+**Scan 2026-12-03** · Thu 12/03 12:27 PM Central
 
 ```
 Scanning 83 tickers... (3-6 min)
@@ -13,41 +13,39 @@ Scanning 83 tickers... (3-6 min)
   70/83 done
   80/83 done
 
-===== TODAY'S PICKS Wed 12/02 =====
+===== TODAY'S PICKS Thu 12/03 =====
 #  TICKER  STRIKE   EXP   COST SC
-1  CCL   C 30     12/24  $108 53w E
-2  VZ    C 48     12/04   $16 52L B
-3  VZ    C 47     12/24  $136 52w B
-4  VZ    C 47.5   12/11   $72 51s B
-5  F     P 11.5   12/04    $6 47L F
-6  CVS   C 86     12/04    $6 47L F
-7  RIOT  P 20     12/04   $42 46L F
-8  QQQ   C 678    12/03   $48 45L F
+1  INTC  P 61     12/04   $48 60L F
+2  SMCI  P 26     12/04   $48 51L F
+3  QQQ   C 694    12/07   $20 50L F
+4  CCL   C 32     12/24   $42 50w E
+5  AAPL  C 352.5  12/04   $24 48L F
+6  AMZN  C 267.5  12/04   $36 47L F
+7  F     P 11     12/11   $16 47s 
+8  CRM   P 160    12/24  $128 47w 
 s=short w=swing L=lottery | B=box E=earnings
 F=strong flow | !=warning, skip
 
-BREAKING BOXES (wait for punchback)
-   SBUX  ↑ edge 110.12 | now 111.61
-
 IN A BOX (set two alerts)
-   AVGO  ↑376.51 ↓331.75
    INTC  ↑62.54 ↓56.91
-   LLY   ↑1453.75 ↓1399.43
-   JNJ   ↑272.40 ↓265.81
+   PYPL  ↑60.44 ↓56.86
+   LLY   ↑1399.43 ↓1345.11
+   NVO   ↑42.45 ↓40.01
+   SBUX  ↑110.12 ↓106.62
 
 (Full cards hidden. Set SHOW_DETAILS = True
  in the settings to see them.)
 Saved to your pick log.
 
 SECTOR FLOW (5 days vs SPY)
+   tech     +4.1%
    indust   +3.0%
-   comm     +3.0%
-   energy   +2.5%
-   tech     +1.8%
-   discr    +0.3%
-   fin      -0.7%
-   staples  -3.1%
-   health   -3.7%
+   energy   +0.7%
+   comm     +0.1%
+   discr    -0.1%
+   fin      -3.2%
+   staples  -3.9%
+   health   -4.0%
 ```
 
 [Latest weekend review](REVIEW.md) · [Futures](FUTURES.md) · Research tool, not financial advice.
