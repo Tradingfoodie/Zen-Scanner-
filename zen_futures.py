@@ -198,6 +198,25 @@ def key_levels(df):
     tonight = df[(sid == cur) & ~rth_mask & ((tm >= dt.time(17, 0)) | (tm < RTH[0]))]
     if len(tonight):
         lv += [("Overnight high", float(tonight["High"].max())), ("Overnight low", float(tonight["Low"].min()))]
+    # Swept or untouched: has the current session (since 5:00 PM CT) traded at/through the
+    # prior Globex day's high/low and the prior overnight's high/low (5 PM - 8:30 AM)?
+    # Tonight's own overnight high/low can't be "swept" by the session that made it.
+    sweeps = []
+    if len(days) >= 2:
+        pmask = sid == days[-2]
+        prev = df[pmask]
+        on = df[pmask & ((tm >= dt.time(17, 0)) | (tm < RTH[0]))]
+        sess = df[sid == cur]
+        s_hi, s_lo = float(sess["High"].max()), float(sess["Low"].min())
+        cand = [("Prior day high", float(prev["High"].max()), 1),
+                ("Prior day low", float(prev["Low"].min()), -1)]
+        if len(on):
+            cand += [("Prior overnight high", float(on["High"].max()), 1),
+                     ("Prior overnight low", float(on["Low"].min()), -1)]
+        for n, v, side in cand:
+            hit = s_hi >= v if side == 1 else s_lo <= v
+            sweeps.append(dict(name=n, value=v, status="SWEPT" if hit else "UNTOUCHED"))
+        lv += [(s["name"], s["value"]) for s in sweeps if s["name"].startswith("Prior overnight")]
     a = float(atr_series(df).iloc[-1])
     above = [(n, v) for n, v in lv if v > px]
     below = [(n, v) for n, v in lv if v < px]
@@ -206,7 +225,28 @@ def key_levels(df):
     return dict(price=px, atr=a, levels=[dict(name=n, value=v) for n, v in lv],
                 above=dict(name=up[0], value=up[1], dist=up[1] - px) if up else None,
                 below=dict(name=dn[0], value=dn[1], dist=px - dn[1]) if dn else None,
-                bars_tonight=len(tonight), time=df.index[-1].isoformat())
+                bars_tonight=len(tonight), time=df.index[-1].isoformat(), sweeps=sweeps,
+                adx=adx_14(df))
+
+
+def adx_14(df, n=14, trending=20.0):
+    """Wilder's ADX(14) on the last bar (15-min bars here). >= 20 = trending, else choppy."""
+    if df is None or len(df) < n * 4:
+        return None
+    h, l, c = df["High"], df["Low"], df["Close"]
+    up, dn = h.diff(), -l.diff()
+    plus = up.where((up > dn) & (up > 0), 0.0)
+    minus = dn.where((dn > up) & (dn > 0), 0.0)
+    tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
+    w = lambda s: s.ewm(alpha=1 / n, adjust=False).mean()
+    atr = w(tr)
+    pdi, mdi = 100 * w(plus) / atr, 100 * w(minus) / atr
+    dx = (100 * (pdi - mdi).abs() / (pdi + mdi)).replace([np.inf, -np.inf], np.nan).fillna(0)
+    v = float(w(dx).iloc[-1])
+    if math.isnan(v):
+        return None
+    return dict(value=round(v, 1), trending=v >= trending,
+                plus_di=round(float(pdi.iloc[-1]), 1), minus_di=round(float(mdi.iloc[-1]), 1))
 
 
 # ---- 15m trend check -------------------------------------------------------------
@@ -390,6 +430,12 @@ def print_levels(levels):
         dec = 1 if name == "MGC" else 2
         parts = "  ".join(f"{l['name']} {l['value']:,.{dec}f}" for l in lv["levels"])
         print(f"  {name} now {lv['price']:,.{dec}f} | {parts}")
+        extra = [f"{s['name']} {s['status']}" for s in lv.get("sweeps") or []]
+        if lv.get("adx"):
+            a = lv["adx"]
+            extra.append(f"ADX(14) 15m {a['value']:.1f} {'Trending' if a['trending'] else 'Choppy'}")
+        if extra:
+            print(f"      {' | '.join(extra)}")
 
 
 def print_futures(setups, watches, now, slot):

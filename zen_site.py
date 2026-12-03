@@ -351,6 +351,25 @@ def candles_svg(ch, lines=(), box=None, w=320, h=150):
     return "".join(out)
 
 
+def adx_html(a):
+    if not a:
+        return ""
+    trend = a.get("trending")
+    lead = "buyers" if a.get("plus_di", 0) >= a.get("minus_di", 0) else "sellers"
+    return (f'<p class="adx">ADX(14) 15m <b>{a["value"]:.1f}</b> '
+            f'<span class="chip {"pos" if trend else "warn"}">{"Trending" if trend else "Choppy"}</span>'
+            f'<span class="sty">{lead} lead (+DI {a.get("plus_di", 0):.0f} / −DI {a.get("minus_di", 0):.0f})</span></p>')
+
+
+def sweeps_html(sweeps, f):
+    if not sweeps:
+        return ""
+    rows = "".join(f'<li><span>{esc(s["name"])}</span><b>{f(s["value"])}</b>'
+                   f'<span class="chip {"warn" if s["status"] == "SWEPT" else "acc"}">{esc(s["status"])}</span></li>'
+                   for s in sweeps)
+    return f'<p class="sub sw-h">THIS SESSION (FROM 5 PM CT)</p><ul class="sw-list">{rows}</ul>'
+
+
 def levels_html(levels):
     if not levels:
         return ""
@@ -376,10 +395,12 @@ def levels_html(levels):
         if lv.get("below"):
             near.append(f'{esc(lv["below"]["name"])} {f(lv["below"]["dist"])} pts below')
         cards.append(f'''<div class="card lv"><div class="b-head"><b>{esc(name)}</b><span class="sty">nearest: {" · ".join(near) or "—"}</span></div>
-          <ul class="lv-list">{"".join(items)}</ul></div>''')
+          {adx_html(lv.get("adx"))}<ul class="lv-list">{"".join(items)}</ul>{sweeps_html(lv.get("sweeps"), f)}</div>''')
     return ('<h3 class="subh">Key levels</h3><div class="grid fut-grid">' + "".join(cards) + '</div>'
             '<p class="note">Prior day = last full Globex day (5 PM–4 PM). NY = 8:30 AM–3:00 PM CT session. '
-            'Overnight = since the 5:00 PM CT reopen (on weekends, Thursday night into Friday). Numbers on the right = distance from price.</p>')
+            'Overnight = since the 5:00 PM CT reopen (on weekends, Thursday night into Friday); prior overnight = the session before\'s 5:00 PM–8:30 AM. '
+            'Numbers on the right = distance from price. SWEPT = this session (since 5:00 PM CT) has traded at or through the level; '
+            'UNTOUCHED = not yet. ADX(14) on 15-min bars: 20 or more = trending, under 20 = choppy.</p>')
 
 
 def futures_html(fu):
@@ -393,9 +414,15 @@ def futures_html(fu):
         dec = 1 if c["contract"] == "MGC" else 2
         f = lambda x: f"{x:,.{dec}f}"
         low_r = '<span class="tag t-warn">R under 1</span>' if c["r"] < 1 else ""
+        risk = abs(c["entry"] - c["stop"])
+        past = (c["price"] - c["entry"]) * c["dir"]
+        chase = risk > 0 and past > 0.5 * risk
+        chase_html = (f'<p class="chase">⚠ CHASING: price is {f(past)} past the entry, more than half the '
+                      f'{f(risk)}-pt stop. Entering here makes the stop {(past + risk) / risk:.1f}× wider. '
+                      f'Wait for {f(c["entry"])} or skip.</p>') if chase else ""
         cards.append(f'''<div class="box-card {tone}"><div class="b-head"><b>{esc(c["contract"])} <span class="sty">{esc(c["tf"])}</span></b>
           <span class="chip {tone}">{"READY" if retest else "WATCH"} · {"LONG" if long_ else "SHORT"}</span></div>
-          <table class="ft"><tr><td>Entry</td><td><b>{f(c["entry"])}</b></td></tr>
+          {chase_html}<table class="ft"><tr><td>Entry</td><td><b>{f(c["entry"])}</b></td></tr>
           <tr><td>Stop</td><td class="neg">{f(c["stop"])}</td></tr>
           <tr><td>Target</td><td class="pos">{f(c["target"])}</td></tr></table>
           {candles_svg(c.get("chart"), [(c["target"], "TARGET", "var(--pos)"), (c["entry"], "ENTRY", "var(--accent)"), (c["stop"], "STOP", "var(--neg)")], (c["top"], c["bot"]))}
@@ -427,6 +454,41 @@ def futures_html(fu):
     return (f'{miss_html}{levels_html(fu.get("levels"))}<h3 class="subh">Setups</h3><div class="grid fut-grid">{"".join(cards)}</div>{watch_html}'
             f'<p class="note">Scan {esc(fmt_time(fu.get("time", "")))} ({esc(fu.get("slot", ""))}) · Entry = broken box edge, '
             f'stop = box 50%, target = next box. 15-min and hourly bars, ~10–15 min delayed.</p>')
+
+
+# ZenFlow backtests from TradingView's strategy tester (static, entered by hand).
+# Market, timeframe, variant, profit factor, win rate, net $, max drawdown $ (None = not given).
+BACKTESTS_MAIN = [("MGC", "15m", 1.41, 0.40, 10049, 3714), ("MNQ", "15m", 1.12, 0.40, 3650, 4779)]
+BACKTESTS_VARIANTS = [
+    ("Skip signals 5–6 PM CT", [("MGC 15m", 1.46), ("MNQ 15m", 1.13)], "a small lift on both"),
+    ("Exit at TP1 instead of TP3", [("MGC 15m", 1.23)], "about half the profit"),
+    ("5-min chart", [("MGC 5m", 1.26), ("MNQ 5m", 1.15)], "gold does better on 15-min; MNQ about the same"),
+    ("Euro (6E)", [("6E 15m", 0.81)], "loses money: don't use on currencies"),
+]
+
+
+def pf_tone(pf):
+    return "pos" if pf >= 1.3 else "warn" if pf >= 1.0 else "neg"
+
+
+def backtests_html():
+    cards = []
+    for m, tf, pf, win, net, dd in BACKTESTS_MAIN:
+        cards.append(f'''<div class="card stat bt"><p class="sub">{m} · {tf} · HELD TO TP3</p>
+          <b class="big {pf_tone(pf)}">{pf:.2f}</b><p>profit factor · {win:.0%} win</p>
+          <p class="pos">+${net:,.0f} net</p><p class="note">max drawdown ${dd:,.0f}</p></div>''')
+    rows = []
+    for name, vals, why in BACKTESTS_VARIANTS:
+        pfs = " ".join(f'<span class="bt-pf"><span class="sty">{esc(k)}</span> <b class="{pf_tone(v)}">{v:.2f}</b></span>'
+                       for k, v in vals)
+        rows.append(f'<li><span class="bt-name">{esc(name)}</span><span class="bt-vals">{pfs}</span>'
+                    f'<span class="note">{esc(why)}</span></li>')
+    return (f'<div class="card bt-banner"><span class="chip warn">BACKTEST · NOT A PROMISE</span> '
+            f'<span class="note">ZenFlow v2.7.5 on TradingView\'s strategy tester, Jun–Nov 2026, 1 contract held to TP3. '
+            f'Past simulated results on six months of data. Live fills, slippage and future markets will differ.</span></div>'
+            f'<div class="grid stat-grid">{"".join(cards)}'
+            f'<div class="card"><h3>Variants (profit factor)</h3><ul class="list bt-list">{"".join(rows)}</ul>'
+            f'<p class="note">Profit factor = gross wins ÷ gross losses. Above 1 made money in the test; under 1 lost.</p></div></div>')
 
 
 def futures_review_html(fr):
@@ -516,6 +578,13 @@ tr:hover td{background:var(--panel2)}
 .empty{color:var(--dim);font-size:13px;padding:14px;border:1px dashed var(--line);border-radius:10px}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11px "Share Tech Mono",monospace;color:var(--dim);letter-spacing:.06em;line-height:1.8}
 .fut-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.subh{font-size:12px;color:var(--dim);margin:18px 0 10px}.chart{width:100%;height:150px;margin:6px 0;display:block}.lv-list{list-style:none;margin-top:6px;font:13px "Share Tech Mono",monospace}.lv-list li{display:grid;grid-template-columns:1fr auto 64px;gap:8px;padding:5px 0;border-bottom:1px solid rgba(28,40,54,.6)}.lv-list em{font-style:normal;color:var(--dim);text-align:right;font-size:11px}.lv-list li.now{color:var(--accent);grid-template-columns:1fr auto;border-bottom:1px solid var(--accent)}.ft{min-width:0;width:100%;margin:8px 0;font-size:14px}.ft td{padding:3px 0;border:0}.ft td:last-child{text-align:right}
+.chip.warn{border-color:rgba(255,204,51,.45)}.chip.acc{color:var(--accent);border-color:rgba(34,211,238,.45)}
+.adx{font:12px "Share Tech Mono",monospace;margin:2px 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.adx .sty{margin-left:0}
+.sw-h{margin-top:12px}.sw-list{list-style:none;margin-top:4px;font:12px "Share Tech Mono",monospace}
+.sw-list li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(28,40,54,.6)}.sw-list .chip{margin:0;min-width:84px;text-align:center}
+.chase{margin:6px 0;padding:7px 9px;border:1px solid rgba(255,204,51,.45);border-radius:8px;background:rgba(255,204,51,.07);color:var(--warn);font-size:12px}
+.bt-banner{padding:11px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bt-banner .note{margin:0}
+.bt-list li{display:grid;grid-template-columns:1fr;gap:2px}.bt-name{font-weight:600}.bt-vals{font-family:"Share Tech Mono",monospace}.bt-pf{margin-right:12px;white-space:nowrap}.bt-list .note{margin:0}
 @media(max-width:520px){.flow-row{grid-template-columns:92px 1fr 52px}}
 """
 
@@ -538,6 +607,8 @@ def render():
 <p class="note">Hourly bars, ~15 min delayed. The April dashboard's three signals, now on real prices. Untested: context, not trade calls.</p></section>
 
 <section><h2>FUTURES · ASIA SESSION</h2>{futures_html(d.get("futures"))}</section>
+
+<section><h2>ZENFLOW BACKTESTS</h2>{backtests_html()}</section>
 
 <section><h2>SECTOR FLOW</h2>{sector_html(scan.get("rs"))}</section>
 
