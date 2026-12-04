@@ -336,7 +336,7 @@ def review_html(rv):
     cards = []
     for c in rv.get("cards", []):
         lotto = c.get("lotto")
-        good = c["rate"] >= (0.5 if lotto else 0.33)
+        good = c["dollars"] >= 0  # colour follows profit/loss at $100/trade
         cards.append(f'''<div class="card stat"><p class="sub">{c["style"].upper()} list</p>
           <b class="big {"pos" if good else "neg"}">{c["rate"]:.0%}</b><p>{"doubled" if lotto else "win rate"} · {c["wins"]}W {c["losses"]}L · {c["open"]} open</p>
           <p class="{"pos" if c["dollars"] >= 0 else "neg"}">{"+" if c["dollars"] >= 0 else "−"}${abs(c["dollars"]):,.0f} at $100/trade</p>
@@ -404,9 +404,16 @@ def adx_html(a):
 def sweeps_html(sweeps, f):
     if not sweeps:
         return ""
-    rows = "".join(f'<li><span>{esc(s["name"])}</span><b>{f(s["value"])}</b>'
+    merged = []
+    for s in sweeps:
+        m = next((m for m in merged if f(m["value"]) == f(s["value"]) and m["status"] == s["status"]), None)
+        if m:
+            m["names"].append(s["name"])
+        else:
+            merged.append(dict(value=s["value"], status=s["status"], names=[s["name"]]))
+    rows = "".join(f'<li><span>{" <i>=</i> ".join(esc(n) for n in s["names"])}</span><b>{f(s["value"])}</b>'
                    f'<span class="chip {"warn" if s["status"] == "SWEPT" else "acc"}">{esc(s["status"])}</span></li>'
-                   for s in sweeps)
+                   for s in merged)
     return f'<p class="sub sw-h">THIS SESSION (FROM 5 PM CT)</p><ul class="sw-list">{rows}</ul>'
 
 
@@ -590,11 +597,17 @@ def futures_review_html(fr):
           <p>{s["wins"]}W {s["losses"]}L {s["timed"]} timed out · {s["filled"]} of {s["logged"]} filled</p>
           <p class="{tone}">{"+" if s["dollars_micro"] >= 0 else "−"}${abs(s["dollars_micro"]):,.0f} at 1 micro each</p>
           <p class="note">avg {s["avg_r"]:+.2f}R per filled trade · {s["open"]} still open</p></div>''')
+    recent = fr.get("recent", [])
+    filled = [r for r in recent if r["grade"] != "NO FILL"]
+    nofill = len(recent) - len(filled)
     rec = "".join(f'<li><b>{esc(r["contract"])}</b> {esc(r["tf"])} {"long" if r["dir"] == 1 else "short"} '
                   f'<span class="{"pos" if r["result_r"] > 0 else "neg" if r["result_r"] < 0 else "note"}">{esc(r["grade"])} {r["result_r"]:+.1f}R</span> '
-                  f'<span class="note">{esc(fmt_time(r["time"]))}</span></li>' for r in fr.get("recent", []))
+                  f'<span class="note">{esc(fmt_time(r["time"]))}</span></li>' for r in filled)
+    rec = rec or '<li class="note">None of the recent setups filled.</li>'
+    nf = (f'<p class="note">+ {nofill} more setup{"s" if nofill != 1 else ""} never reached the entry (no fill).</p>'
+          if nofill else "")
     return (f'<div class="grid stat-grid">{"".join(cards)}</div>'
-            f'<div class="grid two"><div class="card"><h3>Recent setups</h3><ul class="list">{rec}</ul></div></div>'
+            f'<div class="grid two"><div class="card"><h3>Recent setups</h3><ul class="list">{rec}</ul>{nf}</div></div>'
             f'<p class="note">Futures review {esc(fmt_time(fr.get("time", "")))} · stop or target first; '
             f'open at 2:00 AM CT = closed there; a bar touching both counts as the stop.</p>')
 
@@ -664,7 +677,7 @@ tr:hover td{background:var(--panel2)}
 .note{font-size:12px;color:var(--dim);margin-top:6px}
 .empty{color:var(--dim);font-size:13px;padding:14px;border:1px dashed var(--line);border-radius:10px}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11px "Share Tech Mono",monospace;color:var(--dim);letter-spacing:.06em;line-height:1.8}
-.fut-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.subh{font-size:12px;color:var(--dim);margin:18px 0 10px}.chart{width:100%;height:150px;margin:6px 0;display:block}.lv-list{list-style:none;margin-top:6px;font:13px "Share Tech Mono",monospace}.lv-list li{display:grid;grid-template-columns:1fr auto 64px;gap:8px;padding:5px 0;border-bottom:1px solid rgba(28,40,54,.6)}.lv-list em{font-style:normal;color:var(--dim);text-align:right;font-size:11px}.lv-list li.now{color:var(--accent);grid-template-columns:1fr auto;border-bottom:1px solid var(--accent)}.ft{min-width:0;width:100%;margin:8px 0;font-size:14px}.ft td{padding:3px 0;border:0}.ft td:last-child{text-align:right}
+.fut-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}#setups .fut-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.fut-grid>.empty{grid-column:1/-1}.subh{font-size:12px;color:var(--dim);margin:18px 0 10px}.chart{width:100%;height:150px;margin:6px 0;display:block}.lv-list{list-style:none;margin-top:6px;font:13px "Share Tech Mono",monospace}.lv-list li{display:grid;grid-template-columns:1fr auto 64px;gap:8px;padding:5px 0;border-bottom:1px solid rgba(28,40,54,.6)}.lv-list em{font-style:normal;color:var(--dim);text-align:right;font-size:11px}.lv-list li.now{color:var(--accent);grid-template-columns:1fr auto;border-bottom:1px solid var(--accent)}.ft{min-width:0;width:100%;margin:8px 0;font-size:14px}.ft td{padding:3px 0;border:0}.ft td:last-child{text-align:right}
 .chip.warn{border-color:rgba(255,204,51,.45)}.chip.acc{color:var(--accent);border-color:rgba(34,211,238,.45)}
 .adx{font:12px "Share Tech Mono",monospace;margin:2px 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.adx .sty{margin-left:0}
 .sw-h{margin-top:12px}.sw-list{list-style:none;margin-top:4px;font:12px "Share Tech Mono",monospace}
@@ -685,7 +698,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11
 @media(max-width:520px){.flow-row{grid-template-columns:92px 1fr 52px}}
 .age{font:11px "Share Tech Mono",monospace;letter-spacing:.04em;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
 .age.stale{color:var(--warn);border-color:rgba(255,204,51,.5);background:rgba(255,204,51,.07)}.age:empty{display:none}
-.near{margin:-4px 0 6px;margin-left:0}.lv-list i{font-style:normal;color:var(--dim)}.mini{display:none}
+.near{margin:-4px 0 6px;margin-left:0}.lv-list i,.sw-list i{font-style:normal;color:var(--dim)}.mini{display:none}
 @media(max-width:520px){
 .desk-grid{grid-template-columns:1fr 1fr;gap:8px}.desk{padding:11px}.desk header{flex-direction:column;gap:2px}
 .desk h3{font-size:13px}.desk .sub{display:none}.desk .px{text-align:left}.desk .px b{font-size:15px;display:inline;margin-right:6px}
