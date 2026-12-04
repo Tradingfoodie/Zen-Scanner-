@@ -1,4 +1,5 @@
-"""Zen Scanner on GitHub: runs the stock scan on weekdays (~11:30 Central), the futures scan
+"""Zen Scanner on GitHub: runs the stock scan on weekdays (~11:30 Central), ZenFlow signals every
+15 min while futures trade, the futures scan
 every half hour on Asia-session evenings (Sun-Thu 5 PM to midnight Central) and the review on Saturdays,
 then writes README.md / FUTURES.md / REVIEW.md and rebuilds the website (docs/)."""
 import contextlib
@@ -114,6 +115,38 @@ def send_evening_alert():
         zf.ntfy_send(topic, title, body, tags="crescent_moon", priority="high")
     except Exception as e:
         print("evening alert failed:", e)
+
+
+def futures_open():
+    """CME Globex hours (Central): Sun 5 PM to Fri 4 PM, closed 4-5 PM each weekday."""
+    wd, t = now.weekday(), now.time()
+    if wd == 5 or (wd == 6 and t < dt.time(17, 0)) or (wd == 4 and t >= dt.time(16, 0)):
+        return False
+    return not (dt.time(16, 0) <= t < dt.time(17, 0))
+
+
+def zenflow_step(alert=True):
+    """ZenFlow v2.7.5 A+ signals on 15m and 5m (all hours): log, phone alerts, website.
+    The site and report are only rewritten when the log changed, so quiet runs commit nothing."""
+    import zen_zenflow as zz
+    out = capture_safe(zz.run, zf, now, alert)
+    print(out)
+    if zz.LAST.get("changed") or mode == "zenflow":
+        open("ZENFLOW.md", "w").write(f"# ZenFlow signals (bot)\n\n{stamp}\n\n```\n{out.strip()}\n```\n")
+        try:
+            zen_site.update_zenflow(zz, now)
+            zen_site.render()
+        except Exception as e:
+            print("website zenflow update failed:", e)
+    return out
+
+
+if mode == "zenflow":
+    zenflow_step(alert=not manual)
+    sys.exit(0)
+
+if mode != "review" and os.environ.get("ZEN_MODE", "auto").strip().lower() == "auto" and futures_open():
+    zenflow_step()
 
 
 if mode in ("orb-test", "orb-volume"):

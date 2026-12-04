@@ -224,6 +224,34 @@ def pending_setups(log, limit=10):
     return out
 
 
+def update_zenflow(zz, now):
+    """Store the latest ZenFlow run (open trades, recent signals, stats) in data.json."""
+    d = load()
+    log = zz.LAST.get("log")
+    if log is None:
+        return
+    log = log.copy()
+    recs = []
+    for _, r in log.iloc[::-1].head(25).iterrows():
+        recs.append(dict(contract=r["contract"], tf=r["tf"], time=str(r["time"]), dir=int(r["dir"]),
+                         entry=num(r["entry"]), stop=num(r["stop"]), tp1=num(r["tp1"]), tp2=num(r["tp2"]),
+                         tp3=num(r["tp3"]), risk_usd=num(r["risk_usd"], 0), wide=str(r["wide"]) == "True",
+                         adx=num(r["adx"], 0), result=txt(r["result"]), tp=int(num(r["tp"], 0)),
+                         r=num(r["r"]), usd=num(r["usd"])))
+    stats = []
+    closed = log[log["result"].astype(str) != "Open"]
+    for (c, tf), g in closed.groupby(["contract", "tf"]):
+        usd = g["usd"].astype(float)
+        gw, gl = usd[usd > 0].sum(), -usd[usd < 0].sum()
+        asia = g[pd.to_datetime(g["time"], utc=True).dt.tz_convert("America/Chicago").dt.hour >= 17]
+        stats.append(dict(contract=c, tf=tf, n=len(g), wins=int((usd > 0).sum()), net=float(usd.sum()),
+                          pf=float(gw / gl) if gl else None, asia=len(asia),
+                          asia_net=float(asia["usd"].astype(float).sum()),
+                          since=str(g["time"].min())))
+    d["zenflow"] = dict(time=now.isoformat(), recent=recs, stats=stats)
+    save(d)
+
+
 def update_futures_review(zf, now):
     d = load()
     log = zf.LAST_REVIEW
@@ -620,6 +648,53 @@ def pending_html(pending):
             f'<p class="note">Logged but not graded yet. The Saturday review scores them (fill, win, loss).</p></div>')
 
 
+def zenflow_html(zfd):
+    if not zfd or not zfd.get("recent"):
+        return ('<p class="empty">ZenFlow signals appear after the bot\'s first ZenFlow run '
+                '(every 15 minutes while futures trade).</p>')
+    rows = []
+    for r in zfd["recent"]:
+        dec = 1 if r["contract"] == "MGC" else 2
+        f = lambda x: "—" if x is None else f"{x:,.{dec}f}"
+        long_ = r["dir"] == 1
+        res = r["result"]
+        if res == "Open":
+            chip = f'<span class="chip acc">open{" · TP" + str(r["tp"]) if r["tp"] else ""}</span>'
+        else:
+            tone = "pos" if (r["usd"] or 0) > 0 else "neg" if (r["usd"] or 0) < 0 else "neu"
+            chip = (f'<span class="chip {tone}">{esc(res)}</span> <b class="{tone}">{(r["r"] or 0):+.1f}R</b> '
+                    f'<span class="{tone}">{"+" if (r["usd"] or 0) >= 0 else "−"}${abs(r["usd"] or 0):,.0f}</span>')
+        flags = ('<span class="tag t-warn">wide</span>' if r["wide"] else "") + \
+                ('<span class="tag t-F">over $250</span>' if r["risk_usd"] > 250 else "")
+        rows.append(f'<tr><td><b>{esc(r["contract"])}</b> <span class="sty">{esc(r["tf"])}</span></td>'
+                    f'<td class="{"pos" if long_ else "neg"}">{"Long" if long_ else "Short"}</td>'
+                    f'<td>{esc(fmt_time(r["time"]))}</td><td>{f(r["entry"])}</td><td class="neg">{f(r["stop"])}</td>'
+                    f'<td class="pos">{f(r["tp3"])}</td><td>${r["risk_usd"]:,.0f}{flags}</td><td>{chip}</td></tr>')
+    stat_rows = []
+    for st in sorted(zfd.get("stats", []), key=lambda x: (x["contract"], x["tf"])):
+        pf = st["pf"]
+        tone = "neu" if pf is None else pf_tone(pf)
+        stat_rows.append(f'<tr><td><b>{esc(st["contract"])}</b> <span class="sty">{esc(st["tf"])}</span></td>'
+                         f'<td>{st["n"]}</td><td>{st["wins"] / st["n"]:.0%}</td>'
+                         f'<td><b class="{tone}">{"—" if pf is None else f"{pf:.2f}"}</b></td>'
+                         f'<td class="{"pos" if st["net"] >= 0 else "neg"}">{"+" if st["net"] >= 0 else "−"}${abs(st["net"]):,.0f}</td>'
+                         f'<td>{st["asia"]} · <span class="{"pos" if st["asia_net"] >= 0 else "neg"}">'
+                         f'{"+" if st["asia_net"] >= 0 else "−"}${abs(st["asia_net"]):,.0f}</span></td></tr>')
+    since = min((x["since"] for x in zfd.get("stats", [])), default="")
+    return (f'<div class="card table-wrap"><table class="zf"><thead><tr><th>Market</th><th>Side</th><th>Signal bar (CT)</th>'
+            f'<th>Entry</th><th>Stop</th><th>TP3</th><th>Risk / micro</th><th>Result</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table>'
+            f'<p class="note">Latest 25 ZenFlow v2.7.5 A+ signals, rebuilt in the bot on Yahoo bars (closed bars only). '
+            f'Entry = signal bar close, stop = 5-bar swing ± 0.2 ATR, held to TP3, stop or the 5 PM CT session end, '
+            f'taken only when flat, $500 day limit, 1 micro. Phone alerts go out for new signals at any hour.</p></div>'
+            f'<h3 class="subh">Results by market (1 micro, since {esc(fmt_time(since))})</h3>'
+            f'<div class="card table-wrap"><table class="zf"><thead><tr><th>Market</th><th>Trades</th><th>Win</th>'
+            f'<th>Profit factor</th><th>Net</th><th>Asia (5 PM–midnight)</th></tr></thead><tbody>{"".join(stat_rows)}</tbody></table>'
+            f'<p class="note">Yahoo\'s prices and volume differ a little from TradingView\'s CME feed, so a few signals '
+            f'won\'t match your chart exactly. Bot alerts can arrive 10–25 min after the bar closes; '
+            f'TradingView\'s own alerts are faster for entries.</p></div>')
+
+
 def futures_review_html(fr, pending=None):
     if not fr or not fr.get("stats"):
         return '<p class="empty">The futures scorecard fills in once logged setups have played out (graded at each Saturday review).</p>'
@@ -739,7 +814,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11
 .desk h3{font-size:13px}.desk .sub{display:none}.desk .px{text-align:left}.desk .px b{font-size:15px;display:inline;margin-right:6px}
 .desk .spark{height:26px;margin:6px 0 4px}.desk .meter{display:none}.mini{display:block;font:10px "Share Tech Mono",monospace;color:var(--dim)}
 .desk .trend{margin-top:4px}.t-ema{display:none}
-.picks{min-width:0}.picks thead{display:none}.picks tbody,.picks tr{display:block}
+.zf td{font-size:12px}.picks{min-width:0}.picks thead{display:none}.picks tbody,.picks tr{display:block}
 .picks tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:10px 14px;border-bottom:1px solid rgba(28,40,54,.6)}
 .picks td{padding:0;border:0;white-space:normal}.picks td:nth-child(3):before{content:"exp ";color:var(--dim)}
 .picks td:nth-child(3),.picks td:nth-child(6){text-align:right}.picks td:nth-child(4){color:var(--dim)}
@@ -761,7 +836,7 @@ var stale=m>=60*parseFloat(el.dataset.warn||'4');el.textContent=(stale?'STALE ·
 el.classList.add(stale?'stale':'fresh');});}catch(e){}})();</script>"""
 
 
-TAB_JS = """<script>(function(){var tabs=["levels","setups","backtests","futscore","markets","picks","sectors","boxes","scorecard"];
+TAB_JS = """<script>(function(){var tabs=["levels","zenflow","setups","backtests","futscore","markets","picks","sectors","boxes","scorecard"];
 function get(){try{return localStorage.getItem("zenTab")}catch(e){return null}}
 function show(t,save){if(tabs.indexOf(t)<0)t="levels";
 document.querySelectorAll(".tab-panel").forEach(function(p){p.classList.toggle("on",p.id===t)});
@@ -788,12 +863,14 @@ def render():
 <div class="live"><span class="dot"></span>Last scan {esc(fmt_time(scan.get("time", "")))}{" (evening)" if scan.get("session") == "pm" else ""} · futures {esc(fmt_time((d.get("futures") or {}).get("time", "")))}</div></div>
 
 <nav class="tabs" role="tablist" aria-label="Sections">
-<span class="tg">Futures</span><a href="#levels" data-tab="levels">Key levels</a><a href="#setups" data-tab="setups">Setups</a><a href="#backtests" data-tab="backtests">Backtests</a><a href="#futscore" data-tab="futscore">Futures score</a>
+<span class="tg">Futures</span><a href="#levels" data-tab="levels">Key levels</a><a href="#zenflow" data-tab="zenflow">ZenFlow</a><a href="#setups" data-tab="setups">Box setups</a><a href="#backtests" data-tab="backtests">Backtests</a><a href="#futscore" data-tab="futscore">Futures score</a>
 <span class="tg">Markets</span><a href="#markets" data-tab="markets">Market desk</a>
 <span class="tg">Stocks</span><a href="#picks" data-tab="picks">Picks</a><a href="#sectors" data-tab="sectors">Sector flow</a><a href="#boxes" data-tab="boxes">Box watch</a><a href="#scorecard" data-tab="scorecard">Scorecard</a>
 </nav>
 
 <section class="tab-panel" id="levels"><h2>KEY LEVELS · ASIA SESSION {age_chip((d.get("futures") or {}).get("time"), 4)}</h2>{events_html(d.get("events"))}{levels_html((d.get("futures") or {}).get("levels")) or '<p class="empty">Key levels appear after the first Asia-session scan (Sun–Thu, about 5:30 PM and 9:00 PM CT).</p>'}</section>
+
+<section class="tab-panel" id="zenflow"><h2>ZENFLOW SIGNALS</h2>{zenflow_html(d.get("zenflow"))}</section>
 
 <section class="tab-panel" id="setups"><h2>FUTURES SETUPS {age_chip((d.get("futures") or {}).get("time"), 4)}</h2>{futures_html(d.get("futures"))}</section>
 

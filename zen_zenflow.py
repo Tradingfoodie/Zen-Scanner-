@@ -177,3 +177,159 @@ def stats(trades):
                 pf=(gross_w / gross_l) if gross_l else None,
                 win=len(wins) / len(done) if done else None,
                 avg_r=(sum(t["r"] for t in done) / len(done)) if done else None)
+
+
+# ---- live bot: download, log, alert --------------------------------------------------
+import json
+import os
+import time as _time
+
+LOG_FILE = "zen_zenflow_log.csv"
+FRAMES = [("15m", "15m", "60d"), ("5m", "5m", "60d")]   # label, Yahoo interval, history
+LOG_COLS = ["key", "contract", "tf", "time", "dir", "entry", "stop", "tp1", "tp2", "tp3", "risk_usd",
+            "wide", "adx", "result", "tp", "exit_time", "pts", "r", "usd"]
+REFRESH_DAYS = 10          # signals newer than this are recomputed each run (results fill in)
+ALERT_WINDOW_MIN = 120     # only alert for signals whose bar closed within this many minutes
+TF_MIN = {"15m": 15, "5m": 5}
+LAST = {}                  # results of the latest run (used by the website)
+
+
+def _download(zf, interval, period):
+    """{micro: OHLCV DataFrame in Central time}; like zen_futures.download but keeps Volume."""
+    out = {}
+    for micro, full, sym, mpv, fpv, tick in zf.CONTRACTS:
+        for attempt in range(3):
+            try:
+                d = zf.z.yf.download(sym, period=period, interval=interval, auto_adjust=False,
+                                     progress=False, threads=False)
+                cols = d.columns
+                if isinstance(cols, pd.MultiIndex):
+                    for lvl in range(cols.nlevels):
+                        if sym in cols.get_level_values(lvl):
+                            d = d.xs(sym, axis=1, level=lvl)
+                            break
+                d = d[["Open", "High", "Low", "Close", "Volume"]].dropna()
+                if len(d) >= 200:
+                    out[micro] = zf.clean_spikes(zf.to_ct(d))
+                    break
+            except Exception as e:
+                print(f"ZenFlow {micro} {interval} download try {attempt + 1} failed: {e}")
+            _time.sleep(2)
+    return out
+
+
+def _closed_only(df, tf, now):
+    """Drop the bar that is still forming (ZenFlow signals use confirmed bars only)."""
+    end = df.index + pd.Timedelta(minutes=TF_MIN[tf])
+    return df[end <= now]
+
+
+def _row(t, tf):
+    return dict(key=f'{t["contract"]}|{tf}|{t["time"]}', contract=t["contract"], tf=tf, time=t["time"],
+                dir=int(t["dir"]), entry=float(t["entry"]), stop=float(t["stop"]),
+                tp1=float(t["tps"][0]), tp2=float(t["tps"][1]), tp3=float(t["tps"][2]),
+                risk_usd=round(float(t["risk_usd"]), 2), wide=bool(t["wide"]), adx=float(t["adx"]),
+                result=t["result"], tp=int(t["tp"]), exit_time=t["exit_time"] or "",
+                pts=None if t["result"] == "Open" else round(float(t["pts"]), 4),
+                r=None if t["result"] == "Open" else round(float(t["r"]), 3),
+                usd=None if t["result"] == "Open" else round(float(t["usd"]), 2))
+
+
+def read_log():
+    if not os.path.exists(LOG_FILE):
+        return pd.DataFrame(columns=LOG_COLS)
+    log = pd.read_csv(LOG_FILE, dtype={"exit_time": str, "result": str})
+    for c in LOG_COLS:
+        if c not in log.columns:
+            log[c] = np.nan
+    return log[LOG_COLS]
+
+
+def update_log(rows, now):
+    """Add new signals; recompute recent ones (their results fill in); leave old history alone."""
+    log = read_log()
+    known = dict(zip(log["key"], log.index))
+    cutoff = now - dt.timedelta(days=REFRESH_DAYS)
+    new_keys = []
+    empty = log.empty
+    for r in rows:
+        t = dt.datetime.fromisoformat(r["time"])
+        if not empty and t < cutoff and r["key"] not in known:
+            continue    # history is fixed once logged: older signals that shift with the 60-day window are ignored
+        if r["key"] in known:
+            if t >= cutoff:
+                for k, v in r.items():
+                    log.at[known[r["key"]], k] = v
+        else:
+            log = pd.concat([log, pd.DataFrame([r], columns=LOG_COLS)], ignore_index=True)
+            new_keys.append(r["key"])
+    log = log.sort_values("time").reset_index(drop=True)
+    # same types every run, so an unchanged log writes byte-identical CSV (no empty commits)
+    for c in ("dir", "tp"):
+        log[c] = pd.to_numeric(log[c], errors="coerce").fillna(0).astype(int)
+    log["wide"] = log["wide"].astype(str).str.lower().isin(["true", "1"])
+    for c in ("entry", "stop", "tp1", "tp2", "tp3", "risk_usd", "adx", "pts", "r", "usd"):
+        log[c] = pd.to_numeric(log[c], errors="coerce").round(4)
+    log["exit_time"] = log["exit_time"].fillna("").astype(str)
+    before = open(LOG_FILE).read() if os.path.exists(LOG_FILE) else ""
+    log.to_csv(LOG_FILE, index=False)
+    changed = open(LOG_FILE).read() != before
+    return log, new_keys, changed
+
+
+def alert_text(r):
+    dec = 1 if r["contract"] == "MGC" else 2
+    f = lambda x: f"{x:,.{dec}f}"
+    t = dt.datetime.fromisoformat(r["time"]) + dt.timedelta(minutes=TF_MIN[r["tf"]])
+    side = "LONG" if r["dir"] == 1 else "SHORT"
+    wide = " · WIDE stop" if r["wide"] else ""
+    over = " · OVER $250 budget" if r["risk_usd"] > 250 else ""
+    return (f"ZenFlow A+ {side} {r['contract']} {r['tf']} · bar closed {t:%-I:%M %p} CT\n"
+            f"Entry {f(r['entry'])}  Stop {f(r['stop'])}\n"
+            f"TP1 {f(r['tp1'])}  TP2 {f(r['tp2'])}  TP3 {f(r['tp3'])}\n"
+            f"Risk ${r['risk_usd']:,.0f}/micro · ADX {r['adx']:.0f}{wide}{over}")
+
+
+def run(zf, now, alert=True):
+    """Compute ZenFlow signals on 15m and 5m for every contract, update the log, alert on
+    fresh ones. Returns printable text."""
+    lines, rows, recent_open = [], [], []
+    for tf, interval, period in FRAMES:
+        data = _download(zf, interval, period)
+        for micro, full, sym, mpv, fpv, tick in zf.CONTRACTS:
+            df = data.get(micro)
+            if df is None:
+                lines.append(f"{micro} {tf}: no data from Yahoo this run")
+                continue
+            df = _closed_only(df, tf, now)
+            trades = signals(df, micro, tick, mpv)
+            rows += [_row(t, tf) for t in trades]
+            st = stats(trades)
+            pf = f"{st['pf']:.2f}" if st["pf"] is not None else "—"
+            lines.append(f"{micro} {tf}: {len(trades)} signals since {df.index[0]:%m/%d} · "
+                         f"{st['wins']}W of {st['n']} closed · PF {pf} · net ${st['net']:,.0f} at 1 micro")
+    log, new_keys, changed = update_log(rows, now)
+    fresh = []
+    for r in rows:
+        if r["key"] not in new_keys:
+            continue
+        closed_at = dt.datetime.fromisoformat(r["time"]) + dt.timedelta(minutes=TF_MIN[r["tf"]])
+        if (now - closed_at).total_seconds() <= ALERT_WINDOW_MIN * 60:
+            fresh.append(r)
+    first_run = len(new_keys) > 50          # a brand-new log: don't alert the whole history
+    sent = 0
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if alert and topic and fresh and not first_run:
+        for r in fresh[:4]:
+            try:
+                zf.ntfy_send(topic, f"ZenFlow {('LONG' if r['dir'] == 1 else 'SHORT')} {r['contract']} {r['tf']}",
+                             alert_text(r), tags="zap", priority="high")
+                sent += 1
+            except Exception as e:
+                print("ZenFlow alert failed:", e)
+    LAST.clear()
+    LAST.update(time=now.isoformat(), log=log, fresh=fresh, sent=sent, changed=changed)
+    lines.append(f"New signals this run: {len(fresh)} fresh, {len(new_keys)} newly logged, {sent} alert(s) sent.")
+    for r in fresh:
+        lines.append(alert_text(r))
+    return "\n".join(lines)

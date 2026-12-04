@@ -18,10 +18,12 @@ on:
     # Out-of-window runs exit right away (run.py checks the time).
     - cron: "4,19,34,49 22,23 * * 0-4"
     - cron: "4,19,34,49 0-7 * * 1-5"
+    # ZenFlow signals around the clock while futures trade (daytime UTC; nights are covered above).
+    - cron: "4,19,34,49 8-21 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
-        description: "scan, futures, watch, review, bot or alert-test"
+        description: "scan, futures, watch, zenflow, review, bot or alert-test"
         default: "scan"
       trigger:
         description: "leave as manual (the outside timer sends: timer)"
