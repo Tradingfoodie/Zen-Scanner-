@@ -1,6 +1,6 @@
 # Zen Scanner
 
-**Scan 2026-12-04** · Fri 12/04 11:27 AM Central
+**Evening scan 2026-12-04** · Fri 12/04 02:18 PM Central
 
 ```
 Scanning 83 tickers... (3-6 min)
@@ -15,19 +15,20 @@ Scanning 83 tickers... (3-6 min)
 
 ===== TODAY'S PICKS Fri 12/04 =====
 #  TICKER  STRIKE   EXP   COST SC
-1  TSLA  C 427.5  12/07   $90 70s BF
-2  NVDA  P 132    12/07   $83 53s F
-3  META  C 660    12/07   $73 52s F
-4  QQQ   C 681    12/07    $8 51L F
-5  AAPL  C 370    12/24   $85 51w F
-6  QQQ   C 681    12/07    $8 50s F
-7  SMCI  C 25.5   12/11   $80 48s F
-8  AAPL  C 355    12/07   $29 48L F
+1  TSLA  C 425    12/07   $72 70s BF
+2  META  C 650    12/07   $68 54s F
+3  AAPL  C 370    12/24   $60 53w F
+4  SMCI  C 25.5   12/11   $74 52s F
+5  AMZN  P 245    12/07   $38 52L F
+6  QQQ   C 679    12/07    $6 51L F
+7  QQQ   C 669    12/07   $53 51s F
+8  AAPL  C 355    12/07   $10 50L F
 s=short w=swing L=lottery | B=box E=earnings
 F=strong flow | !=warning, skip
 
 BREAKING BOXES (wait for punchback)
-   BAC   ↓ edge 47.04 | now 46.71
+   BAC   ↓ edge 47.04 | now 46.56
+   MCD   ↑ edge 283.50 | now 284.76
 
 IN A BOX (set two alerts)
    AVGO  ↑328.80 ↓286.98
@@ -41,13 +42,13 @@ IN A BOX (set two alerts)
 Saved to your pick log.
 
 SECTOR FLOW (5 days vs SPY)
-   indust   +3.1%
-   energy   +1.2%
-   comm     +0.9%
-   tech     +0.7%
-   health   +0.4%
-   discr    -0.1%
-   staples  -0.4%
+   indust   +3.2%
+   energy   +1.9%
+   comm     +0.6%
+   tech     +0.6%
+   health   +0.5%
+   discr    -0.0%
+   staples  -0.2%
    fin      -1.3%
 ```
 
