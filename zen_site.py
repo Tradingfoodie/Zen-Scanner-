@@ -8,6 +8,7 @@ import html
 import json
 import math
 import os
+import urllib.request
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -89,6 +90,42 @@ def desk_signals(yf):
     return out
 
 
+# ---- Economic calendar (ForexFactory's free weekly feed; no key needed) -----------
+CAL_URL = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+CAL_CCY = {"USD": "US", "JPY": "Japan", "CNY": "China", "EUR": "Europe", "GBP": "UK"}
+CT = ZoneInfo("America/Chicago")
+
+
+def fetch_events(now):
+    """Medium/high-impact US, Japan, China, Europe and UK releases still ahead this week."""
+    req = urllib.request.Request(CAL_URL, headers={"User-Agent": "Mozilla/5.0 (zen-scanner)"})
+    raw = json.load(urllib.request.urlopen(req, timeout=20))
+    out = []
+    for e in raw:
+        imp = str(e.get("impact", "")).lower()
+        ccy = str(e.get("country", "")).upper()
+        if imp not in ("high", "medium") or ccy not in CAL_CCY:
+            continue
+        try:
+            t = dt.datetime.fromisoformat(str(e["date"])).astimezone(CT)
+        except Exception:
+            continue
+        if t < now - dt.timedelta(hours=1):
+            continue
+        out.append(dict(time=t.isoformat(), ccy=ccy, where=CAL_CCY[ccy], title=str(e.get("title", "")),
+                        impact=imp, forecast=str(e.get("forecast") or ""), previous=str(e.get("previous") or "")))
+    return sorted(out, key=lambda x: x["time"])
+
+
+def update_events(d, now):
+    """Refresh d["events"]; on a failed fetch keep the last good list and note the error."""
+    try:
+        d["events"] = dict(time=now.isoformat(), items=fetch_events(now), error="")
+    except Exception as ex:
+        old = d.get("events") or {}
+        d["events"] = dict(time=old.get("time", ""), items=old.get("items", []), error=type(ex).__name__)
+
+
 def update_scan(z, now):
     d = load()
     s = z.LAST_SCAN
@@ -112,6 +149,7 @@ def update_scan(z, now):
         d["desk_time"] = now.isoformat()
     except Exception:
         pass
+    update_events(d, now)
     save(d)
 
 
@@ -165,6 +203,7 @@ def update_futures(zf, now):
             d["desk"], d["desk_time"] = desk, now.isoformat()
     except Exception:
         pass
+    update_events(d, now)
     save(d)
 
 
@@ -369,6 +408,46 @@ def sweeps_html(sweeps, f):
                    f'<span class="chip {"warn" if s["status"] == "SWEPT" else "acc"}">{esc(s["status"])}</span></li>'
                    for s in sweeps)
     return f'<p class="sub sw-h">THIS SESSION (FROM 5 PM CT)</p><ul class="sw-list">{rows}</ul>'
+
+
+def events_html(ev):
+    """Event strip for the Key levels tab. EV_JS keeps it current in the browser:
+    past events drop off, only the next 24h show, and the next high-impact one gets a countdown."""
+    if not ev:
+        return ""
+    items = ev.get("items") or []
+    err = (f'<p class="note warn">Calendar didn\'t load this run ({esc(ev["error"])}); showing the last good copy.</p>'
+           if ev.get("error") else "")
+    if not items:
+        return (f'<div class="card ev"><p class="sub">EVENTS · NEXT 24H</p>'
+                f'<p class="note">No medium or high-impact US, Japan, China, Europe or UK releases left this week.</p>{err}</div>')
+    rows = []
+    for e in items:
+        t = dt.datetime.fromisoformat(e["time"])
+        hi = e["impact"] == "high"
+        fp = " · ".join(x for x in (f'fcst {e["forecast"]}' if e["forecast"] else "",
+                                    f'prev {e["previous"]}' if e["previous"] else "") if x)
+        rows.append(f'<li data-ts="{esc(e["time"])}" data-hi="{1 if hi else 0}" data-title="{esc(e["where"] + " " + e["title"])}">'
+                    f'<span class="ev-t">{t.strftime("%a %-I:%M %p")}</span>'
+                    f'<span class="ev-w"><b>{esc(e["where"])}</b> {esc(e["title"])}'
+                    f'{f" <em>{esc(fp)}</em>" if fp else ""}</span>'
+                    f'<span class="chip {"neg" if hi else "warn"}">{"High" if hi else "Med"}</span></li>')
+    return (f'<div class="card ev"><div class="ev-next" hidden></div><p class="sub">EVENTS · NEXT 24H (CT)</p>'
+            f'<ul class="ev-list">{"".join(rows)}</ul><p class="note ev-none" hidden>No medium or high-impact releases in the next 24 hours.</p>'
+            f'{err}<p class="note">Medium and high impact only: US, Japan, China, Europe, UK. Source: ForexFactory calendar, '
+            f'fetched {esc(fmt_time(ev.get("time", "")))}.</p></div>')
+
+
+EV_JS = """<script>(function(){try{var now=Date.now(),day=864e5,shown=0,next=null;
+document.querySelectorAll('.ev-list li').forEach(function(li){var t=Date.parse(li.dataset.ts);if(isNaN(t))return;
+if(t<now-15*6e4||t>now+day){li.hidden=true;}else{shown++;}
+if(li.dataset.hi==='1'&&t>now&&!next)next={t:t,title:li.dataset.title,when:li.querySelector('.ev-t').textContent};});
+var none=document.querySelector('.ev-none');if(none&&!shown)none.hidden=false;
+var box=document.querySelector('.ev-next');if(box&&next){var m=Math.round((next.t-now)/6e4),h=Math.floor(m/60),d=Math.floor(h/24);
+var inTxt=d>=2?d+' days':h?h+'h '+(m%60)+'m':m+'m';
+box.innerHTML='<span class="chip neg">NEXT HIGH IMPACT</span> <b></b> <span class="sty"></span>';
+box.querySelector('b').textContent=next.title;box.querySelector('.sty').textContent=next.when+' CT · in '+inTxt;box.hidden=false;}
+}catch(e){}})();</script>"""
 
 
 def levels_html(levels):
@@ -598,6 +677,10 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11
 .tabs a{flex:0 0 auto;font:600 13px "DM Sans",sans-serif;color:var(--dim);text-decoration:none;padding:7px 12px;border:1px solid transparent;border-radius:8px;white-space:nowrap}
 .tabs a:hover{color:var(--text)}.tabs a.on{color:var(--accent);border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.08)}
 .tg{flex:0 0 auto;font:700 10px Orbitron,monospace;letter-spacing:.16em;text-transform:uppercase;color:#3f5568;padding:0 4px 0 12px;border-left:1px solid var(--line);margin-left:6px}.tg:first-child{border:0;margin:0;padding-left:0}
+.ev{margin-bottom:12px;padding:14px 16px}.ev-next{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px}.ev-next[hidden],.ev-list li[hidden],.ev-none[hidden]{display:none}
+.ev-list{list-style:none;margin-top:6px;font-size:13px}.ev-list li{display:grid;grid-template-columns:118px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(28,40,54,.6)}
+.ev-t{font:12px "Share Tech Mono",monospace;color:var(--accent)}.ev-w em{font-style:normal;color:var(--dim);font-size:12px;margin-left:4px}
+@media(max-width:520px){.ev-list li{grid-template-columns:1fr auto}.ev-t{grid-column:1/-1}}
 .js .tab-panel{display:none}.js .tab-panel.on{display:block}html:not(.js) .tabs{display:none}
 @media(max-width:520px){.flow-row{grid-template-columns:92px 1fr 52px}}
 .age{font:11px "Share Tech Mono",monospace;letter-spacing:.04em;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
@@ -662,7 +745,7 @@ def render():
 <span class="tg">Stocks</span><a href="#picks" data-tab="picks">Picks</a><a href="#sectors" data-tab="sectors">Sector flow</a><a href="#boxes" data-tab="boxes">Box watch</a><a href="#scorecard" data-tab="scorecard">Scorecard</a>
 </nav>
 
-<section class="tab-panel" id="levels"><h2>KEY LEVELS · ASIA SESSION {age_chip((d.get("futures") or {}).get("time"), 4)}</h2>{levels_html((d.get("futures") or {}).get("levels")) or '<p class="empty">Key levels appear after the first Asia-session scan (Sun–Thu, about 5:30 PM and 9:00 PM CT).</p>'}</section>
+<section class="tab-panel" id="levels"><h2>KEY LEVELS · ASIA SESSION {age_chip((d.get("futures") or {}).get("time"), 4)}</h2>{events_html(d.get("events"))}{levels_html((d.get("futures") or {}).get("levels")) or '<p class="empty">Key levels appear after the first Asia-session scan (Sun–Thu, about 5:30 PM and 9:00 PM CT).</p>'}</section>
 
 <section class="tab-panel" id="setups"><h2>FUTURES SETUPS {age_chip((d.get("futures") or {}).get("time"), 4)}</h2>{futures_html(d.get("futures"))}</section>
 
@@ -684,7 +767,7 @@ def render():
 
 <footer>RESEARCH TOOL · NOT FINANCIAL ADVICE · DATA: YAHOO FINANCE<br>
 Page built {esc(built.strftime("%a %b %-d, %-I:%M %p CT"))}</footer>
-</main>{AGE_JS}{TAB_JS}</body></html>"""
+</main>{AGE_JS}{EV_JS}{TAB_JS}</body></html>"""
     os.makedirs(DOCS, exist_ok=True)
     open(os.path.join(DOCS, "index.html"), "w").write(page)
     open(os.path.join(DOCS, ".nojekyll"), "w").write("")

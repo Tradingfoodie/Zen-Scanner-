@@ -81,6 +81,10 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11
 .tabs a{flex:0 0 auto;font:600 13px "DM Sans",sans-serif;color:var(--dim);text-decoration:none;padding:7px 12px;border:1px solid transparent;border-radius:8px;white-space:nowrap}
 .tabs a:hover{color:var(--text)}.tabs a.on{color:var(--accent);border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.08)}
 .tg{flex:0 0 auto;font:700 10px Orbitron,monospace;letter-spacing:.16em;text-transform:uppercase;color:#3f5568;padding:0 4px 0 12px;border-left:1px solid var(--line);margin-left:6px}.tg:first-child{border:0;margin:0;padding-left:0}
+.ev{margin-bottom:12px;padding:14px 16px}.ev-next{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px}.ev-next[hidden],.ev-list li[hidden],.ev-none[hidden]{display:none}
+.ev-list{list-style:none;margin-top:6px;font-size:13px}.ev-list li{display:grid;grid-template-columns:118px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(28,40,54,.6)}
+.ev-t{font:12px "Share Tech Mono",monospace;color:var(--accent)}.ev-w em{font-style:normal;color:var(--dim);font-size:12px;margin-left:4px}
+@media(max-width:520px){.ev-list li{grid-template-columns:1fr auto}.ev-t{grid-column:1/-1}}
 .js .tab-panel{display:none}.js .tab-panel.on{display:block}html:not(.js) .tabs{display:none}
 @media(max-width:520px){.flow-row{grid-template-columns:92px 1fr 52px}}
 .age{font:11px "Share Tech Mono",monospace;letter-spacing:.04em;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
@@ -320,12 +324,21 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11
 <p class="note">Latest review: Sat Nov 28 · 9:39 AM CT · rules: sell at +100%, cut at −50%.</p></section>
 
 <footer>RESEARCH TOOL · NOT FINANCIAL ADVICE · DATA: YAHOO FINANCE<br>
-Page built Fri Dec 4, 4:49 PM CT</footer>
+Page built Fri Dec 4, 4:56 PM CT</footer>
 </main><script>(function(){try{var now=Date.now();
 document.querySelectorAll('.age[data-ts]').forEach(function(el){var t=Date.parse(el.dataset.ts);if(isNaN(t))return;
 var m=Math.max(0,Math.round((now-t)/60000)),h=Math.floor(m/60),txt=h>=48?Math.floor(h/24)+'d':h?h+'h '+(m%60)+'m':m+'m';
 var stale=m>=60*parseFloat(el.dataset.warn||'4');el.textContent=(stale?'STALE · ':'')+'updated '+txt+' ago';
-el.classList.add(stale?'stale':'fresh');});}catch(e){}})();</script><script>(function(){var tabs=["levels","setups","backtests","futscore","markets","picks","sectors","boxes","scorecard"];
+el.classList.add(stale?'stale':'fresh');});}catch(e){}})();</script><script>(function(){try{var now=Date.now(),day=864e5,shown=0,next=null;
+document.querySelectorAll('.ev-list li').forEach(function(li){var t=Date.parse(li.dataset.ts);if(isNaN(t))return;
+if(t<now-15*6e4||t>now+day){li.hidden=true;}else{shown++;}
+if(li.dataset.hi==='1'&&t>now&&!next)next={t:t,title:li.dataset.title,when:li.querySelector('.ev-t').textContent};});
+var none=document.querySelector('.ev-none');if(none&&!shown)none.hidden=false;
+var box=document.querySelector('.ev-next');if(box&&next){var m=Math.round((next.t-now)/6e4),h=Math.floor(m/60),d=Math.floor(h/24);
+var inTxt=d>=2?d+' days':h?h+'h '+(m%60)+'m':m+'m';
+box.innerHTML='<span class="chip neg">NEXT HIGH IMPACT</span> <b></b> <span class="sty"></span>';
+box.querySelector('b').textContent=next.title;box.querySelector('.sty').textContent=next.when+' CT · in '+inTxt;box.hidden=false;}
+}catch(e){}})();</script><script>(function(){var tabs=["levels","setups","backtests","futscore","markets","picks","sectors","boxes","scorecard"];
 function get(){try{return localStorage.getItem("zenTab")}catch(e){return null}}
 function show(t,save){if(tabs.indexOf(t)<0)t="levels";
 document.querySelectorAll(".tab-panel").forEach(function(p){p.classList.toggle("on",p.id===t)});
