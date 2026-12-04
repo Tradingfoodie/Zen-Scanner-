@@ -186,6 +186,7 @@ import time as _time
 
 LOG_FILE = "zen_zenflow_log.csv"
 FRAMES = [("15m", "15m", "60d"), ("5m", "5m", "60d")]   # label, Yahoo interval, history
+SKIP = {("MGC", "5m")}      # left out: lost money in the 60-day replay (PF 0.92)
 LOG_COLS = ["key", "contract", "tf", "time", "dir", "entry", "stop", "tp1", "tp2", "tp3", "risk_usd",
             "wide", "adx", "result", "tp", "exit_time", "pts", "r", "usd"]
 REFRESH_DAYS = 10          # signals newer than this are recomputed each run (results fill in)
@@ -198,6 +199,8 @@ def _download(zf, interval, period):
     """{micro: OHLCV DataFrame in Central time}; like zen_futures.download but keeps Volume."""
     out = {}
     for micro, full, full_sym, mpv, fpv, tick in zf.CONTRACTS:
+        if (micro, {"15m": "15m", "5m": "5m"}.get(interval, interval)) in SKIP:
+            continue
         # The micro's own bars (MNQ=F, MES=F, MGC=F) match TradingView's MNQ1!/MES1!/MGC1!
         # best: ZenFlow's volume filter compares each bar with that contract's own volume.
         for attempt in range(4):
@@ -266,6 +269,7 @@ def update_log(rows, now):
         else:
             log = pd.concat([log, pd.DataFrame([r], columns=LOG_COLS)], ignore_index=True)
             new_keys.append(r["key"])
+    log = log[[(c, t) not in SKIP for c, t in zip(log["contract"], log["tf"])]]
     log = log.sort_values("time").reset_index(drop=True)
     # same types every run, so an unchanged log writes byte-identical CSV (no empty commits)
     for c in ("dir", "tp"):
@@ -300,6 +304,8 @@ def run(zf, now, alert=True):
     for tf, interval, period in FRAMES:
         data = _download(zf, interval, period)
         for micro, full, sym, mpv, fpv, tick in zf.CONTRACTS:
+            if (micro, tf) in SKIP:
+                continue
             df = data.get(micro)
             if df is None:
                 lines.append(f"{micro} {tf}: no data from Yahoo this run")
