@@ -76,100 +76,43 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11
 .chase{margin:6px 0;padding:7px 9px;border:1px solid rgba(255,204,51,.45);border-radius:8px;background:rgba(255,204,51,.07);color:var(--warn);font-size:12px}
 .bt-banner{padding:11px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bt-banner .note{margin:0}
 .bt-list li{display:grid;grid-template-columns:1fr;gap:2px}.bt-name{font-weight:600}.bt-vals{font-family:"Share Tech Mono",monospace}.bt-pf{margin-right:12px;white-space:nowrap}.bt-list .note{margin:0}
+.tabs{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;margin:-6px -16px 0;padding:10px 16px;background:rgba(7,11,16,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font:600 13px "DM Sans",sans-serif;color:var(--dim);text-decoration:none;padding:7px 12px;border:1px solid transparent;border-radius:8px;white-space:nowrap}
+.tabs a:hover{color:var(--text)}.tabs a.on{color:var(--accent);border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.08)}
+.tg{flex:0 0 auto;font:700 10px Orbitron,monospace;letter-spacing:.16em;text-transform:uppercase;color:#3f5568;padding:0 4px 0 12px;border-left:1px solid var(--line);margin-left:6px}.tg:first-child{border:0;margin:0;padding-left:0}
+.js .tab-panel{display:none}.js .tab-panel.on{display:block}html:not(.js) .tabs{display:none}
 @media(max-width:520px){.flow-row{grid-template-columns:92px 1fr 52px}}
-</style></head><body><main>
+.age{font:11px "Share Tech Mono",monospace;letter-spacing:.04em;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.age.stale{color:var(--warn);border-color:rgba(255,204,51,.5);background:rgba(255,204,51,.07)}.age:empty{display:none}
+.near{margin:-4px 0 6px;margin-left:0}.lv-list i{font-style:normal;color:var(--dim)}.mini{display:none}
+@media(max-width:520px){
+.desk-grid{grid-template-columns:1fr 1fr;gap:8px}.desk{padding:11px}.desk header{flex-direction:column;gap:2px}
+.desk h3{font-size:13px}.desk .sub{display:none}.desk .px{text-align:left}.desk .px b{font-size:15px;display:inline;margin-right:6px}
+.desk .spark{height:26px;margin:6px 0 4px}.desk .meter{display:none}.mini{display:block;font:10px "Share Tech Mono",monospace;color:var(--dim)}
+.desk .trend{margin-top:4px}.t-ema{display:none}
+.picks{min-width:0}.picks thead{display:none}.picks tbody,.picks tr{display:block}
+.picks tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:10px 14px;border-bottom:1px solid rgba(28,40,54,.6)}
+.picks td{padding:0;border:0;white-space:normal}.picks td:nth-child(3):before{content:"exp ";color:var(--dim)}
+.picks td:nth-child(3),.picks td:nth-child(6){text-align:right}.picks td:nth-child(4){color:var(--dim)}
+.picks tr:hover td{background:none}}
+</style><script>document.documentElement.classList.add("js")</script></head><body><main>
 <div class="top"><div><h1>ZEN QUANT DESK</h1>
 <p>REAL DATA · BOX SCANNER · SECTOR FLOW · FUTURES DESK</p></div>
 <div class="live"><span class="dot"></span>Last scan Fri Dec 4 · 2:18 PM CT (evening) · futures Thu Dec 3 · 9:43 PM CT</div></div>
 
-<section><h2>MARKET DESK</h2><div class="grid desk-grid">
-      <article class="card desk">
-        <header><div><h3>NQ</h3><p class="sub">Nasdaq-100 futures</p></div>
-          <div class="px"><b>26,927.00</b><span class="neg">▼ 0.66%</span></div></header>
-        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,6.4 2.6,9.9 5.1,8.9 7.7,9.9 10.3,14.4 12.8,18.5 15.4,17.5 17.9,20.7 20.5,23.4 23.1,16.8 25.6,9.5 28.2,5.5 30.8,2.4 33.3,2.0 35.9,6.5 38.5,6.8 41.0,4.2 43.6,4.1 46.2,5.4 48.7,4.0 51.3,4.4 53.8,19.6 56.4,21.8 59.0,22.1 61.5,27.5 64.1,23.7 66.7,25.3 69.2,24.0 71.8,23.8 74.4,21.7 76.9,20.6 79.5,18.4 82.1,23.9 84.6,22.9 87.2,27.4 89.7,21.4 92.3,27.3 94.9,26.6 97.4,26.8 100.0,28.0" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
-        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 39</span><span class="m-track"><span class="m-fill neg" style="width:39%"></span></span></div>
-        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.25</span><span class="m-track"><span class="m-fill neu" style="width:25%"></span></span></div>
-        <div class="meter"><span class="m-label">Range</span><span class="m-val">0.7× ATR</span><span class="m-track"><span class="m-fill neu" style="width:23%"></span></span></div>
-        <p class="trend">Trend <b class="neg">DOWN</b> · hourly EMA 9/21</p>
-      </article>
-      <article class="card desk">
-        <header><div><h3>ES</h3><p class="sub">S&amp;P 500 futures</p></div>
-          <div class="px"><b>7,299.00</b><span class="neg">▼ 0.58%</span></div></header>
-        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,2.0 2.6,4.5 5.1,5.5 7.7,6.4 10.3,9.9 12.8,14.9 15.4,14.4 17.9,18.8 20.5,22.4 23.1,15.1 25.6,10.8 28.2,8.4 30.8,3.4 33.3,2.4 35.9,6.0 38.5,6.8 41.0,3.8 43.6,4.4 46.2,6.0 48.7,5.5 51.3,5.1 53.8,18.5 56.4,19.0 59.0,19.0 61.5,23.9 64.1,20.1 66.7,20.8 69.2,19.1 71.8,18.4 74.4,15.3 76.9,12.8 79.5,11.7 82.1,14.9 84.6,18.5 87.2,23.4 89.7,18.6 92.3,25.7 94.9,26.4 97.4,26.5 100.0,28.0" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
-        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 35</span><span class="m-track"><span class="m-fill neg" style="width:35%"></span></span></div>
-        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.11</span><span class="m-track"><span class="m-fill neu" style="width:11%"></span></span></div>
-        <div class="meter"><span class="m-label">Range</span><span class="m-val">0.8× ATR</span><span class="m-track"><span class="m-fill neu" style="width:28%"></span></span></div>
-        <p class="trend">Trend <b class="neg">DOWN</b> · hourly EMA 9/21</p>
-      </article>
-      <article class="card desk">
-        <header><div><h3>GC</h3><p class="sub">Gold futures</p></div>
-          <div class="px"><b>3,813.10</b><span class="pos">▲ 3.12%</span></div></header>
-        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,24.1 2.6,24.6 5.1,19.3 7.7,22.2 10.3,24.3 12.8,16.5 15.4,10.4 17.9,10.1 20.5,7.3 23.1,8.2 25.6,6.1 28.2,8.2 30.8,10.1 33.3,8.0 35.9,7.3 38.5,7.2 41.0,9.5 43.6,10.9 46.2,11.9 48.7,9.7 51.3,11.0 53.8,16.9 56.4,18.2 59.0,20.9 61.5,25.7 64.1,25.5 66.7,28.0 69.2,26.2 71.8,26.4 74.4,25.6 76.9,23.9 79.5,25.1 82.1,15.1 84.6,12.3 87.2,11.2 89.7,5.7 92.3,6.2 94.9,5.6 97.4,2.7 100.0,2.0" fill="none" stroke="var(--pos)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
-        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 71</span><span class="m-track"><span class="m-fill pos" style="width:71%"></span></span></div>
-        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.91</span><span class="m-track"><span class="m-fill warn" style="width:91%"></span></span></div>
-        <div class="meter"><span class="m-label">Range</span><span class="m-val">0.3× ATR</span><span class="m-track"><span class="m-fill neu" style="width:11%"></span></span></div>
-        <p class="trend">Trend <b class="pos">UP</b> · hourly EMA 9/21</p>
-      </article>
-      <article class="card desk">
-        <header><div><h3>Nikkei</h3><p class="sub">Nikkei 225 (Tokyo)</p></div>
-          <div class="px"><b>59,976.01</b><span class="neg">▼ 0.49%</span></div></header>
-        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,28.0 2.6,25.3 5.1,25.6 7.7,24.7 10.3,24.4 12.8,17.2 15.4,19.3 17.9,19.4 20.5,17.9 23.1,17.4 25.6,16.1 28.2,15.6 30.8,16.8 33.3,15.3 35.9,12.8 38.5,12.8 41.0,13.2 43.6,12.7 46.2,13.5 48.7,4.9 51.3,6.0 53.8,6.8 56.4,9.6 59.0,11.9 61.5,11.4 64.1,11.6 66.7,10.0 69.2,7.7 71.8,6.1 74.4,4.6 76.9,4.3 79.5,5.4 82.1,5.0 84.6,2.0 87.2,2.9 89.7,7.5 92.3,14.2 94.9,14.0 97.4,17.2 100.0,16.0" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
-        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 41</span><span class="m-track"><span class="m-fill neu" style="width:41%"></span></span></div>
-        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.09</span><span class="m-track"><span class="m-fill warn" style="width:9%"></span></span></div>
-        <div class="meter"><span class="m-label">Range</span><span class="m-val">1.0× ATR</span><span class="m-track"><span class="m-fill neu" style="width:33%"></span></span></div>
-        <p class="trend">Trend <b class="neg">DOWN</b> · hourly EMA 9/21</p>
-      </article>
-      <article class="card desk">
-        <header><div><h3>Hang Seng</h3><p class="sub">Hang Seng (Hong Kong)</p></div>
-          <div class="px"><b>22,272.52</b><span class="neg">▼ 0.13%</span></div></header>
-        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,21.4 2.6,9.1 5.1,11.1 7.7,12.6 10.3,10.3 12.8,9.3 15.4,6.4 17.9,3.3 20.5,4.3 23.1,2.0 25.6,2.9 28.2,2.1 30.8,10.2 33.3,9.5 35.9,9.1 38.5,8.1 41.0,8.0 43.6,7.5 46.2,6.1 48.7,17.2 51.3,16.7 53.8,16.1 56.4,12.3 59.0,11.9 61.5,13.3 64.1,11.6 66.7,17.6 69.2,19.7 71.8,19.2 74.4,20.5 76.9,15.9 79.5,17.4 82.1,16.6 84.6,17.6 87.2,21.2 89.7,22.0 92.3,26.0 94.9,26.9 97.4,28.0 100.0,27.1" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
-        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 34</span><span class="m-track"><span class="m-fill neg" style="width:34%"></span></span></div>
-        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.10</span><span class="m-track"><span class="m-fill warn" style="width:10%"></span></span></div>
-        <div class="meter"><span class="m-label">Range</span><span class="m-val">0.6× ATR</span><span class="m-track"><span class="m-fill neu" style="width:19%"></span></span></div>
-        <p class="trend">Trend <b class="neg">DOWN</b> · hourly EMA 9/21</p>
-      </article>
-      <article class="card desk">
-        <header><div><h3>USD/JPY</h3><p class="sub">Dollar / yen</p></div>
-          <div class="px"><b>160.6440</b><span class="neg">▼ 0.10%</span></div></header>
-        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,7.4 2.6,5.9 5.1,10.7 7.7,15.3 10.3,26.6 12.8,23.0 15.4,24.5 17.9,28.0 20.5,23.3 23.1,18.6 25.6,14.2 28.2,9.2 30.8,11.8 33.3,13.1 35.9,12.2 38.5,8.9 41.0,9.4 43.6,8.7 46.2,7.1 48.7,6.8 51.3,2.5 53.8,10.7 56.4,11.3 59.0,11.4 61.5,15.4 64.1,10.2 66.7,7.3 69.2,2.0 71.8,3.1 74.4,2.1 76.9,2.4 79.5,4.1 82.1,21.0 84.6,20.4 87.2,20.8 89.7,19.4 92.3,15.2 94.9,17.5 97.4,15.4 100.0,16.3" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
-        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 45</span><span class="m-track"><span class="m-fill neu" style="width:45%"></span></span></div>
-        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.32</span><span class="m-track"><span class="m-fill neu" style="width:32%"></span></span></div>
-        <div class="meter"><span class="m-label">Range</span><span class="m-val">0.4× ATR</span><span class="m-track"><span class="m-fill neu" style="width:12%"></span></span></div>
-        <p class="trend">Trend <b class="neg">DOWN</b> · hourly EMA 9/21</p>
-      </article>
-      <article class="card desk">
-        <header><div><h3>EUR/USD</h3><p class="sub">Euro / dollar</p></div>
-          <div class="px"><b>1.0833</b><span class="pos">▲ 0.16%</span></div></header>
-        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,14.7 2.6,12.7 5.1,15.4 7.7,12.7 10.3,8.0 12.8,6.7 15.4,8.0 17.9,8.7 20.5,18.7 23.1,18.7 25.6,11.4 28.2,15.4 30.8,19.4 33.3,17.4 35.9,16.0 38.5,18.7 41.0,15.4 43.6,15.4 46.2,18.7 48.7,22.7 51.3,18.7 53.8,20.0 56.4,18.0 59.0,18.7 61.5,20.0 64.1,23.3 66.7,24.0 69.2,26.0 71.8,22.0 74.4,28.0 76.9,22.0 79.5,24.7 82.1,6.0 84.6,6.0 87.2,2.0 89.7,2.7 92.3,10.0 94.9,8.0 97.4,8.7 100.0,8.7" fill="none" stroke="var(--pos)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
-        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 55</span><span class="m-track"><span class="m-fill neu" style="width:55%"></span></span></div>
-        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.71</span><span class="m-track"><span class="m-fill neu" style="width:71%"></span></span></div>
-        <div class="meter"><span class="m-label">Range</span><span class="m-val">0.2× ATR</span><span class="m-track"><span class="m-fill neu" style="width:5%"></span></span></div>
-        <p class="trend">Trend <b class="pos">UP</b> · hourly EMA 9/21</p>
-      </article>
-      <article class="card desk">
-        <header><div><h3>SPY</h3><p class="sub">S&amp;P 500 ETF</p></div>
-          <div class="px"><b>727.73</b><span class="neg">▼ 1.53%</span></div></header>
-        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,25.6 2.6,28.0 5.1,26.7 7.7,20.1 10.3,17.7 12.8,16.0 15.4,12.3 17.9,11.7 20.5,10.3 23.1,8.6 25.6,9.2 28.2,9.2 30.8,10.7 33.3,7.2 35.9,3.9 38.5,4.2 41.0,4.3 43.6,3.5 46.2,3.2 48.7,3.3 51.3,5.3 53.8,3.7 56.4,2.8 59.0,2.2 61.5,2.3 64.1,2.0 66.7,3.6 69.2,6.3 71.8,4.0 74.4,2.9 76.9,4.1 79.5,4.7 82.1,4.1 84.6,3.4 87.2,12.8 89.7,11.4 92.3,11.8 94.9,14.2 97.4,13.5 100.0,15.2" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
-        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 38</span><span class="m-track"><span class="m-fill neg" style="width:38%"></span></span></div>
-        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.03</span><span class="m-track"><span class="m-fill warn" style="width:3%"></span></span></div>
-        <div class="meter"><span class="m-label">Range</span><span class="m-val">1.1× ATR</span><span class="m-track"><span class="m-fill neu" style="width:38%"></span></span></div>
-        <p class="trend">Trend <b class="neg">DOWN</b> · hourly EMA 9/21</p>
-      </article>
-      <article class="card desk">
-        <header><div><h3>QQQ</h3><p class="sub">Nasdaq-100 ETF</p></div>
-          <div class="px"><b>654.99</b><span class="neg">▼ 2.55%</span></div></header>
-        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,26.5 2.6,28.0 5.1,26.7 7.7,21.8 10.3,19.5 12.8,18.5 15.4,13.3 17.9,12.7 20.5,11.3 23.1,10.3 25.6,10.8 28.2,11.4 30.8,11.7 33.3,9.2 35.9,5.9 38.5,5.9 41.0,5.7 43.6,4.8 46.2,4.2 48.7,4.2 51.3,8.6 53.8,7.5 56.4,6.0 59.0,5.5 61.5,5.3 64.1,5.0 66.7,6.5 69.2,4.7 71.8,2.5 74.4,2.0 76.9,3.1 79.5,4.1 82.1,3.1 84.6,2.9 87.2,13.4 89.7,11.4 92.3,11.7 94.9,13.0 97.4,12.2 100.0,13.5" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
-        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 41</span><span class="m-track"><span class="m-fill neu" style="width:41%"></span></span></div>
-        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.10</span><span class="m-track"><span class="m-fill neu" style="width:10%"></span></span></div>
-        <div class="meter"><span class="m-label">Range</span><span class="m-val">1.1× ATR</span><span class="m-track"><span class="m-fill neu" style="width:36%"></span></span></div>
-        <p class="trend">Trend <b class="neg">DOWN</b> · hourly EMA 9/21</p>
-      </article></div>
-<p class="note">Hourly bars, ~15 min delayed. The April dashboard's three signals, now on real prices. Untested: context, not trade calls.</p></section>
+<nav class="tabs" role="tablist" aria-label="Sections">
+<span class="tg">Futures</span><a href="#levels" data-tab="levels">Key levels</a><a href="#setups" data-tab="setups">Setups</a><a href="#backtests" data-tab="backtests">Backtests</a><a href="#futscore" data-tab="futscore">Futures score</a>
+<span class="tg">Markets</span><a href="#markets" data-tab="markets">Market desk</a>
+<span class="tg">Stocks</span><a href="#picks" data-tab="picks">Picks</a><a href="#sectors" data-tab="sectors">Sector flow</a><a href="#boxes" data-tab="boxes">Box watch</a><a href="#scorecard" data-tab="scorecard">Scorecard</a>
+</nav>
 
-<section><h2>FUTURES · ASIA SESSION</h2><h3 class="subh">Key levels</h3><div class="grid fut-grid"><div class="card lv"><div class="b-head"><b>MES</b><span class="sty">nearest: NY low 8.25 pts above · Overnight low 7.25 pts below</span></div>
-          <p class="adx">ADX(14) 15m <b>28.5</b> <span class="chip pos">Trending</span><span class="sty">sellers lead (+DI 9 / −DI 38)</span></p><ul class="lv-list"><li><span>Prior day high</span><b class="pos">7,432.25</b><em>+86.50</em></li><li><span>NY high</span><b class="pos">7,432.25</b><em>+86.50</em></li><li><span>Prior overnight high</span><b class="pos">7,424.75</b><em>+79.00</em></li><li><span>Overnight high</span><b class="pos">7,420.25</b><em>+74.50</em></li><li><span>NY close</span><b class="">7,414.00</b><em>+68.25</em></li><li><span>NY low</span><b class="neg">7,354.00</b><em>+8.25</em></li><li class="now"><span>▶ Price now</span><b>7,345.75</b></li><li><span>Overnight low</span><b class="neg">7,338.50</b><em>-7.25</em></li><li><span>Prior day low</span><b class="neg">7,315.50</b><em>-30.25</em></li><li><span>Prior overnight low</span><b class="neg">7,315.50</b><em>-30.25</em></li></ul><p class="sub sw-h">THIS SESSION (FROM 5 PM CT)</p><ul class="sw-list"><li><span>Prior day high</span><b>7,432.25</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior day low</span><b>7,315.50</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior overnight high</span><b>7,424.75</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior overnight low</span><b>7,315.50</b><span class="chip acc">UNTOUCHED</span></li></ul></div><div class="card lv"><div class="b-head"><b>MNQ</b><span class="sty">nearest: NY low 140.75 pts above · Overnight low 63.25 pts below</span></div>
-          <p class="adx">ADX(14) 15m <b>30.3</b> <span class="chip pos">Trending</span><span class="sty">sellers lead (+DI 9 / −DI 42)</span></p><ul class="lv-list"><li><span>Prior day high</span><b class="pos">27,792.75</b><em>+638.25</em></li><li><span>NY high</span><b class="pos">27,792.75</b><em>+638.25</em></li><li><span>Overnight high</span><b class="pos">27,737.00</b><em>+582.50</em></li><li><span>NY close</span><b class="">27,652.75</b><em>+498.25</em></li><li><span>Prior overnight high</span><b class="pos">27,610.75</b><em>+456.25</em></li><li><span>NY low</span><b class="neg">27,295.25</b><em>+140.75</em></li><li class="now"><span>▶ Price now</span><b>27,154.50</b></li><li><span>Overnight low</span><b class="neg">27,091.25</b><em>-63.25</em></li><li><span>Prior day low</span><b class="neg">27,012.00</b><em>-142.50</em></li><li><span>Prior overnight low</span><b class="neg">27,012.00</b><em>-142.50</em></li></ul><p class="sub sw-h">THIS SESSION (FROM 5 PM CT)</p><ul class="sw-list"><li><span>Prior day high</span><b>27,792.75</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior day low</span><b>27,012.00</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior overnight high</span><b>27,610.75</b><span class="chip warn">SWEPT</span></li><li><span>Prior overnight low</span><b>27,012.00</b><span class="chip acc">UNTOUCHED</span></li></ul></div><div class="card lv"><div class="b-head"><b>MGC</b><span class="sty">nearest: NY low 43.9 pts above · Overnight low 5.5 pts below</span></div>
-          <p class="adx">ADX(14) 15m <b>25.1</b> <span class="chip pos">Trending</span><span class="sty">sellers lead (+DI 10 / −DI 32)</span></p><ul class="lv-list"><li><span>Prior day high</span><b class="pos">3,803.6</b><em>+85.3</em></li><li><span>Prior overnight high</span><b class="pos">3,803.6</b><em>+85.3</em></li><li><span>NY high</span><b class="pos">3,797.7</b><em>+79.4</em></li><li><span>Overnight high</span><b class="pos">3,778.7</b><em>+60.4</em></li><li><span>NY close</span><b class="">3,767.2</b><em>+48.9</em></li><li><span>NY low</span><b class="neg">3,762.2</b><em>+43.9</em></li><li class="now"><span>▶ Price now</span><b>3,718.3</b></li><li><span>Overnight low</span><b class="neg">3,712.8</b><em>-5.5</em></li><li><span>Prior day low</span><b class="neg">3,662.9</b><em>-55.4</em></li><li><span>Prior overnight low</span><b class="neg">3,662.9</b><em>-55.4</em></li></ul><p class="sub sw-h">THIS SESSION (FROM 5 PM CT)</p><ul class="sw-list"><li><span>Prior day high</span><b>3,803.6</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior day low</span><b>3,662.9</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior overnight high</span><b>3,803.6</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior overnight low</span><b>3,662.9</b><span class="chip acc">UNTOUCHED</span></li></ul></div></div><p class="note">Prior day = last full Globex day (5 PM–4 PM). NY = 8:30 AM–3:00 PM CT session. Overnight = since the 5:00 PM CT reopen (on weekends, Thursday night into Friday); prior overnight = the session before's 5:00 PM–8:30 AM. Numbers on the right = distance from price. SWEPT = this session (since 5:00 PM CT) has traded at or through the level; UNTOUCHED = not yet. ADX(14) on 15-min bars: 20 or more = trending, under 20 = choppy.</p><h3 class="subh">Setups</h3><div class="grid fut-grid"><div class="box-card neg"><div class="b-head"><b>MGC <span class="sty">1h</span></b>
+<section class="tab-panel" id="levels"><h2>KEY LEVELS · ASIA SESSION <span class="age" data-ts="2026-12-03T21:43:06.132643-06:00" data-warn="4"></span></h2><div class="grid fut-grid"><div class="card lv"><div class="b-head"><b>MES</b></div><p class="sty near">Nearest: NY low 8.25 pts above · Overnight low 7.25 pts below</p>
+          <p class="adx">ADX(14) 15m <b>28.5</b> <span class="chip pos">Trending</span><span class="sty">sellers lead (+DI 9 / −DI 38)</span></p><ul class="lv-list"><li><span>Prior day high <i>=</i> NY high</span><b class="pos">7,432.25</b><em>+86.50</em></li><li><span>Prior overnight high</span><b class="pos">7,424.75</b><em>+79.00</em></li><li><span>Overnight high</span><b class="pos">7,420.25</b><em>+74.50</em></li><li><span>NY close</span><b class="">7,414.00</b><em>+68.25</em></li><li><span>NY low</span><b class="neg">7,354.00</b><em>+8.25</em></li><li class="now"><span>▶ Price now</span><b>7,345.75</b></li><li><span>Overnight low</span><b class="neg">7,338.50</b><em>-7.25</em></li><li><span>Prior day low <i>=</i> Prior overnight low</span><b class="neg">7,315.50</b><em>-30.25</em></li></ul><p class="sub sw-h">THIS SESSION (FROM 5 PM CT)</p><ul class="sw-list"><li><span>Prior day high</span><b>7,432.25</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior day low</span><b>7,315.50</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior overnight high</span><b>7,424.75</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior overnight low</span><b>7,315.50</b><span class="chip acc">UNTOUCHED</span></li></ul></div><div class="card lv"><div class="b-head"><b>MNQ</b></div><p class="sty near">Nearest: NY low 140.75 pts above · Overnight low 63.25 pts below</p>
+          <p class="adx">ADX(14) 15m <b>30.3</b> <span class="chip pos">Trending</span><span class="sty">sellers lead (+DI 9 / −DI 42)</span></p><ul class="lv-list"><li><span>Prior day high <i>=</i> NY high</span><b class="pos">27,792.75</b><em>+638.25</em></li><li><span>Overnight high</span><b class="pos">27,737.00</b><em>+582.50</em></li><li><span>NY close</span><b class="">27,652.75</b><em>+498.25</em></li><li><span>Prior overnight high</span><b class="pos">27,610.75</b><em>+456.25</em></li><li><span>NY low</span><b class="neg">27,295.25</b><em>+140.75</em></li><li class="now"><span>▶ Price now</span><b>27,154.50</b></li><li><span>Overnight low</span><b class="neg">27,091.25</b><em>-63.25</em></li><li><span>Prior day low <i>=</i> Prior overnight low</span><b class="neg">27,012.00</b><em>-142.50</em></li></ul><p class="sub sw-h">THIS SESSION (FROM 5 PM CT)</p><ul class="sw-list"><li><span>Prior day high</span><b>27,792.75</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior day low</span><b>27,012.00</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior overnight high</span><b>27,610.75</b><span class="chip warn">SWEPT</span></li><li><span>Prior overnight low</span><b>27,012.00</b><span class="chip acc">UNTOUCHED</span></li></ul></div><div class="card lv"><div class="b-head"><b>MGC</b></div><p class="sty near">Nearest: NY low 43.9 pts above · Overnight low 5.5 pts below</p>
+          <p class="adx">ADX(14) 15m <b>25.1</b> <span class="chip pos">Trending</span><span class="sty">sellers lead (+DI 10 / −DI 32)</span></p><ul class="lv-list"><li><span>Prior day high <i>=</i> Prior overnight high</span><b class="pos">3,803.6</b><em>+85.3</em></li><li><span>NY high</span><b class="pos">3,797.7</b><em>+79.4</em></li><li><span>Overnight high</span><b class="pos">3,778.7</b><em>+60.4</em></li><li><span>NY close</span><b class="">3,767.2</b><em>+48.9</em></li><li><span>NY low</span><b class="neg">3,762.2</b><em>+43.9</em></li><li class="now"><span>▶ Price now</span><b>3,718.3</b></li><li><span>Overnight low</span><b class="neg">3,712.8</b><em>-5.5</em></li><li><span>Prior day low <i>=</i> Prior overnight low</span><b class="neg">3,662.9</b><em>-55.4</em></li></ul><p class="sub sw-h">THIS SESSION (FROM 5 PM CT)</p><ul class="sw-list"><li><span>Prior day high</span><b>3,803.6</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior day low</span><b>3,662.9</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior overnight high</span><b>3,803.6</b><span class="chip acc">UNTOUCHED</span></li><li><span>Prior overnight low</span><b>3,662.9</b><span class="chip acc">UNTOUCHED</span></li></ul></div></div><p class="note">Prior day = last full Globex day (5 PM–4 PM). NY = 8:30 AM–3:00 PM CT session. Overnight = since the 5:00 PM CT reopen (on weekends, Thursday night into Friday); prior overnight = the session before's 5:00 PM–8:30 AM. Numbers on the right = distance from price. SWEPT = this session (since 5:00 PM CT) has traded at or through the level; UNTOUCHED = not yet. ADX(14) on 15-min bars: 20 or more = trending, under 20 = choppy.</p></section>
+
+<section class="tab-panel" id="setups"><h2>FUTURES SETUPS <span class="age" data-ts="2026-12-03T21:43:06.132643-06:00" data-warn="4"></span></h2><div class="grid fut-grid"><div class="box-card neg"><div class="b-head"><b>MGC <span class="sty">1h</span></b>
           <span class="chip neg">WATCH · SHORT</span></div>
           <p class="chase">⚠ CHASING: price is 42.9 past the entry, more than half the 13.5-pt stop. Entering here makes the stop 4.2× wider. Wait for 3,761.2 or skip.</p><table class="ft"><tr><td>Entry</td><td><b>3,761.2</b></td></tr>
           <tr><td>Stop</td><td class="neg">3,774.7</td></tr>
@@ -179,15 +122,124 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11
           <p class="note">Risk 135 ticks · $135 per MGC · $1,350 per GC</p>
           <p class="note">Price ran 42.9 past the edge: wait for a pullback to 3,761.2. Now 3,718.3.</p></div></div><h3 class="subh">Box watch</h3><div class="grid fut-grid"><p class="empty">No tight boxes in MES, MNQ or MGC right now.</p></div><p class="note">Scan Thu Dec 3 · 9:43 PM CT (asia mid) · Entry = broken box edge, stop = box 50%, target = next box. 15-min and hourly bars, ~10–15 min delayed.</p></section>
 
-<section><h2>ZENFLOW BACKTESTS</h2><div class="card bt-banner"><span class="chip warn">BACKTEST · NOT A PROMISE</span> <span class="note">ZenFlow v2.7.5 on TradingView's strategy tester, Jun–Nov 2026, 1 contract held to TP3. Past simulated results on six months of data. Live fills, slippage and future markets will differ.</span></div><div class="grid stat-grid"><div class="card stat bt"><p class="sub">MGC · 15m · HELD TO TP3</p>
+<section class="tab-panel" id="backtests"><h2>ZENFLOW BACKTESTS</h2><div class="card bt-banner"><span class="chip warn">BACKTEST · NOT A PROMISE</span> <span class="note">ZenFlow v2.7.5 on TradingView's strategy tester, Jun–Nov 2026, 1 contract held to TP3. Past simulated results on six months of data. Live fills, slippage and future markets will differ.</span></div><div class="grid stat-grid"><div class="card stat bt"><p class="sub">MGC · 15m · HELD TO TP3</p>
           <b class="big pos">1.41</b><p>profit factor · 40% win</p>
           <p class="pos">+$10,049 net</p><p class="note">max drawdown $3,714</p></div><div class="card stat bt"><p class="sub">MNQ · 15m · HELD TO TP3</p>
           <b class="big warn">1.12</b><p>profit factor · 40% win</p>
           <p class="pos">+$3,650 net</p><p class="note">max drawdown $4,779</p></div><div class="card"><h3>Variants (profit factor)</h3><ul class="list bt-list"><li><span class="bt-name">Skip signals 5–6 PM CT</span><span class="bt-vals"><span class="bt-pf"><span class="sty">MGC 15m</span> <b class="pos">1.46</b></span> <span class="bt-pf"><span class="sty">MNQ 15m</span> <b class="warn">1.13</b></span></span><span class="note">a small lift on both</span></li><li><span class="bt-name">Exit at TP1 instead of TP3</span><span class="bt-vals"><span class="bt-pf"><span class="sty">MGC 15m</span> <b class="warn">1.23</b></span></span><span class="note">about half the profit</span></li><li><span class="bt-name">5-min chart</span><span class="bt-vals"><span class="bt-pf"><span class="sty">MGC 5m</span> <b class="warn">1.26</b></span> <span class="bt-pf"><span class="sty">MNQ 5m</span> <b class="warn">1.15</b></span></span><span class="note">gold does better on 15-min; MNQ about the same</span></li><li><span class="bt-name">Euro (6E)</span><span class="bt-vals"><span class="bt-pf"><span class="sty">6E 15m</span> <b class="neg">0.81</b></span></span><span class="note">loses money: don&#x27;t use on currencies</span></li></ul><p class="note">Profit factor = gross wins ÷ gross losses. Above 1 made money in the test; under 1 lost.</p></div></div></section>
 
-<section><h2>SECTOR FLOW</h2><div class="card flow"><div class="flow-row"><span class="f-name">Industrials</span><span class="f-track"><span class="f-bar pos right" style="width:50.0%"></span></span><span class="f-val pos">+3.2%</span></div><div class="flow-row"><span class="f-name">Energy</span><span class="f-track"><span class="f-bar pos right" style="width:30.4%"></span></span><span class="f-val pos">+1.9%</span></div><div class="flow-row"><span class="f-name">Communication</span><span class="f-track"><span class="f-bar pos right" style="width:9.7%"></span></span><span class="f-val pos">+0.6%</span></div><div class="flow-row"><span class="f-name">Tech</span><span class="f-track"><span class="f-bar pos right" style="width:9.1%"></span></span><span class="f-val pos">+0.6%</span></div><div class="flow-row"><span class="f-name">Health care</span><span class="f-track"><span class="f-bar pos right" style="width:7.9%"></span></span><span class="f-val pos">+0.5%</span></div><div class="flow-row"><span class="f-name">Discretionary</span><span class="f-track"><span class="f-bar neg left" style="width:0.4%"></span></span><span class="f-val neg">-0.0%</span></div><div class="flow-row"><span class="f-name">Staples</span><span class="f-track"><span class="f-bar neg left" style="width:2.4%"></span></span><span class="f-val neg">-0.2%</span></div><div class="flow-row"><span class="f-name">Financials</span><span class="f-track"><span class="f-bar neg left" style="width:20.1%"></span></span><span class="f-val neg">-1.3%</span></div><p class="note">5-day return vs SPY. Green = money flowing in.</p></div></section>
+<section class="tab-panel" id="futscore"><h2>FUTURES SCORECARD</h2><div class="grid stat-grid"><div class="card stat"><p class="sub">ALL</p>
+          <b class="big pos">+4.2R</b>
+          <p>2W 1L 1 timed out · 4 of 12 filled</p>
+          <p class="pos">+$1,154 at 1 micro each</p>
+          <p class="note">avg +1.05R per filled trade · 0 still open</p></div><div class="card stat"><p class="sub">MES</p>
+          <b class="big pos">+2.2R</b>
+          <p>1W 1L 1 timed out · 3 of 7 filled</p>
+          <p class="pos">+$255 at 1 micro each</p>
+          <p class="note">avg +0.73R per filled trade · 0 still open</p></div><div class="card stat"><p class="sub">MGC</p>
+          <b class="big pos">+0.0R</b>
+          <p>0W 0L 0 timed out · 0 of 2 filled</p>
+          <p class="pos">+$0 at 1 micro each</p>
+          <p class="note">avg +0.00R per filled trade · 0 still open</p></div><div class="card stat"><p class="sub">MNQ</p>
+          <b class="big pos">+2.0R</b>
+          <p>1W 0L 0 timed out · 1 of 3 filled</p>
+          <p class="pos">+$900 at 1 micro each</p>
+          <p class="note">avg +2.00R per filled trade · 0 still open</p></div></div><div class="grid two"><div class="card"><h3>Recent setups</h3><ul class="list"><li><b>MNQ</b> 15m short <span class="note">NO FILL +0.0R</span> <span class="note">Tue Nov 24 · 9:00 PM CT</span></li><li><b>MES</b> 15m short <span class="note">NO FILL +0.0R</span> <span class="note">Tue Nov 24 · 9:00 PM CT</span></li><li><b>MES</b> 15m long <span class="pos">WIN +2.0R</span> <span class="note">Wed Nov 18 · 8:56 PM CT</span></li><li><b>MES</b> 1h short <span class="neg">LOSS -1.0R</span> <span class="note">Wed Nov 18 · 5:15 PM CT</span></li><li><b>MNQ</b> 1h short <span class="note">NO FILL +0.0R</span> <span class="note">Sun Nov 15 · 8:58 PM CT</span></li><li><b>MES</b> 1h short <span class="note">NO FILL +0.0R</span> <span class="note">Sun Nov 15 · 8:58 PM CT</span></li><li><b>MNQ</b> 1h short <span class="pos">WIN +2.0R</span> <span class="note">Sun Nov 15 · 5:00 PM CT</span></li><li><b>MES</b> 1h short <span class="pos">TIME +1.2R</span> <span class="note">Sun Nov 15 · 5:00 PM CT</span></li><li><b>MGC</b> 15m long <span class="note">NO FILL +0.0R</span> <span class="note">Thu Nov 12 · 8:52 PM CT</span></li><li><b>MES</b> 1h long <span class="note">NO FILL +0.0R</span> <span class="note">Mon Nov 9 · 5:52 PM CT</span></li><li><b>MES</b> 1h long <span class="note">NO FILL +0.0R</span> <span class="note">Mon Nov 9 · 5:12 PM CT</span></li><li><b>MGC</b> 1h long <span class="note">NO FILL +0.0R</span> <span class="note">Sun Nov 8 · 8:46 PM CT</span></li></ul></div></div><p class="note">Futures review Sat Nov 28 · 9:39 AM CT · stop or target first; open at 2:00 AM CT = closed there; a bar touching both counts as the stop.</p></section>
 
-<section><h2>TODAY'S PICKS</h2><div class="card table-wrap"><table><thead><tr><th>Ticker</th><th>Contract</th><th>Exp</th><th>Cost</th><th>Score</th><th>Tags</th></tr></thead><tbody><tr><td><b>TSLA</b></td>
+<section class="tab-panel" id="markets"><h2>MARKET DESK <span class="age" data-ts="2026-12-04T14:18:53.543235-06:00" data-warn="4"></span></h2><div class="grid desk-grid">
+      <article class="card desk">
+        <header><div><h3>NQ</h3><p class="sub">Nasdaq-100 futures</p></div>
+          <div class="px"><b>26,927.00</b><span class="neg">▼ 0.66%</span></div></header>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,6.4 2.6,9.9 5.1,8.9 7.7,9.9 10.3,14.4 12.8,18.5 15.4,17.5 17.9,20.7 20.5,23.4 23.1,16.8 25.6,9.5 28.2,5.5 30.8,2.4 33.3,2.0 35.9,6.5 38.5,6.8 41.0,4.2 43.6,4.1 46.2,5.4 48.7,4.0 51.3,4.4 53.8,19.6 56.4,21.8 59.0,22.1 61.5,27.5 64.1,23.7 66.7,25.3 69.2,24.0 71.8,23.8 74.4,21.7 76.9,20.6 79.5,18.4 82.1,23.9 84.6,22.9 87.2,27.4 89.7,21.4 92.3,27.3 94.9,26.6 97.4,26.8 100.0,28.0" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 39</span><span class="m-track"><span class="m-fill neg" style="width:39%"></span></span></div>
+        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.25</span><span class="m-track"><span class="m-fill neu" style="width:25%"></span></span></div>
+        <div class="meter"><span class="m-label">Range</span><span class="m-val">0.7× ATR</span><span class="m-track"><span class="m-fill neu" style="width:23%"></span></span></div>
+        <p class="mini">RSI 39 · 0.7× ATR</p>
+        <p class="trend">Trend <b class="neg">DOWN</b><span class="t-ema"> · hourly EMA 9/21</span></p>
+      </article>
+      <article class="card desk">
+        <header><div><h3>ES</h3><p class="sub">S&amp;P 500 futures</p></div>
+          <div class="px"><b>7,299.00</b><span class="neg">▼ 0.58%</span></div></header>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,2.0 2.6,4.5 5.1,5.5 7.7,6.4 10.3,9.9 12.8,14.9 15.4,14.4 17.9,18.8 20.5,22.4 23.1,15.1 25.6,10.8 28.2,8.4 30.8,3.4 33.3,2.4 35.9,6.0 38.5,6.8 41.0,3.8 43.6,4.4 46.2,6.0 48.7,5.5 51.3,5.1 53.8,18.5 56.4,19.0 59.0,19.0 61.5,23.9 64.1,20.1 66.7,20.8 69.2,19.1 71.8,18.4 74.4,15.3 76.9,12.8 79.5,11.7 82.1,14.9 84.6,18.5 87.2,23.4 89.7,18.6 92.3,25.7 94.9,26.4 97.4,26.5 100.0,28.0" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 35</span><span class="m-track"><span class="m-fill neg" style="width:35%"></span></span></div>
+        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.11</span><span class="m-track"><span class="m-fill neu" style="width:11%"></span></span></div>
+        <div class="meter"><span class="m-label">Range</span><span class="m-val">0.8× ATR</span><span class="m-track"><span class="m-fill neu" style="width:28%"></span></span></div>
+        <p class="mini">RSI 35 · 0.8× ATR</p>
+        <p class="trend">Trend <b class="neg">DOWN</b><span class="t-ema"> · hourly EMA 9/21</span></p>
+      </article>
+      <article class="card desk">
+        <header><div><h3>GC</h3><p class="sub">Gold futures</p></div>
+          <div class="px"><b>3,813.10</b><span class="pos">▲ 3.12%</span></div></header>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,24.1 2.6,24.6 5.1,19.3 7.7,22.2 10.3,24.3 12.8,16.5 15.4,10.4 17.9,10.1 20.5,7.3 23.1,8.2 25.6,6.1 28.2,8.2 30.8,10.1 33.3,8.0 35.9,7.3 38.5,7.2 41.0,9.5 43.6,10.9 46.2,11.9 48.7,9.7 51.3,11.0 53.8,16.9 56.4,18.2 59.0,20.9 61.5,25.7 64.1,25.5 66.7,28.0 69.2,26.2 71.8,26.4 74.4,25.6 76.9,23.9 79.5,25.1 82.1,15.1 84.6,12.3 87.2,11.2 89.7,5.7 92.3,6.2 94.9,5.6 97.4,2.7 100.0,2.0" fill="none" stroke="var(--pos)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 71</span><span class="m-track"><span class="m-fill pos" style="width:71%"></span></span></div>
+        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.91</span><span class="m-track"><span class="m-fill warn" style="width:91%"></span></span></div>
+        <div class="meter"><span class="m-label">Range</span><span class="m-val">0.3× ATR</span><span class="m-track"><span class="m-fill neu" style="width:11%"></span></span></div>
+        <p class="mini">RSI 71 · 0.3× ATR</p>
+        <p class="trend">Trend <b class="pos">UP</b><span class="t-ema"> · hourly EMA 9/21</span></p>
+      </article>
+      <article class="card desk">
+        <header><div><h3>Nikkei</h3><p class="sub">Nikkei 225 (Tokyo)</p></div>
+          <div class="px"><b>59,976.01</b><span class="neg">▼ 0.49%</span></div></header>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,28.0 2.6,25.3 5.1,25.6 7.7,24.7 10.3,24.4 12.8,17.2 15.4,19.3 17.9,19.4 20.5,17.9 23.1,17.4 25.6,16.1 28.2,15.6 30.8,16.8 33.3,15.3 35.9,12.8 38.5,12.8 41.0,13.2 43.6,12.7 46.2,13.5 48.7,4.9 51.3,6.0 53.8,6.8 56.4,9.6 59.0,11.9 61.5,11.4 64.1,11.6 66.7,10.0 69.2,7.7 71.8,6.1 74.4,4.6 76.9,4.3 79.5,5.4 82.1,5.0 84.6,2.0 87.2,2.9 89.7,7.5 92.3,14.2 94.9,14.0 97.4,17.2 100.0,16.0" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 41</span><span class="m-track"><span class="m-fill neu" style="width:41%"></span></span></div>
+        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.09</span><span class="m-track"><span class="m-fill warn" style="width:9%"></span></span></div>
+        <div class="meter"><span class="m-label">Range</span><span class="m-val">1.0× ATR</span><span class="m-track"><span class="m-fill neu" style="width:33%"></span></span></div>
+        <p class="mini">RSI 41 · 1.0× ATR</p>
+        <p class="trend">Trend <b class="neg">DOWN</b><span class="t-ema"> · hourly EMA 9/21</span></p>
+      </article>
+      <article class="card desk">
+        <header><div><h3>Hang Seng</h3><p class="sub">Hang Seng (Hong Kong)</p></div>
+          <div class="px"><b>22,272.52</b><span class="neg">▼ 0.13%</span></div></header>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,21.4 2.6,9.1 5.1,11.1 7.7,12.6 10.3,10.3 12.8,9.3 15.4,6.4 17.9,3.3 20.5,4.3 23.1,2.0 25.6,2.9 28.2,2.1 30.8,10.2 33.3,9.5 35.9,9.1 38.5,8.1 41.0,8.0 43.6,7.5 46.2,6.1 48.7,17.2 51.3,16.7 53.8,16.1 56.4,12.3 59.0,11.9 61.5,13.3 64.1,11.6 66.7,17.6 69.2,19.7 71.8,19.2 74.4,20.5 76.9,15.9 79.5,17.4 82.1,16.6 84.6,17.6 87.2,21.2 89.7,22.0 92.3,26.0 94.9,26.9 97.4,28.0 100.0,27.1" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 34</span><span class="m-track"><span class="m-fill neg" style="width:34%"></span></span></div>
+        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.10</span><span class="m-track"><span class="m-fill warn" style="width:10%"></span></span></div>
+        <div class="meter"><span class="m-label">Range</span><span class="m-val">0.6× ATR</span><span class="m-track"><span class="m-fill neu" style="width:19%"></span></span></div>
+        <p class="mini">RSI 34 · 0.6× ATR</p>
+        <p class="trend">Trend <b class="neg">DOWN</b><span class="t-ema"> · hourly EMA 9/21</span></p>
+      </article>
+      <article class="card desk">
+        <header><div><h3>USD/JPY</h3><p class="sub">Dollar / yen</p></div>
+          <div class="px"><b>160.6440</b><span class="neg">▼ 0.10%</span></div></header>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,7.4 2.6,5.9 5.1,10.7 7.7,15.3 10.3,26.6 12.8,23.0 15.4,24.5 17.9,28.0 20.5,23.3 23.1,18.6 25.6,14.2 28.2,9.2 30.8,11.8 33.3,13.1 35.9,12.2 38.5,8.9 41.0,9.4 43.6,8.7 46.2,7.1 48.7,6.8 51.3,2.5 53.8,10.7 56.4,11.3 59.0,11.4 61.5,15.4 64.1,10.2 66.7,7.3 69.2,2.0 71.8,3.1 74.4,2.1 76.9,2.4 79.5,4.1 82.1,21.0 84.6,20.4 87.2,20.8 89.7,19.4 92.3,15.2 94.9,17.5 97.4,15.4 100.0,16.3" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 45</span><span class="m-track"><span class="m-fill neu" style="width:45%"></span></span></div>
+        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.32</span><span class="m-track"><span class="m-fill neu" style="width:32%"></span></span></div>
+        <div class="meter"><span class="m-label">Range</span><span class="m-val">0.4× ATR</span><span class="m-track"><span class="m-fill neu" style="width:12%"></span></span></div>
+        <p class="mini">RSI 45 · 0.4× ATR</p>
+        <p class="trend">Trend <b class="neg">DOWN</b><span class="t-ema"> · hourly EMA 9/21</span></p>
+      </article>
+      <article class="card desk">
+        <header><div><h3>EUR/USD</h3><p class="sub">Euro / dollar</p></div>
+          <div class="px"><b>1.0833</b><span class="pos">▲ 0.16%</span></div></header>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,14.7 2.6,12.7 5.1,15.4 7.7,12.7 10.3,8.0 12.8,6.7 15.4,8.0 17.9,8.7 20.5,18.7 23.1,18.7 25.6,11.4 28.2,15.4 30.8,19.4 33.3,17.4 35.9,16.0 38.5,18.7 41.0,15.4 43.6,15.4 46.2,18.7 48.7,22.7 51.3,18.7 53.8,20.0 56.4,18.0 59.0,18.7 61.5,20.0 64.1,23.3 66.7,24.0 69.2,26.0 71.8,22.0 74.4,28.0 76.9,22.0 79.5,24.7 82.1,6.0 84.6,6.0 87.2,2.0 89.7,2.7 92.3,10.0 94.9,8.0 97.4,8.7 100.0,8.7" fill="none" stroke="var(--pos)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 55</span><span class="m-track"><span class="m-fill neu" style="width:55%"></span></span></div>
+        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.71</span><span class="m-track"><span class="m-fill neu" style="width:71%"></span></span></div>
+        <div class="meter"><span class="m-label">Range</span><span class="m-val">0.2× ATR</span><span class="m-track"><span class="m-fill neu" style="width:5%"></span></span></div>
+        <p class="mini">RSI 55 · 0.2× ATR</p>
+        <p class="trend">Trend <b class="pos">UP</b><span class="t-ema"> · hourly EMA 9/21</span></p>
+      </article>
+      <article class="card desk">
+        <header><div><h3>SPY</h3><p class="sub">S&amp;P 500 ETF</p></div>
+          <div class="px"><b>727.73</b><span class="neg">▼ 1.53%</span></div></header>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,25.6 2.6,28.0 5.1,26.7 7.7,20.1 10.3,17.7 12.8,16.0 15.4,12.3 17.9,11.7 20.5,10.3 23.1,8.6 25.6,9.2 28.2,9.2 30.8,10.7 33.3,7.2 35.9,3.9 38.5,4.2 41.0,4.3 43.6,3.5 46.2,3.2 48.7,3.3 51.3,5.3 53.8,3.7 56.4,2.8 59.0,2.2 61.5,2.3 64.1,2.0 66.7,3.6 69.2,6.3 71.8,4.0 74.4,2.9 76.9,4.1 79.5,4.7 82.1,4.1 84.6,3.4 87.2,12.8 89.7,11.4 92.3,11.8 94.9,14.2 97.4,13.5 100.0,15.2" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 38</span><span class="m-track"><span class="m-fill neg" style="width:38%"></span></span></div>
+        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.03</span><span class="m-track"><span class="m-fill warn" style="width:3%"></span></span></div>
+        <div class="meter"><span class="m-label">Range</span><span class="m-val">1.1× ATR</span><span class="m-track"><span class="m-fill neu" style="width:38%"></span></span></div>
+        <p class="mini">RSI 38 · 1.1× ATR</p>
+        <p class="trend">Trend <b class="neg">DOWN</b><span class="t-ema"> · hourly EMA 9/21</span></p>
+      </article>
+      <article class="card desk">
+        <header><div><h3>QQQ</h3><p class="sub">Nasdaq-100 ETF</p></div>
+          <div class="px"><b>654.99</b><span class="neg">▼ 2.55%</span></div></header>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0.0,26.5 2.6,28.0 5.1,26.7 7.7,21.8 10.3,19.5 12.8,18.5 15.4,13.3 17.9,12.7 20.5,11.3 23.1,10.3 25.6,10.8 28.2,11.4 30.8,11.7 33.3,9.2 35.9,5.9 38.5,5.9 41.0,5.7 43.6,4.8 46.2,4.2 48.7,4.2 51.3,8.6 53.8,7.5 56.4,6.0 59.0,5.5 61.5,5.3 64.1,5.0 66.7,6.5 69.2,4.7 71.8,2.5 74.4,2.0 76.9,3.1 79.5,4.1 82.1,3.1 84.6,2.9 87.2,13.4 89.7,11.4 92.3,11.7 94.9,13.0 97.4,12.2 100.0,13.5" fill="none" stroke="var(--neg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+        <div class="meter"><span class="m-label">Momentum</span><span class="m-val">RSI 41</span><span class="m-track"><span class="m-fill neu" style="width:41%"></span></span></div>
+        <div class="meter"><span class="m-label">Stretch</span><span class="m-val">%B 0.10</span><span class="m-track"><span class="m-fill neu" style="width:10%"></span></span></div>
+        <div class="meter"><span class="m-label">Range</span><span class="m-val">1.1× ATR</span><span class="m-track"><span class="m-fill neu" style="width:36%"></span></span></div>
+        <p class="mini">RSI 41 · 1.1× ATR</p>
+        <p class="trend">Trend <b class="neg">DOWN</b><span class="t-ema"> · hourly EMA 9/21</span></p>
+      </article></div>
+<p class="note">Hourly bars, ~15 min delayed. The April dashboard's three signals, now on real prices. Untested: context, not trade calls.</p></section>
+
+<section class="tab-panel" id="picks"><h2>TODAY'S PICKS <span class="age" data-ts="2026-12-04T14:18:53.543235-06:00" data-warn="26"></span></h2><div class="card table-wrap"><table class="picks"><thead><tr><th>Ticker</th><th>Contract</th><th>Exp</th><th>Cost</th><th>Score</th><th>Tags</th></tr></thead><tbody><tr><td><b>TSLA</b></td>
           <td class="pos">C 425</td>
           <td>12/07</td><td>$72</td>
           <td><span class="score">70</span><span class="sty">short</span></td>
@@ -237,7 +289,9 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11
           <td><span class="score">47</span><span class="sty">lottery</span></td>
           <td><span class="tag t-F">F</span><span class="chip pos">with flow</span></td></tr></tbody></table><p class="note">B box · E earnings · F strong flow · ! warning. Scores have shown no edge yet (11/6 verdict).</p></div></section>
 
-<section><h2>BOX WATCH</h2><div class="grid box-grid"><div class="box-card neg"><div class="b-head"><b>BAC</b>
+<section class="tab-panel" id="sectors"><h2>SECTOR FLOW <span class="age" data-ts="2026-12-04T14:18:53.543235-06:00" data-warn="26"></span></h2><div class="card flow"><div class="flow-row"><span class="f-name">Industrials</span><span class="f-track"><span class="f-bar pos right" style="width:50.0%"></span></span><span class="f-val pos">+3.2%</span></div><div class="flow-row"><span class="f-name">Energy</span><span class="f-track"><span class="f-bar pos right" style="width:30.4%"></span></span><span class="f-val pos">+1.9%</span></div><div class="flow-row"><span class="f-name">Communication</span><span class="f-track"><span class="f-bar pos right" style="width:9.7%"></span></span><span class="f-val pos">+0.6%</span></div><div class="flow-row"><span class="f-name">Tech</span><span class="f-track"><span class="f-bar pos right" style="width:9.1%"></span></span><span class="f-val pos">+0.6%</span></div><div class="flow-row"><span class="f-name">Health care</span><span class="f-track"><span class="f-bar pos right" style="width:7.9%"></span></span><span class="f-val pos">+0.5%</span></div><div class="flow-row"><span class="f-name">Discretionary</span><span class="f-track"><span class="f-bar neg left" style="width:0.4%"></span></span><span class="f-val neg">-0.0%</span></div><div class="flow-row"><span class="f-name">Staples</span><span class="f-track"><span class="f-bar neg left" style="width:2.4%"></span></span><span class="f-val neg">-0.2%</span></div><div class="flow-row"><span class="f-name">Financials</span><span class="f-track"><span class="f-bar neg left" style="width:20.1%"></span></span><span class="f-val neg">-1.3%</span></div><p class="note">5-day return vs SPY. Green = money flowing in.</p></div></section>
+
+<section class="tab-panel" id="boxes"><h2>BOX WATCH <span class="age" data-ts="2026-12-04T14:18:53.543235-06:00" data-warn="26"></span></h2><div class="grid box-grid"><div class="box-card neg"><div class="b-head"><b>BAC</b>
           <span class="chip neg">Breaking down</span></div>
           <p>Edge <b>47.04</b> · now 46.56</p><p class="note">Wait for the punchback to the edge.</p></div><div class="box-card pos"><div class="b-head"><b>MCD</b>
           <span class="chip pos">Breaking up</span></div>
@@ -253,7 +307,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11
           <div class="range"><span class="r-dot" style="left:100%"></span><span class="r-mid"></span></div>
           <p class="r-lab"><span>103.13</span><span>110.12</span></p></div></div></section>
 
-<section><h2>SCORECARD</h2><div class="grid stat-grid"><div class="card stat"><p class="sub">SHORT list</p>
+<section class="tab-panel" id="scorecard"><h2>SCORECARD</h2><div class="grid stat-grid"><div class="card stat"><p class="sub">SHORT list</p>
           <b class="big pos">33%</b><p>win rate · 64W 127L · 7 open</p>
           <p class="neg">−$31 at $100/trade</p>
           <p class="note">Break-even is about 33%.</p></div><div class="card stat"><p class="sub">SWING list</p>
@@ -265,24 +319,19 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11
           <p class="note">Break-even is about 50% (misses go to zero).</p></div></div><div class="grid two"><div class="card"><h3>Top runners</h3><ul class="list"><li><b>TSLA</b> C 387.5 <span class="pos">best +1979%</span> <span class="note">now +777%</span></li><li><b>CRM</b> P 205 <span class="pos">best +1595%</span> <span class="note">now +1547%</span></li><li><b>NKE</b> P 35.5 <span class="pos">best +1350%</span> <span class="note">now +1333%</span></li><li><b>BABA</b> P 96 <span class="pos">best +1346%</span> <span class="note">now +508%</span></li><li><b>AAPL</b> C 347.5 <span class="pos">best +1307%</span> <span class="note">now +470%</span></li><li><b>AMZN</b> P 242.5 <span class="pos">best +1262%</span> <span class="note">now -100%</span></li></ul></div><div class="card"><h3>Sector test (11/9–11/20)</h3><ul class="list"><li>Defensive calls: <b>5 of 31</b> (16%)</li><li>Defensive puts: <b>1 of 15</b> (7%)</li><li>Other calls: <b>19 of 108</b> (18%)</li><li>Other puts: <b>69 of 128</b> (54%)</li><li>Tech calls: <b>11 of 48</b> (23%)</li><li>Tech puts: <b>12 of 22</b> (55%)</li></ul><p class="note">To beat: defensive calls 67%, tech calls 18%.</p></div></div>
 <p class="note">Latest review: Sat Nov 28 · 9:39 AM CT · rules: sell at +100%, cut at −50%.</p></section>
 
-<section><h2>FUTURES SCORECARD</h2><div class="grid stat-grid"><div class="card stat"><p class="sub">ALL</p>
-          <b class="big pos">+4.2R</b>
-          <p>2W 1L 1 timed out · 4 of 12 filled</p>
-          <p class="pos">+$1,154 at 1 micro each</p>
-          <p class="note">avg +1.05R per filled trade · 0 still open</p></div><div class="card stat"><p class="sub">MES</p>
-          <b class="big pos">+2.2R</b>
-          <p>1W 1L 1 timed out · 3 of 7 filled</p>
-          <p class="pos">+$255 at 1 micro each</p>
-          <p class="note">avg +0.73R per filled trade · 0 still open</p></div><div class="card stat"><p class="sub">MGC</p>
-          <b class="big pos">+0.0R</b>
-          <p>0W 0L 0 timed out · 0 of 2 filled</p>
-          <p class="pos">+$0 at 1 micro each</p>
-          <p class="note">avg +0.00R per filled trade · 0 still open</p></div><div class="card stat"><p class="sub">MNQ</p>
-          <b class="big pos">+2.0R</b>
-          <p>1W 0L 0 timed out · 1 of 3 filled</p>
-          <p class="pos">+$900 at 1 micro each</p>
-          <p class="note">avg +2.00R per filled trade · 0 still open</p></div></div><div class="grid two"><div class="card"><h3>Recent setups</h3><ul class="list"><li><b>MNQ</b> 15m short <span class="note">NO FILL +0.0R</span> <span class="note">Tue Nov 24 · 9:00 PM CT</span></li><li><b>MES</b> 15m short <span class="note">NO FILL +0.0R</span> <span class="note">Tue Nov 24 · 9:00 PM CT</span></li><li><b>MES</b> 15m long <span class="pos">WIN +2.0R</span> <span class="note">Wed Nov 18 · 8:56 PM CT</span></li><li><b>MES</b> 1h short <span class="neg">LOSS -1.0R</span> <span class="note">Wed Nov 18 · 5:15 PM CT</span></li><li><b>MNQ</b> 1h short <span class="note">NO FILL +0.0R</span> <span class="note">Sun Nov 15 · 8:58 PM CT</span></li><li><b>MES</b> 1h short <span class="note">NO FILL +0.0R</span> <span class="note">Sun Nov 15 · 8:58 PM CT</span></li><li><b>MNQ</b> 1h short <span class="pos">WIN +2.0R</span> <span class="note">Sun Nov 15 · 5:00 PM CT</span></li><li><b>MES</b> 1h short <span class="pos">TIME +1.2R</span> <span class="note">Sun Nov 15 · 5:00 PM CT</span></li><li><b>MGC</b> 15m long <span class="note">NO FILL +0.0R</span> <span class="note">Thu Nov 12 · 8:52 PM CT</span></li><li><b>MES</b> 1h long <span class="note">NO FILL +0.0R</span> <span class="note">Mon Nov 9 · 5:52 PM CT</span></li><li><b>MES</b> 1h long <span class="note">NO FILL +0.0R</span> <span class="note">Mon Nov 9 · 5:12 PM CT</span></li><li><b>MGC</b> 1h long <span class="note">NO FILL +0.0R</span> <span class="note">Sun Nov 8 · 8:46 PM CT</span></li></ul></div></div><p class="note">Futures review Sat Nov 28 · 9:39 AM CT · stop or target first; open at 2:00 AM CT = closed there; a bar touching both counts as the stop.</p></section>
-
 <footer>RESEARCH TOOL · NOT FINANCIAL ADVICE · DATA: YAHOO FINANCE<br>
-Page built Fri Dec 4, 2:19 PM CT</footer>
-</main></body></html>
+Page built Fri Dec 4, 4:49 PM CT</footer>
+</main><script>(function(){try{var now=Date.now();
+document.querySelectorAll('.age[data-ts]').forEach(function(el){var t=Date.parse(el.dataset.ts);if(isNaN(t))return;
+var m=Math.max(0,Math.round((now-t)/60000)),h=Math.floor(m/60),txt=h>=48?Math.floor(h/24)+'d':h?h+'h '+(m%60)+'m':m+'m';
+var stale=m>=60*parseFloat(el.dataset.warn||'4');el.textContent=(stale?'STALE · ':'')+'updated '+txt+' ago';
+el.classList.add(stale?'stale':'fresh');});}catch(e){}})();</script><script>(function(){var tabs=["levels","setups","backtests","futscore","markets","picks","sectors","boxes","scorecard"];
+function get(){try{return localStorage.getItem("zenTab")}catch(e){return null}}
+function show(t,save){if(tabs.indexOf(t)<0)t="levels";
+document.querySelectorAll(".tab-panel").forEach(function(p){p.classList.toggle("on",p.id===t)});
+document.querySelectorAll(".tabs a").forEach(function(a){var on=a.dataset.tab===t;a.classList.toggle("on",on);a.setAttribute("aria-selected",on);if(on&&a.scrollIntoView)a.scrollIntoView({block:"nearest",inline:"center"})});
+if(save){try{localStorage.setItem("zenTab",t)}catch(e){}try{history.replaceState(null,"","#"+t)}catch(e){}}}
+document.querySelectorAll(".tabs a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();show(a.dataset.tab,true);
+var n=document.querySelector(".tabs");if(n.getBoundingClientRect().top<0)n.scrollIntoView()})});
+window.addEventListener("hashchange",function(){show(location.hash.slice(1),true)});
+show(location.hash.slice(1)||get()||"levels",false);})();</script></body></html>

@@ -229,7 +229,8 @@ def desk_html(desk):
         {meter("Momentum", f'RSI {q["rsi"]:.0f}', q["rsi"] / 100, rsi_tone)}
         {meter("Stretch", f'%B {q["pctb"]:.2f}', q["pctb"], b_tone)}
         {meter("Range", f'{q["atr"]:.1f}× ATR', q["atr"] / 3, a_tone)}
-        <p class="trend">Trend <b class="{"pos" if q["trend"] == "up" else "neg"}">{q["trend"].upper()}</b> · hourly EMA 9/21</p>
+        <p class="mini">RSI {q["rsi"]:.0f} · {q["atr"]:.1f}× ATR</p>
+        <p class="trend">Trend <b class="{"pos" if q["trend"] == "up" else "neg"}">{q["trend"].upper()}</b><span class="t-ema"> · hourly EMA 9/21</span></p>
       </article>''')
     return '<div class="grid desk-grid">' + "".join(cards) + "</div>"
 
@@ -264,7 +265,7 @@ def picks_html(picks):
           <td>{esc(p["expiry"][5:].replace("-", "/"))}</td><td>${p["cost"]:,.0f}</td>
           <td><span class="score">{p["score"]:.0f}</span><span class="sty">{ {"short": "short", "lotto": "lottery"}.get(p["style"], "swing") }</span></td>
           <td>{tags}{flow}</td></tr>''')
-    return ('<div class="card table-wrap"><table><thead><tr><th>Ticker</th><th>Contract</th><th>Exp</th>'
+    return ('<div class="card table-wrap"><table class="picks"><thead><tr><th>Ticker</th><th>Contract</th><th>Exp</th>'
             '<th>Cost</th><th>Score</th><th>Tags</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>"
             '<p class="note">B box · E earnings · F strong flow · ! warning. Scores have shown no edge yet (11/6 verdict).</p></div>')
 
@@ -378,14 +379,21 @@ def levels_html(levels):
         dec = 1 if name == "MGC" else 2
         f = lambda x: f"{x:,.{dec}f}"
         px = lv["price"]
-        rows = sorted(lv["levels"], key=lambda l: -l["value"])
+        # Levels at the same price (e.g. prior day high = NY high) share one row.
+        rows = []
+        for l in sorted(lv["levels"], key=lambda l: -l["value"]):
+            if rows and round(rows[-1]["value"], dec) == round(l["value"], dec):
+                rows[-1]["names"].append(l["name"])
+            else:
+                rows.append(dict(value=l["value"], names=[l["name"]]))
         items, placed = [], False
         for l in rows:
             if not placed and l["value"] < px:
                 items.append(f'<li class="now"><span>▶ Price now</span><b>{f(px)}</b></li>')
                 placed = True
-            tone = "pos" if "high" in l["name"].lower() else "neg" if "low" in l["name"].lower() else ""
-            items.append(f'<li><span>{esc(l["name"])}</span><b class="{tone}">{f(l["value"])}</b>'
+            low = " ".join(l["names"]).lower()
+            tone = "pos" if "high" in low else "neg" if "low" in low else ""
+            items.append(f'<li><span>{" <i>=</i> ".join(esc(n) for n in l["names"])}</span><b class="{tone}">{f(l["value"])}</b>'
                          f'<em>{round(l["value"] - px, dec) + 0.0:+,.{dec}f}</em></li>')
         if not placed:
             items.append(f'<li class="now"><span>▶ Price now</span><b>{f(px)}</b></li>')
@@ -394,9 +402,9 @@ def levels_html(levels):
             near.append(f'{esc(lv["above"]["name"])} {f(lv["above"]["dist"])} pts above')
         if lv.get("below"):
             near.append(f'{esc(lv["below"]["name"])} {f(lv["below"]["dist"])} pts below')
-        cards.append(f'''<div class="card lv"><div class="b-head"><b>{esc(name)}</b><span class="sty">nearest: {" · ".join(near) or "—"}</span></div>
+        cards.append(f'''<div class="card lv"><div class="b-head"><b>{esc(name)}</b></div><p class="sty near">Nearest: {" · ".join(near) or "—"}</p>
           {adx_html(lv.get("adx"))}<ul class="lv-list">{"".join(items)}</ul>{sweeps_html(lv.get("sweeps"), f)}</div>''')
-    return ('<h3 class="subh">Key levels</h3><div class="grid fut-grid">' + "".join(cards) + '</div>'
+    return ('<div class="grid fut-grid">' + "".join(cards) + '</div>'
             '<p class="note">Prior day = last full Globex day (5 PM–4 PM). NY = 8:30 AM–3:00 PM CT session. '
             'Overnight = since the 5:00 PM CT reopen (on weekends, Thursday night into Friday); prior overnight = the session before\'s 5:00 PM–8:30 AM. '
             'Numbers on the right = distance from price. SWEPT = this session (since 5:00 PM CT) has traded at or through the level; '
@@ -451,7 +459,7 @@ def futures_html(fu):
     miss = fu.get("missing") or []
     miss_html = (f'<p class="warn">No data from Yahoo this run for {esc(", ".join(miss))}. '
                  'It will be retried at the next scan.</p>') if miss else ""
-    return (f'{miss_html}{levels_html(fu.get("levels"))}<h3 class="subh">Setups</h3><div class="grid fut-grid">{"".join(cards)}</div>{watch_html}'
+    return (f'{miss_html}<div class="grid fut-grid">{"".join(cards)}</div>{watch_html}'
             f'<p class="note">Scan {esc(fmt_time(fu.get("time", "")))} ({esc(fu.get("slot", ""))}) · Entry = broken box edge, '
             f'stop = box 50%, target = next box. 15-min and hourly bars, ~10–15 min delayed.</p>')
 
@@ -585,8 +593,53 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:11
 .chase{margin:6px 0;padding:7px 9px;border:1px solid rgba(255,204,51,.45);border-radius:8px;background:rgba(255,204,51,.07);color:var(--warn);font-size:12px}
 .bt-banner{padding:11px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bt-banner .note{margin:0}
 .bt-list li{display:grid;grid-template-columns:1fr;gap:2px}.bt-name{font-weight:600}.bt-vals{font-family:"Share Tech Mono",monospace}.bt-pf{margin-right:12px;white-space:nowrap}.bt-list .note{margin:0}
+.tabs{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;margin:-6px -16px 0;padding:10px 16px;background:rgba(7,11,16,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font:600 13px "DM Sans",sans-serif;color:var(--dim);text-decoration:none;padding:7px 12px;border:1px solid transparent;border-radius:8px;white-space:nowrap}
+.tabs a:hover{color:var(--text)}.tabs a.on{color:var(--accent);border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.08)}
+.tg{flex:0 0 auto;font:700 10px Orbitron,monospace;letter-spacing:.16em;text-transform:uppercase;color:#3f5568;padding:0 4px 0 12px;border-left:1px solid var(--line);margin-left:6px}.tg:first-child{border:0;margin:0;padding-left:0}
+.js .tab-panel{display:none}.js .tab-panel.on{display:block}html:not(.js) .tabs{display:none}
 @media(max-width:520px){.flow-row{grid-template-columns:92px 1fr 52px}}
+.age{font:11px "Share Tech Mono",monospace;letter-spacing:.04em;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.age.stale{color:var(--warn);border-color:rgba(255,204,51,.5);background:rgba(255,204,51,.07)}.age:empty{display:none}
+.near{margin:-4px 0 6px;margin-left:0}.lv-list i{font-style:normal;color:var(--dim)}.mini{display:none}
+@media(max-width:520px){
+.desk-grid{grid-template-columns:1fr 1fr;gap:8px}.desk{padding:11px}.desk header{flex-direction:column;gap:2px}
+.desk h3{font-size:13px}.desk .sub{display:none}.desk .px{text-align:left}.desk .px b{font-size:15px;display:inline;margin-right:6px}
+.desk .spark{height:26px;margin:6px 0 4px}.desk .meter{display:none}.mini{display:block;font:10px "Share Tech Mono",monospace;color:var(--dim)}
+.desk .trend{margin-top:4px}.t-ema{display:none}
+.picks{min-width:0}.picks thead{display:none}.picks tbody,.picks tr{display:block}
+.picks tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:10px 14px;border-bottom:1px solid rgba(28,40,54,.6)}
+.picks td{padding:0;border:0;white-space:normal}.picks td:nth-child(3):before{content:"exp ";color:var(--dim)}
+.picks td:nth-child(3),.picks td:nth-child(6){text-align:right}.picks td:nth-child(4){color:var(--dim)}
+.picks tr:hover td{background:none}}
 """
+
+
+def age_chip(iso, warn_hours):
+    """Filled in by AGE_JS in the viewer's browser: how old the data is, flagged STALE past warn_hours."""
+    if not iso:
+        return ""
+    return f'<span class="age" data-ts="{esc(iso)}" data-warn="{warn_hours}"></span>'
+
+
+AGE_JS = """<script>(function(){try{var now=Date.now();
+document.querySelectorAll('.age[data-ts]').forEach(function(el){var t=Date.parse(el.dataset.ts);if(isNaN(t))return;
+var m=Math.max(0,Math.round((now-t)/60000)),h=Math.floor(m/60),txt=h>=48?Math.floor(h/24)+'d':h?h+'h '+(m%60)+'m':m+'m';
+var stale=m>=60*parseFloat(el.dataset.warn||'4');el.textContent=(stale?'STALE · ':'')+'updated '+txt+' ago';
+el.classList.add(stale?'stale':'fresh');});}catch(e){}})();</script>"""
+
+
+TAB_JS = """<script>(function(){var tabs=["levels","setups","backtests","futscore","markets","picks","sectors","boxes","scorecard"];
+function get(){try{return localStorage.getItem("zenTab")}catch(e){return null}}
+function show(t,save){if(tabs.indexOf(t)<0)t="levels";
+document.querySelectorAll(".tab-panel").forEach(function(p){p.classList.toggle("on",p.id===t)});
+document.querySelectorAll(".tabs a").forEach(function(a){var on=a.dataset.tab===t;a.classList.toggle("on",on);a.setAttribute("aria-selected",on);if(on&&a.scrollIntoView)a.scrollIntoView({block:"nearest",inline:"center"})});
+if(save){try{localStorage.setItem("zenTab",t)}catch(e){}try{history.replaceState(null,"","#"+t)}catch(e){}}}
+document.querySelectorAll(".tabs a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();show(a.dataset.tab,true);
+var n=document.querySelector(".tabs");if(n.getBoundingClientRect().top<0)n.scrollIntoView()})});
+window.addEventListener("hashchange",function(){show(location.hash.slice(1),true)});
+show(location.hash.slice(1)||get()||"levels",false);})();</script>"""
 
 
 def render():
@@ -598,32 +651,40 @@ def render():
 <title>Zen Quant Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body><main>
+<style>{CSS}</style><script>document.documentElement.classList.add("js")</script></head><body><main>
 <div class="top"><div><h1>ZEN QUANT DESK</h1>
 <p>REAL DATA · BOX SCANNER · SECTOR FLOW · FUTURES DESK</p></div>
 <div class="live"><span class="dot"></span>Last scan {esc(fmt_time(scan.get("time", "")))}{" (evening)" if scan.get("session") == "pm" else ""} · futures {esc(fmt_time((d.get("futures") or {}).get("time", "")))}</div></div>
 
-<section><h2>MARKET DESK</h2>{desk_html(d.get("desk"))}
+<nav class="tabs" role="tablist" aria-label="Sections">
+<span class="tg">Futures</span><a href="#levels" data-tab="levels">Key levels</a><a href="#setups" data-tab="setups">Setups</a><a href="#backtests" data-tab="backtests">Backtests</a><a href="#futscore" data-tab="futscore">Futures score</a>
+<span class="tg">Markets</span><a href="#markets" data-tab="markets">Market desk</a>
+<span class="tg">Stocks</span><a href="#picks" data-tab="picks">Picks</a><a href="#sectors" data-tab="sectors">Sector flow</a><a href="#boxes" data-tab="boxes">Box watch</a><a href="#scorecard" data-tab="scorecard">Scorecard</a>
+</nav>
+
+<section class="tab-panel" id="levels"><h2>KEY LEVELS · ASIA SESSION {age_chip((d.get("futures") or {}).get("time"), 4)}</h2>{levels_html((d.get("futures") or {}).get("levels")) or '<p class="empty">Key levels appear after the first Asia-session scan (Sun–Thu, about 5:30 PM and 9:00 PM CT).</p>'}</section>
+
+<section class="tab-panel" id="setups"><h2>FUTURES SETUPS {age_chip((d.get("futures") or {}).get("time"), 4)}</h2>{futures_html(d.get("futures"))}</section>
+
+<section class="tab-panel" id="backtests"><h2>ZENFLOW BACKTESTS</h2>{backtests_html()}</section>
+
+<section class="tab-panel" id="futscore"><h2>FUTURES SCORECARD</h2>{futures_review_html(d.get("futures_review"))}</section>
+
+<section class="tab-panel" id="markets"><h2>MARKET DESK {age_chip(d.get("desk_time"), 4)}</h2>{desk_html(d.get("desk"))}
 <p class="note">Hourly bars, ~15 min delayed. The April dashboard's three signals, now on real prices. Untested: context, not trade calls.</p></section>
 
-<section><h2>FUTURES · ASIA SESSION</h2>{futures_html(d.get("futures"))}</section>
+<section class="tab-panel" id="picks"><h2>TODAY'S PICKS {age_chip(scan.get("time"), 26)}</h2>{picks_html(scan.get("picks"))}</section>
 
-<section><h2>ZENFLOW BACKTESTS</h2>{backtests_html()}</section>
+<section class="tab-panel" id="sectors"><h2>SECTOR FLOW {age_chip(scan.get("time"), 26)}</h2>{sector_html(scan.get("rs"))}</section>
 
-<section><h2>SECTOR FLOW</h2>{sector_html(scan.get("rs"))}</section>
+<section class="tab-panel" id="boxes"><h2>BOX WATCH {age_chip(scan.get("time"), 26)}</h2>{boxes_html(scan.get("watches"))}</section>
 
-<section><h2>TODAY'S PICKS</h2>{picks_html(scan.get("picks"))}</section>
-
-<section><h2>BOX WATCH</h2>{boxes_html(scan.get("watches"))}</section>
-
-<section><h2>SCORECARD</h2>{review_html(rv)}
+<section class="tab-panel" id="scorecard"><h2>SCORECARD</h2>{review_html(rv)}
 <p class="note">Latest review: {esc(fmt_time((rv or {}).get("time", "")))} · rules: sell at +100%, cut at −50%.</p></section>
-
-<section><h2>FUTURES SCORECARD</h2>{futures_review_html(d.get("futures_review"))}</section>
 
 <footer>RESEARCH TOOL · NOT FINANCIAL ADVICE · DATA: YAHOO FINANCE<br>
 Page built {esc(built.strftime("%a %b %-d, %-I:%M %p CT"))}</footer>
-</main></body></html>"""
+</main>{AGE_JS}{TAB_JS}</body></html>"""
     os.makedirs(DOCS, exist_ok=True)
     open(os.path.join(DOCS, "index.html"), "w").write(page)
     open(os.path.join(DOCS, ".nojekyll"), "w").write("")
