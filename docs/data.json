@@ -1711,5 +1711,34 @@
   "2026-12-03 am",
   "2026-12-04 am",
   "2026-12-04 pm"
+ ],
+ "futures_pending": [
+  {
+   "contract": "MGC",
+   "tf": "1h",
+   "dir": -1,
+   "time": "2026-12-03T21:43:06.132643-06:00",
+   "entry": 3761.2,
+   "state": "extended",
+   "failed": ""
+  },
+  {
+   "contract": "MGC",
+   "tf": "15m",
+   "dir": -1,
+   "time": "2026-12-03T17:45:43.638366-06:00",
+   "entry": 3763.5,
+   "state": "extended",
+   "failed": ""
+  },
+  {
+   "contract": "MNQ",
+   "tf": "15m",
+   "dir": 1,
+   "time": "2026-11-30T21:41:43.732231-06:00",
+   "entry": 27198.75,
+   "state": "retest",
+   "failed": "2026-11-30T23:00:00-06:00"
+  }
  ]
 }

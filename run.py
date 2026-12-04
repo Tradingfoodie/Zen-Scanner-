@@ -1,5 +1,5 @@
 """Zen Scanner on GitHub: runs the stock scan on weekdays (~11:30 Central), the futures scan
-on Asia-session evenings (Sun-Thu ~5:30 PM and ~9:00 PM Central) and the review on Saturdays,
+every half hour on Asia-session evenings (Sun-Thu 5 PM to midnight Central) and the review on Saturdays,
 then writes README.md / FUTURES.md / REVIEW.md and rebuilds the website (docs/)."""
 import contextlib
 import datetime as dt
@@ -22,14 +22,13 @@ manual = (os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
 mode = os.environ.get("ZEN_MODE", "auto").strip().lower()
 stamp = now.strftime("%a %m/%d %I:%M %p Central")
 
-# Asia-session futures scans, Sunday-Thursday evenings (Central). Each schedule has a
-# summer and a winter copy in zen.yml; only the copy that lands inside a window runs.
-FUT_SLOTS = [("asia open", dt.time(17, 0), dt.time(19, 0)),
-             ("asia mid", dt.time(20, 45), dt.time(23, 0))]
+# Asia-session futures scans, Sunday-Thursday evenings (Central): one scan per half hour from
+# 5:00 PM to midnight. The 15-min watch runs (zen.yml, :04/:19/:34/:49 UTC) carry them: the
+# first run at least SCAN_DELAY_MIN into each half hour does the scan (Yahoo's data runs
+# ~10 min behind, so a scan right at 5:00 would miss the open); the others just watch.
+FUT_WINDOW = (dt.time(17, 0), dt.time(23, 59, 59))
+SCAN_DELAY_MIN = 10
 ASIA_DAYS = (6, 0, 1, 2, 3)   # Sun, Mon, Tue, Wed, Thu
-# The 15-min watch runs also land in these windows; the scan itself waits until these times
-# (Yahoo's data runs ~10 min behind, so a scan right at 5:00 would miss the open).
-SLOT_START = {"asia open": dt.time(17, 10), "asia mid": dt.time(20, 55)}
 
 
 def in_asia_watch():
@@ -39,20 +38,27 @@ def in_asia_watch():
 
 
 def futures_slot():
-    if now.weekday() not in ASIA_DAYS:
+    """'asia open' (5-7 PM) or 'asia mid' (7 PM-midnight) inside the scan window, else None."""
+    if now.weekday() not in ASIA_DAYS or not (FUT_WINDOW[0] <= now.time() <= FUT_WINDOW[1]):
         return None
-    for name, a, b in FUT_SLOTS:
-        if a <= now.time() <= b:
-            return name
-    return None
+    return "asia open" if now.time() < dt.time(19, 0) else "asia mid"
+
+
+def futures_key():
+    """One futures scan per half hour: '2026-12-06 17:30'."""
+    return f"{now:%Y-%m-%d} {now.hour:02d}:{0 if now.minute < 30 else 30:02d}"
+
+
+def scan_due():
+    return now.minute % 30 >= SCAN_DELAY_MIN
 
 
 if mode == "auto":
     slot = futures_slot()
-    done = slot and zen_site.load().get("futures_key") == f"{now:%Y-%m-%d} {slot}"
+    done = slot and zen_site.load().get("futures_key") == futures_key()
     if now.weekday() == 5:
         mode = "review"
-    elif slot and not done and now.time() >= SLOT_START[slot]:
+    elif slot and not done and scan_due():
         mode = "futures"
     elif in_asia_watch():
         mode = "watch"
@@ -139,10 +145,14 @@ if mode == "watch":
 if mode == "futures":
     slot = futures_slot() or "manual"
     if not manual:
-        key = f"{now:%Y-%m-%d} {slot}"
+        key = futures_key()
         if zen_site.load().get("futures_key") == key:
             print("Futures already scanned for", key)
             sys.exit(0)
+    # This run replaces a 15-min watch run, so do the failed-setup check first.
+    if in_asia_watch():
+        wout = capture_safe(zf.run_watch, now)
+        print(wout.strip() or "Watch: nothing failed.")
     out = capture(zf.run_futures, now, slot)
     open("FUTURES.md", "w").write(
         f"# Zen Futures (Asia session)\n\n**{slot}** · {stamp}\n\n```\n{out.strip()}\n```\n\n"
@@ -153,7 +163,7 @@ if mode == "futures":
             zen_site.update_futures(zf, now)
             if not manual:
                 d = zen_site.load()
-                d["futures_key"] = f"{now:%Y-%m-%d} {slot}"
+                d["futures_key"] = futures_key()
                 zen_site.save(d)
         except Exception as e:
             print("website futures update failed:", e)

@@ -198,6 +198,10 @@ def update_futures(zf, now):
                         setups=r.get("setups", []), watches=r.get("watches", []),
                         levels=r.get("levels", {}), missing=r.get("missing", []))
     try:
+        d["futures_pending"] = pending_setups(zf.read_log())
+    except Exception:
+        pass
+    try:
         desk = desk_signals(zf.z.yf)
         if desk:
             d["desk"], d["desk_time"] = desk, now.isoformat()
@@ -207,18 +211,32 @@ def update_futures(zf, now):
     save(d)
 
 
+def pending_setups(log, limit=10):
+    if log is None or log.empty:
+        return []
+    op = log[log["grade"].astype(str) == "open"].tail(limit)
+    out = []
+    for _, r in op.iloc[::-1].iterrows():
+        ft = r.get("failed_time")
+        out.append(dict(contract=r["contract"], tf=r["tf"], dir=int(r["dir"]), time=str(r["scan_time"]),
+                        entry=num(r["entry"]), state=txt(r.get("state")),
+                        failed=txt(ft) if isinstance(ft, str) and ft else ""))
+    return out
+
+
 def update_futures_review(zf, now):
     d = load()
     log = zf.LAST_REVIEW
     if log is None or log.empty:
         return
-    done = log[log["grade"].isin(["WIN", "LOSS", "TIME", "NO FILL"])].tail(12)
+    done = log[log["grade"].isin(["WIN", "LOSS", "TIME", "NO FILL"])].tail(30)
     recent = []
     for _, r in done.iloc[::-1].iterrows():
         recent.append(dict(contract=r["contract"], tf=r["tf"], dir=int(r["dir"]),
                            time=str(r["scan_time"]), entry=num(r["entry"]), grade=r["grade"],
                            result_r=num(r["result_r"], 0)))
     d["futures_review"] = dict(time=now.isoformat(), stats=zf.review_stats(log), recent=recent)
+    d["futures_pending"] = pending_setups(log)
     save(d)
 
 
@@ -585,7 +603,24 @@ def backtests_html():
             f'<p class="note">Profit factor = gross wins ÷ gross losses. Above 1 made money in the test; under 1 lost.</p></div></div>')
 
 
-def futures_review_html(fr):
+def pending_html(pending):
+    if not pending:
+        return ""
+    rows = []
+    for r in pending:
+        if r["failed"]:
+            chip = '<span class="chip neg">failed · not graded</span>'
+        elif r["state"] == "extended":
+            chip = '<span class="chip neu">waiting for retest</span>'
+        else:
+            chip = '<span class="chip acc">pending</span>'
+        rows.append(f'<li><b>{esc(r["contract"])}</b> {esc(r["tf"])} {"long" if r["dir"] == 1 else "short"} '
+                    f'at {r["entry"]:,.{1 if r["contract"] == "MGC" else 2}f} {chip} <span class="note">{esc(fmt_time(r["time"]))}</span></li>')
+    return (f'<div class="card"><h3>Since the last review</h3><ul class="list">{"".join(rows)}</ul>'
+            f'<p class="note">Logged but not graded yet. The Saturday review scores them (fill, win, loss).</p></div>')
+
+
+def futures_review_html(fr, pending=None):
     if not fr or not fr.get("stats"):
         return '<p class="empty">The futures scorecard fills in once logged setups have played out (graded at each Saturday review).</p>'
     cards = []
@@ -598,8 +633,8 @@ def futures_review_html(fr):
           <p class="{tone}">{"+" if s["dollars_micro"] >= 0 else "−"}${abs(s["dollars_micro"]):,.0f} at 1 micro each</p>
           <p class="note">avg {s["avg_r"]:+.2f}R per filled trade · {s["open"]} still open</p></div>''')
     recent = fr.get("recent", [])
-    filled = [r for r in recent if r["grade"] != "NO FILL"]
-    nofill = len(recent) - len(filled)
+    filled = [r for r in recent if r["grade"] != "NO FILL"][:10]
+    nofill = sum(r["grade"] == "NO FILL" for r in recent)
     rec = "".join(f'<li><b>{esc(r["contract"])}</b> {esc(r["tf"])} {"long" if r["dir"] == 1 else "short"} '
                   f'<span class="{"pos" if r["result_r"] > 0 else "neg" if r["result_r"] < 0 else "note"}">{esc(r["grade"])} {r["result_r"]:+.1f}R</span> '
                   f'<span class="note">{esc(fmt_time(r["time"]))}</span></li>' for r in filled)
@@ -607,7 +642,7 @@ def futures_review_html(fr):
     nf = (f'<p class="note">+ {nofill} more setup{"s" if nofill != 1 else ""} never reached the entry (no fill).</p>'
           if nofill else "")
     return (f'<div class="grid stat-grid">{"".join(cards)}</div>'
-            f'<div class="grid two"><div class="card"><h3>Recent setups</h3><ul class="list">{rec}</ul>{nf}</div></div>'
+            f'<div class="grid two">{pending_html(pending)}<div class="card"><h3>Recent setups (graded)</h3><ul class="list">{rec}</ul>{nf}</div></div>'
             f'<p class="note">Futures review {esc(fmt_time(fr.get("time", "")))} · stop or target first; '
             f'open at 2:00 AM CT = closed there; a bar touching both counts as the stop.</p>')
 
@@ -764,7 +799,7 @@ def render():
 
 <section class="tab-panel" id="backtests"><h2>ZENFLOW BACKTESTS</h2>{backtests_html()}</section>
 
-<section class="tab-panel" id="futscore"><h2>FUTURES SCORECARD</h2>{futures_review_html(d.get("futures_review"))}</section>
+<section class="tab-panel" id="futscore"><h2>FUTURES SCORECARD</h2>{futures_review_html(d.get("futures_review"), d.get("futures_pending"))}</section>
 
 <section class="tab-panel" id="markets"><h2>MARKET DESK {age_chip(d.get("desk_time"), 4)}</h2>{desk_html(d.get("desk"))}
 <p class="note">Hourly bars, ~15 min delayed. The April dashboard's three signals, now on real prices. Untested: context, not trade calls.</p></section>
