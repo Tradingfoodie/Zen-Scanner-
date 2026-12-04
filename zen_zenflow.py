@@ -197,8 +197,11 @@ LAST = {}                  # results of the latest run (used by the website)
 def _download(zf, interval, period):
     """{micro: OHLCV DataFrame in Central time}; like zen_futures.download but keeps Volume."""
     out = {}
-    for micro, full, sym, mpv, fpv, tick in zf.CONTRACTS:
-        for attempt in range(3):
+    for micro, full, full_sym, mpv, fpv, tick in zf.CONTRACTS:
+        # The micro's own bars (MNQ=F, MES=F, MGC=F) match TradingView's MNQ1!/MES1!/MGC1!
+        # best: ZenFlow's volume filter compares each bar with that contract's own volume.
+        for attempt in range(4):
+            sym = f"{micro}=F" if attempt < 2 else full_sym
             try:
                 d = zf.z.yf.download(sym, period=period, interval=interval, auto_adjust=False,
                                      progress=False, threads=False)

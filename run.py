@@ -129,7 +129,7 @@ def zenflow_step(alert=True):
     """ZenFlow v2.7.5 A+ signals on 15m and 5m (all hours): log, phone alerts, website.
     The site and report are only rewritten when the log changed, so quiet runs commit nothing."""
     import zen_zenflow as zz
-    out = capture_safe(zz.run, zf, now, alert)
+    out = capture_safe(lambda: print(zz.run(zf, now, alert)))
     print(out)
     if zz.LAST.get("changed") or mode == "zenflow":
         open("ZENFLOW.md", "w").write(f"# ZenFlow signals (bot)\n\n{stamp}\n\n```\n{out.strip()}\n```\n")
