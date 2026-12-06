@@ -1,13 +1,12 @@
 # ZenFlow signals (bot)
 
-Fri 12/04 05:21 PM Central
+Sun 12/06 05:11 PM Central
 
 ```
-MES 15m: 84 signals since 09/24 · 29W of 83 closed · PF 1.05 · net $269 at 1 micro
-MNQ 15m: 67 signals since 09/24 · 30W of 66 closed · PF 1.47 · net $5,158 at 1 micro
-MGC 15m: 76 signals since 09/24 · 29W of 75 closed · PF 1.26 · net $2,340 at 1 micro
-MES 5m: 171 signals since 09/24 · 58W of 170 closed · PF 1.65 · net $5,044 at 1 micro
-MNQ 5m: 170 signals since 09/24 · 55W of 169 closed · PF 1.23 · net $4,990 at 1 micro
-MGC 5m: 184 signals since 09/24 · 55W of 183 closed · PF 0.92 · net $-1,458 at 1 micro
-New signals this run: 0 fresh, 752 newly logged, 0 alert(s) sent.
+MES 15m: 80 signals since 09/27 · 28W of 79 closed · PF 1.11 · net $619 at 1 micro
+MNQ 15m: 66 signals since 09/27 · 29W of 65 closed · PF 1.42 · net $4,530 at 1 micro
+MGC 15m: 73 signals since 09/27 · 28W of 72 closed · PF 1.26 · net $2,271 at 1 micro
+MES 5m: 166 signals since 09/27 · 58W of 166 closed · PF 1.70 · net $5,199 at 1 micro
+MNQ 5m: 164 signals since 09/27 · 55W of 164 closed · PF 1.31 · net $6,404 at 1 micro
+New signals this run: 0 fresh, 0 newly logged, 0 alert(s) sent.
 ```
