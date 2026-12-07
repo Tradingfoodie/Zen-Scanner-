@@ -251,9 +251,18 @@ def read_log():
     return log[LOG_COLS]
 
 
-def update_log(rows, now):
-    """Add new signals; recompute recent ones (their results fill in); leave old history alone."""
+def update_log(rows, now, computed=None):
+    """Add new signals; recompute recent ones (their results fill in); leave old history alone.
+    A recent signal that no longer shows up for a chart computed this run (Yahoo revised the
+    bar it fired on) is removed, so it can't sit in the log as a phantom 'Open' trade."""
     log = read_log()
+    if computed and not log.empty:
+        cut = (now - dt.timedelta(days=REFRESH_DAYS)).isoformat()
+        keys = {r["key"] for r in rows}
+        t_ct = pd.to_datetime(log["time"], utc=True).dt.tz_convert(now.tzinfo)
+        stale = [((c, tf) in computed) and (t >= pd.Timestamp(cut)) and (k not in keys)
+                 for c, tf, t, k in zip(log["contract"], log["tf"], t_ct, log["key"])]
+        log = log[[not x for x in stale]].reset_index(drop=True)
     known = dict(zip(log["key"], log.index))
     cutoff = now - dt.timedelta(days=REFRESH_DAYS)
     new_keys = []
@@ -300,7 +309,7 @@ def alert_text(r):
 def run(zf, now, alert=True):
     """Compute ZenFlow signals on 15m and 5m for every contract, update the log, alert on
     fresh ones. Returns printable text."""
-    lines, rows, recent_open = [], [], []
+    lines, rows, recent_open, computed = [], [], [], set()
     for tf, interval, period in FRAMES:
         data = _download(zf, interval, period)
         for micro, full, sym, mpv, fpv, tick in zf.CONTRACTS:
@@ -311,13 +320,17 @@ def run(zf, now, alert=True):
                 lines.append(f"{micro} {tf}: no data from Yahoo this run")
                 continue
             df = _closed_only(df, tf, now)
+            # Yahoo's newest bar can still be partial (its feed runs ~10 min behind) and its
+            # volume fills in later, so ZenFlow only looks at bars that have a newer bar after them.
+            df = df.iloc[:-1]
             trades = signals(df, micro, tick, mpv)
+            computed.add((micro, tf))
             rows += [_row(t, tf) for t in trades]
             st = stats(trades)
             pf = f"{st['pf']:.2f}" if st["pf"] is not None else "—"
             lines.append(f"{micro} {tf}: {len(trades)} signals since {df.index[0]:%m/%d} · "
                          f"{st['wins']}W of {st['n']} closed · PF {pf} · net ${st['net']:,.0f} at 1 micro")
-    log, new_keys, changed = update_log(rows, now)
+    log, new_keys, changed = update_log(rows, now, computed)
     fresh = []
     for r in rows:
         if r["key"] not in new_keys:
