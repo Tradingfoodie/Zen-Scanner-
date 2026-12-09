@@ -1721,7 +1721,7 @@
   }
  ],
  "zenflow": {
-  "time": "2026-12-08T22:35:33.319788-06:00",
+  "time": "2026-12-09T00:37:36.930858-06:00",
   "recent": [
    {
     "contract": "MGC",
@@ -1755,7 +1755,7 @@
     "wide": true,
     "adx": 25.0,
     "result": "Open",
-    "tp": 1,
+    "tp": 2,
     "r": null,
     "usd": null
    },
@@ -1773,7 +1773,7 @@
     "wide": true,
     "adx": 26.2,
     "result": "Open",
-    "tp": 1,
+    "tp": 2,
     "r": null,
     "usd": null
    },
