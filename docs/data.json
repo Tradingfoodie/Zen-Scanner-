@@ -1737,8 +1737,26 @@
   }
  ],
  "zenflow": {
-  "time": "2026-12-11T02:09:16.826996-06:00",
+  "time": "2026-12-11T02:38:57.054726-06:00",
   "recent": [
+   {
+    "contract": "MNQ",
+    "tf": "5m",
+    "time": "2026-12-11T02:15:00-06:00",
+    "dir": -1,
+    "entry": 25669.25,
+    "stop": 25786.0,
+    "tp1": 25552.5,
+    "tp2": 25435.75,
+    "tp3": 25319.0,
+    "risk_usd": 233.5,
+    "wide": true,
+    "adx": 22.2,
+    "result": "Open",
+    "tp": 0,
+    "r": null,
+    "usd": null
+   },
    {
     "contract": "MES",
     "tf": "15m",
@@ -1770,10 +1788,10 @@
     "risk_usd": 204.0,
     "wide": false,
     "adx": 47.8,
-    "result": "Open",
+    "result": "Stopped after TP1",
     "tp": 1,
-    "r": null,
-    "usd": null
+    "r": -1.0,
+    "usd": -204.0
    },
    {
     "contract": "MES",
@@ -1789,7 +1807,7 @@
     "wide": false,
     "adx": 31.5,
     "result": "Open",
-    "tp": 1,
+    "tp": 2,
     "r": null,
     "usd": null
    },
@@ -1806,10 +1824,10 @@
     "risk_usd": 160.0,
     "wide": false,
     "adx": 33.0,
-    "result": "Open",
-    "tp": 2,
-    "r": null,
-    "usd": null
+    "result": "TP3",
+    "tp": 3,
+    "r": 3.0,
+    "usd": 480.0
    },
    {
     "contract": "MNQ",
@@ -2170,24 +2188,6 @@
     "tp": 0,
     "r": -1.0,
     "usd": -58.75
-   },
-   {
-    "contract": "MNQ",
-    "tf": "5m",
-    "time": "2026-12-08T17:35:00-06:00",
-    "dir": -1,
-    "entry": 26588.75,
-    "stop": 26644.25,
-    "tp1": 26533.25,
-    "tp2": 26477.75,
-    "tp3": 26422.25,
-    "risk_usd": 111.0,
-    "wide": true,
-    "adx": 29.5,
-    "result": "Stopped",
-    "tp": 0,
-    "r": -1.0,
-    "usd": -111.0
    }
   ],
   "stats": [
@@ -2216,12 +2216,12 @@
    {
     "contract": "MGC",
     "tf": "15m",
-    "n": 82,
+    "n": 83,
     "wins": 31,
-    "net": 2257.0,
-    "pf": 1.2266974688629972,
-    "asia": 45,
-    "asia_net": 2319.0,
+    "net": 2053.0,
+    "pf": 1.2020669291338584,
+    "asia": 46,
+    "asia_net": 2115.0,
     "since": "2026-09-25T06:00:00-05:00"
    },
    {
@@ -2238,12 +2238,12 @@
    {
     "contract": "MNQ",
     "tf": "5m",
-    "n": 178,
-    "wins": 58,
-    "net": 5484.0,
-    "pf": 1.2357340898832936,
-    "asia": 83,
-    "asia_net": 4237.0,
+    "n": 179,
+    "wins": 59,
+    "net": 5964.0,
+    "pf": 1.256367270617061,
+    "asia": 84,
+    "asia_net": 4717.0,
     "since": "2026-09-25T01:05:00-05:00"
    }
   ]
