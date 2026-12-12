@@ -1,6 +1,6 @@
 # Zen Review
 
-Sat 12/12 04:08 AM Central
+Sat 12/12 09:55 AM Central
 
 ```
 (skipped 8 picks from the old copy, 11/6 9:03am)
@@ -16,12 +16,12 @@ biggest peaks across all picks
    paid $42 | best +3114% | now +2914%
 
 #2 VZ CALL 48  exp 12/04
-   short | scanned 12/01 | score 59
+   lotto | scanned 12/01 | score 60
    paid $6 | best +2150% | now +650%
    box retest
 
 #3 VZ CALL 48  exp 12/04
-   lotto | scanned 12/01 | score 60
+   short | scanned 12/01 | score 59
    paid $6 | best +2150% | now +650%
    box retest
 
