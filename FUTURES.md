@@ -1,19 +1,19 @@
 # Zen Futures (Asia session)
 
-**asia mid** · Mon 12/14 10:28 PM Central
+**asia mid** · Tue 12/15 09:28 PM Central
 
 ```
-===== FUTURES · ASIA ASIA MID · Mon 12/14 10:28 PM Central =====
-1. MGC 15m LONG  extended entry 3,703.00  stop 3,691.10  target 3,782.80  R 6.7  risk $119/micro ($1,190 full)
-   15m trend UP
+===== FUTURES · ASIA ASIA MID · Tue 12/15 09:28 PM Central =====
+1. MNQ  1h SHORT retest   entry 26,212.25  stop 26,362.00  target 25,912.50  R 2.0  risk $300/micro ($2,995 full)
+   15m trend UP  << trend doesn't agree, treat as a watch
 
 Key levels (15-min bars, Central):
-  MES now 7,096.25 | Prior day high 7,194.25  Prior day low 7,038.75  NY high 7,194.25  NY low 7,049.00  NY close 7,049.75  Overnight high 7,105.50  Overnight low 7,058.75  Prior overnight high 7,167.25  Prior overnight low 7,073.75
-      Prior day high UNTOUCHED | Prior day low UNTOUCHED | Prior overnight high UNTOUCHED | Prior overnight low SWEPT | ADX(14) 15m 26.8 Trending
-  MNQ now 26,352.25 | Prior day high 26,770.50  Prior day low 26,179.25  NY high 26,770.50  NY low 26,236.75  NY close 26,238.50  Overnight high 26,441.75  Overnight low 26,247.00  Prior overnight high 26,560.00  Prior overnight low 26,247.25
-      Prior day high UNTOUCHED | Prior day low UNTOUCHED | Prior overnight high UNTOUCHED | Prior overnight low SWEPT | ADX(14) 15m 16.0 Choppy
-  MGC now 3,718.7 | Prior day high 3,770.5  Prior day low 3,675.8  NY high 3,722.3  NY low 3,675.8  NY close 3,683.2  Overnight high 3,721.7  Overnight low 3,673.3  Prior overnight high 3,770.5  Prior overnight low 3,696.5
-      Prior day high UNTOUCHED | Prior day low SWEPT | Prior overnight high UNTOUCHED | Prior overnight low SWEPT | ADX(14) 15m 25.8 Trending
+  MES now 6,992.25 | Prior day high 7,126.00  Prior day low 6,957.50  NY high 7,094.50  NY low 6,957.50  NY close 6,958.25  Overnight high 6,995.75  Overnight low 6,922.25  Prior overnight high 7,126.00  Prior overnight low 7,058.75
+      Prior day high UNTOUCHED | Prior day low SWEPT | Prior overnight high UNTOUCHED | Prior overnight low SWEPT | ADX(14) 15m 25.5 Trending
+  MNQ now 26,211.50 | Prior day high 26,579.00  Prior day low 26,001.00  NY high 26,544.00  NY low 26,001.00  NY close 26,002.75  Overnight high 26,243.75  Overnight low 25,811.50  Prior overnight high 26,579.00  Prior overnight low 26,247.00
+      Prior day high UNTOUCHED | Prior day low SWEPT | Prior overnight high UNTOUCHED | Prior overnight low SWEPT | ADX(14) 15m 22.3 Trending
+  MGC now 3,710.5 | Prior day high 3,748.2  Prior day low 3,673.3  NY high 3,748.2  NY low 3,699.6  NY close 3,724.1  Overnight high 3,727.2  Overnight low 3,690.5  Prior overnight high 3,734.5  Prior overnight low 3,673.3
+      Prior day high UNTOUCHED | Prior day low UNTOUCHED | Prior overnight high UNTOUCHED | Prior overnight low UNTOUCHED | ADX(14) 15m 15.3 Choppy
 
 Phone alert sent for 1 new setup(s).
 ```
