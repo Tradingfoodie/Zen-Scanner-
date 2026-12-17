@@ -1,6 +1,6 @@
 # Zen Scanner
 
-**Scan 2026-12-16** · Wed 12/16 12:38 PM Central
+**Scan 2026-12-17** · Thu 12/17 12:06 PM Central
 
 ```
 Scanning 83 tickers... (3-6 min)
@@ -13,29 +13,28 @@ Scanning 83 tickers... (3-6 min)
   70/83 done
   80/83 done
 
-===== TODAY'S PICKS Wed 12/16 =====
+===== TODAY'S PICKS Thu 12/17 =====
 #  TICKER  STRIKE   EXP   COST SC
-1  RIVN  P 11.5   01/08   $64 60w F
-2  SMCI  P 21.5   12/24   $68 59s F
-3  LCID  C 2.5    01/22   $35 57w F
-4  PFE   P 25     01/22   $60 57w F
-5  SMCI  C 23     12/18   $42 54L F
-6  MCD   C 295    01/08  $147 53w B
-7  CVS   P 73     01/08  $104 52w F
-8  NKE   P 32     01/08  $112 52w EF
+1  LCID  P 2.5    01/08   $16 61w F
+2  MARA  P 4.5    01/08   $42 57w F
+3  SMCI  C 26     01/08  $130 56w F
+4  SMCI  C 25.5   12/18   $24 56L F
+5  AMZN  C 272.5  12/24   $98 56s F
+6  GM    C 89     01/08   $98 54w F
+7  ORCL  C 125    12/18   $48 54L F
+8  SMCI  C 25.5   12/24   $74 54s F
 s=short w=swing L=lottery | B=box E=earnings
 F=strong flow | !=warning, skip
 
 BREAKING BOXES (wait for punchback)
-   DIS   ↓ edge 129.65 | now 126.54
-   LLY   ↓ edge 1345.11 | now 1337.58
-   SBUX  ↓ edge 102.76 | now 101.75
+   AVGO  ↑ edge 364.36 | now 384.56
+   LLY   ↓ edge 1331.11 | now 1324.45
 
 IN A BOX (set two alerts)
-   NFLX  ↑60.05 ↓57.88
-   INTC  ↑57.17 ↓51.28
-   PYPL  ↑56.74 ↓53.05
-   GM    ↑83.09 ↓80.55
+   INTC  ↑63.06 ↓57.17
+   MRNA  ↑269.00 ↓227.95
+   MCD   ↑282.60 ↓277.09
+   GM    ↑85.62 ↓83.09
    T     ↑22.62 ↓21.85
 
 (Full cards hidden. Set SHOW_DETAILS = True
@@ -43,14 +42,14 @@ IN A BOX (set two alerts)
 Saved to your pick log.
 
 SECTOR FLOW (5 days vs SPY)
-   discr    +1.3%
-   comm     +1.3%
-   tech     +0.7%
-   health   +0.6%
-   staples  +0.4%
-   indust   -1.1%
-   fin      -1.3%
-   energy   -4.9%
+   tech     +4.8%
+   comm     -0.6%
+   discr    -1.1%
+   indust   -1.3%
+   fin      -2.9%
+   health   -3.1%
+   staples  -4.2%
+   energy   -7.1%
 ```
 
 [Latest weekend review](REVIEW.md) · [Futures](FUTURES.md) · Research tool, not financial advice.
