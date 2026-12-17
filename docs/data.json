@@ -1805,7 +1805,7 @@
   }
  ],
  "zenflow": {
-  "time": "2026-12-17T08:51:48.679746-06:00",
+  "time": "2026-12-17T13:30:30.990135-06:00",
   "recent": [
    {
     "contract": "MNQ",
@@ -1821,7 +1821,7 @@
     "wide": true,
     "adx": 21.8,
     "result": "Open",
-    "tp": 0,
+    "tp": 2,
     "r": null,
     "usd": null
    },
@@ -1839,7 +1839,7 @@
     "wide": true,
     "adx": 21.4,
     "result": "Open",
-    "tp": 0,
+    "tp": 2,
     "r": null,
     "usd": null
    },
@@ -1856,10 +1856,10 @@
     "risk_usd": 97.5,
     "wide": true,
     "adx": 20.0,
-    "result": "Open",
-    "tp": 1,
-    "r": null,
-    "usd": null
+    "result": "TP3",
+    "tp": 3,
+    "r": 3.0,
+    "usd": 292.5
    },
    {
     "contract": "MNQ",
@@ -1875,7 +1875,7 @@
     "wide": true,
     "adx": 20.6,
     "result": "Open",
-    "tp": 0,
+    "tp": 2,
     "r": null,
     "usd": null
    },
@@ -1929,7 +1929,7 @@
     "wide": true,
     "adx": 36.8,
     "result": "Open",
-    "tp": 1,
+    "tp": 2,
     "r": null,
     "usd": null
    },
@@ -2262,10 +2262,10 @@
    {
     "contract": "MES",
     "tf": "15m",
-    "n": 95,
-    "wins": 35,
-    "net": 1117.5,
-    "pf": 1.1631982475355969,
+    "n": 96,
+    "wins": 36,
+    "net": 1410.0,
+    "pf": 1.2059145673603504,
     "asia": 13,
     "asia_net": 1726.25,
     "since": "2026-09-25T06:00:00-05:00"
