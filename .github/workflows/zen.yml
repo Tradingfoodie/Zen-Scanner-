@@ -23,7 +23,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "scan, futures, watch, zenflow, review, bot or alert-test"
+        description: "scan, futures, watch, zenflow, laggards, review, bot or alert-test"
         default: "scan"
       trigger:
         description: "leave as manual (the outside timer sends: timer)"

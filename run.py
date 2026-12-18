@@ -149,6 +149,31 @@ if mode != "review" and os.environ.get("ZEN_MODE", "auto").strip().lower() == "a
     zenflow_step()
 
 
+def laggard_step(force=False):
+    """Red-day laggard alert for stock options, ~10 and ~11 AM Central on weekdays (once each)."""
+    import zen_laggards as zl
+    key = zl.slot(now)
+    if not force:
+        if key is None or key in zen_site.load().get("lag_keys", []):
+            return
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    send = (lambda t, b: zf.ntfy_send(topic, t, b, tags="snail", priority="high")) if topic and not manual \
+        else (lambda t, b: print("[alert not sent]", t, "\n" + b))
+    print(capture_safe(lambda: print(zl.run(z.yf, now, send))))
+    if not force and key:
+        d = zen_site.load()
+        d["lag_keys"] = (d.get("lag_keys", []) + [key])[-20:]
+        zen_site.save(d)
+
+
+if mode == "laggards":
+    laggard_step(force=True)
+    sys.exit(0)
+
+if os.environ.get("ZEN_MODE", "auto").strip().lower() == "auto" and mode != "review":
+    laggard_step()
+
+
 if mode in ("orb-test", "orb-volume"):
     import orb_test
     fn = orb_test.run_volume if os.environ.get("ZEN_MODE", "").endswith("volume") else orb_test.run
