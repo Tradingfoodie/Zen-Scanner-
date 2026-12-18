@@ -49,8 +49,13 @@ def moves_since_open(yf, syms):
     return out
 
 
+LAST = {}
+
+
 def run(yf, now, send):
-    """send(title, body) pushes the phone alert. Returns a short text report."""
+    """send(title, body) pushes the phone alert. Returns a short text report.
+    LAST['trade'] = [(symbol, price, why)] for the paper bot on red days: QQQ plus the top Tech laggard."""
+    LAST.clear()
     syms = ["QQQ"] + sorted({s for v in LISTS.values() for s in v})
     px = moves_since_open(yf, syms)
     if "QQQ" not in px:
@@ -79,6 +84,13 @@ def run(yf, now, send):
         old = pd.read_csv(LOG) if os.path.exists(LOG) else None
         (pd.concat([old, new]) if old is not None else new).to_csv(LOG, index=False)
     report = f"Laggards {now:%H:%M} CT: QQQ {100 * q:+.2f}% since open ({'RED day' if red else 'not red'})\n" + "\n".join(lines)
+    if red:
+        trade = [("QQQ", q_now, f"red day, QQQ {100 * q:+.2f}% since open")]
+        tech = [r for r in rows if r["list"] == "Tech"]
+        if tech:
+            t = tech[0]
+            trade.append((t["symbol"], t["price"], f"Tech laggard {t['move']:+.1f}% vs QQQ {100 * q:+.1f}%"))
+        LAST["trade"] = trade
     if red and lines:
         body = (f"QQQ {100 * q:+.1f}% since the open. Still holding up (put candidates):\n"
                 + "\n".join(lines)

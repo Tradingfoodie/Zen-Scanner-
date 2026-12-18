@@ -160,6 +160,9 @@ def laggard_step(force=False):
     send = (lambda t, b: zf.ntfy_send(topic, t, b, tags="snail", priority="high")) if topic and not manual \
         else (lambda t, b: print("[alert not sent]", t, "\n" + b))
     print(capture_safe(lambda: print(zl.run(z.yf, now, send))))
+    if zl.LAST.get("trade") and not manual:
+        import zen_bot
+        zen_bot.lag_trade(now, zl.LAST["trade"])
     if not force and key:
         d = zen_site.load()
         d["lag_keys"] = (d.get("lag_keys", []) + [key])[-20:]
@@ -172,6 +175,9 @@ if mode == "laggards":
 
 if os.environ.get("ZEN_MODE", "auto").strip().lower() == "auto" and mode != "review":
     laggard_step()
+    if now.weekday() <= 4 and dt.time(8, 30) <= now.time() <= dt.time(15, 0):
+        import zen_bot
+        zen_bot.tick(now)     # paper bot: stops, +100% targets, 2:15 PM same-day exit
 
 
 if mode in ("orb-test", "orb-volume"):

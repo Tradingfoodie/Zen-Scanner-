@@ -6,6 +6,9 @@ What it does:
   - Right after each buy fills: places a standing GTC sell at +100% (sell into the pop).
   - At every check: sells anything down 50% or more, and closes contracts on their
     expiration day (so nothing is auto-exercised).
+  - Red-day laggard trades (from zen_laggards, ~10-11 AM Central, once a day): 1 same-day
+    QQQ put plus 1 put on the top Tech laggard, each at most LAG_MAX_COST and at most 3% out
+    of the money. Same exits: +100% target, -50% stop, sold from 2:15 PM Central on expiry day.
   - Logs every action to bot_log.csv and writes BOT.md.
 
 Keys come from GitHub secrets ALPACA_KEY_ID / ALPACA_SECRET_KEY. This file only ever talks
@@ -29,6 +32,10 @@ TAKE_PROFIT = 2.0         # sell at 2x entry (+100%)
 STOP = 0.5                # sell at 0.5x entry (-50%)
 TOP_OTHER = 3             # besides the lottery list, the top N picks by score
 CT = ZoneInfo("America/Chicago")
+EXPIRY_EXIT = dt.time(14, 15)   # close anything expiring today from 2:15 PM Central (well before the 3:00 close)
+DATA = "https://data.alpaca.markets"
+LAG_MAX_COST = 150.0      # $ per contract for the red-day laggard trades
+LAG_OTM = 0.003           # put strike about 0.3% below the price (slightly out of the money)
 
 
 def keys():
@@ -36,10 +43,10 @@ def keys():
     return (k, s) if k and s else None
 
 
-def api(method, path, body=None, params=None):
+def api(method, path, body=None, params=None, base=None):
     assert BASE.startswith("https://paper-api."), "bot is paper-only"
     k, s = keys()
-    url = BASE + path
+    url = (base or BASE) + path
     if params:
         url += "?" + "&".join(f"{a}={b}" for a, b in params.items())
     data = json.dumps(body).encode() if body is not None else None
@@ -108,7 +115,7 @@ def manage(now):
             continue                    # a sell is already on its way; don't sell twice
         entry, cur = float(p["avg_entry_price"]), float(p.get("current_price") or 0)
         exp = occ_expiry(sym)
-        if exp and exp <= now.date() and now.time() >= dt.time(13, 0):
+        if exp and exp <= now.date() and now.time() >= EXPIRY_EXIT:
             sell_now(sym, qty, "expiration day", sells)
             continue
         if cur > 0 and cur <= entry * STOP:
@@ -117,7 +124,7 @@ def manage(now):
         if sym not in sells:
             tp = tick_round(entry * TAKE_PROFIT)
             api("POST", "/v2/orders", dict(symbol=sym, qty=str(qty), side="sell", type="limit",
-                                            limit_price=str(tp), time_in_force="gtc"))
+                                            limit_price=str(tp), time_in_force="day"))   # options orders are day-only at Alpaca
             log("TAKE-PROFIT ORDER", sym, qty, tp, f"+100% of entry {entry:.2f}")
 
 
@@ -199,3 +206,74 @@ def run(now, picks=None, session=None):
         report(now)
     except Exception as e:
         print("BOT error:", e)
+
+
+# ---- red-day laggard trades (0DTE puts, paper) -----------------------------------------
+def lag_traded_today(now):
+    if not os.path.exists(LOG):
+        return False
+    l = pd.read_csv(LOG)
+    return bool(((l["action"] == "LAG BUY") & l["time"].astype(str).str.startswith(now.date().isoformat())).any())
+
+
+def pick_put(underlying, price, now):
+    """Today's put just below the price that costs at most LAG_MAX_COST (walks further out if needed)."""
+    today = now.date().isoformat()
+    res = api("GET", "/v2/options/contracts", params={
+        "underlying_symbols": underlying, "expiration_date": today, "type": "put",
+        "strike_price_lte": f"{price:.2f}", "limit": "100"})
+    cons = sorted(res.get("option_contracts", []), key=lambda c: -float(c["strike_price"]))
+    cons = [c for c in cons if price * 0.97 <= float(c["strike_price"]) <= price * (1 - LAG_OTM)][:8]   # at most 3% OTM
+    if not cons:
+        return None, None, "no 0DTE puts today"
+    q = api("GET", "/v1beta1/options/quotes/latest", base=DATA,
+            params={"symbols": ",".join(c["symbol"] for c in cons), "feed": "indicative"}).get("quotes", {})
+    for c in cons:
+        ask = float(q.get(c["symbol"], {}).get("ap") or 0)
+        if 0 < ask * 100 <= LAG_MAX_COST:
+            return c["symbol"], ask, ""
+    return None, None, f"no {underlying} put under ${LAG_MAX_COST:.0f}"
+
+
+def lag_trade(now, picks):
+    """picks = [(underlying, price, why)]. Buys 1 put each (paper), once per day.
+    Exits are handled by manage(): +100% limit, -50% stop, and the 2:15 PM same-day exit."""
+    if not keys():
+        print("BOT: Alpaca paper keys not set, laggard trade skipped.")
+        return
+    try:
+        if not api("GET", "/v2/clock").get("is_open"):
+            print("BOT: market closed, no laggard trade.")
+            return
+        if lag_traded_today(now):
+            print("BOT: laggard trade already placed today.")
+            return
+        if now.time() >= dt.time(13, 30):
+            print("BOT: too late in the day for a 0DTE entry.")
+            return
+        for und, price, why in picks:
+            sym, ask, err = pick_put(und, price, now)
+            if not sym:
+                log("LAG SKIP", und, 0, None, err)
+                continue
+            api("POST", "/v2/orders", dict(symbol=sym, qty="1", side="buy", type="limit",
+                                            limit_price=str(tick_round(ask)), time_in_force="day"))
+            log("LAG BUY", sym, 1, round(ask, 2), why)
+        import time
+        time.sleep(15)
+        manage(now)
+        report(now)
+    except Exception as e:
+        print("BOT laggard error:", e)
+
+
+def tick(now):
+    """Every daytime run: stops, targets and the same-day exit (cheap; does nothing when flat)."""
+    if not keys():
+        return
+    try:
+        if api("GET", "/v2/clock").get("is_open") and option_positions():
+            manage(now)
+            report(now)
+    except Exception as e:
+        print("BOT tick error:", e)
