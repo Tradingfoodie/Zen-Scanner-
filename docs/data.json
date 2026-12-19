@@ -1,32 +1,32 @@
 {
  "review": {
-  "time": "2026-12-12T09:55:10.531093-06:00",
+  "time": "2026-12-19T13:00:17.971494-06:00",
   "cards": [
    {
     "style": "short",
-    "wins": 83,
-    "losses": 169,
-    "n": 262,
-    "rate": 0.31679389312977096,
-    "dollars": -60.81736654667674,
-    "open": 3
+    "wins": 94,
+    "losses": 182,
+    "n": 289,
+    "rate": 0.32525951557093424,
+    "dollars": 384.96556558068824,
+    "open": 6
    },
    {
     "style": "swing",
-    "wins": 142,
-    "losses": 286,
-    "n": 437,
-    "rate": 0.32494279176201374,
-    "dollars": 39.06652901802809,
-    "open": 48
+    "wins": 155,
+    "losses": 336,
+    "n": 506,
+    "rate": 0.30632411067193677,
+    "dollars": -1268.4288062934586,
+    "open": 39
    },
    {
     "style": "lottery",
-    "wins": 58,
-    "losses": 97,
-    "n": 155,
-    "rate": 0.3741935483870968,
-    "dollars": -3469.230779901251,
+    "wins": 66,
+    "losses": 118,
+    "n": 184,
+    "rate": 0.358695652173913,
+    "dollars": -4483.516698545747,
     "open": 0,
     "lotto": true
    }
@@ -48,7 +48,7 @@
     "expiry": "2026-12-04",
     "peak": 21.499974568684898,
     "now": 6.500012715657553,
-    "style": "lotto"
+    "style": "short"
    },
    {
     "ticker": "VZ",
@@ -57,7 +57,7 @@
     "expiry": "2026-12-04",
     "peak": 21.499974568684898,
     "now": 6.500012715657553,
-    "style": "short"
+    "style": "lotto"
    },
    {
     "ticker": "TSLA",
@@ -92,37 +92,37 @@
     "group": "defensive",
     "side": "call",
     "wins": 22,
-    "n": 80
+    "n": 85
    },
    {
     "group": "defensive",
     "side": "put",
     "wins": 2,
-    "n": 15
+    "n": 18
    },
    {
     "group": "other",
     "side": "call",
-    "wins": 45,
-    "n": 176
+    "wins": 62,
+    "n": 209
    },
    {
     "group": "other",
     "side": "put",
-    "wins": 95,
-    "n": 208
+    "wins": 105,
+    "n": 244
    },
    {
     "group": "tech",
     "side": "call",
-    "wins": 19,
-    "n": 109
+    "wins": 29,
+    "n": 136
    },
    {
     "group": "tech",
     "side": "put",
-    "wins": 23,
-    "n": 43
+    "wins": 18,
+    "n": 56
    }
   ]
  },
@@ -1086,29 +1086,29 @@
   }
  },
  "futures_review": {
-  "time": "2026-12-12T09:55:10.531093-06:00",
+  "time": "2026-12-19T13:00:17.971494-06:00",
   "stats": [
    {
     "name": "ALL",
-    "logged": 17,
-    "filled": 7,
+    "logged": 23,
+    "filled": 9,
     "wins": 3,
-    "losses": 2,
+    "losses": 4,
     "timed": 2,
-    "nofill": 10,
+    "nofill": 14,
     "open": 0,
-    "total_r": 8.419630272569908,
-    "avg_r": 1.202804324652844,
-    "dollars_micro": 1833.0
+    "total_r": 6.419630272569908,
+    "avg_r": 0.7132922525077675,
+    "dollars_micro": 1479.499999999999
    },
    {
     "name": "MES",
-    "logged": 7,
+    "logged": 9,
     "filled": 3,
     "wins": 1,
     "losses": 1,
     "timed": 1,
-    "nofill": 4,
+    "nofill": 6,
     "open": 0,
     "total_r": 2.205,
     "avg_r": 0.735,
@@ -1116,32 +1116,86 @@
    },
    {
     "name": "MGC",
-    "logged": 4,
-    "filled": 1,
+    "logged": 6,
+    "filled": 2,
     "wins": 1,
-    "losses": 0,
+    "losses": 1,
     "timed": 0,
-    "nofill": 3,
+    "nofill": 4,
     "open": 0,
-    "total_r": 4.477124183006483,
-    "avg_r": 4.477124183006483,
-    "dollars_micro": 685.0
+    "total_r": 3.4771241830064827,
+    "avg_r": 1.7385620915032414,
+    "dollars_micro": 630.9999999999991
    },
    {
     "name": "MNQ",
-    "logged": 6,
-    "filled": 3,
+    "logged": 8,
+    "filled": 4,
     "wins": 1,
-    "losses": 1,
+    "losses": 2,
     "timed": 1,
-    "nofill": 3,
+    "nofill": 4,
     "open": 0,
-    "total_r": 1.7375060895634253,
-    "avg_r": 0.5791686965211418,
-    "dollars_micro": 893.0
+    "total_r": 0.7375060895634253,
+    "avg_r": 0.18437652239085633,
+    "dollars_micro": 593.5
    }
   ],
   "recent": [
+   {
+    "contract": "MGC",
+    "tf": "15m",
+    "dir": -1,
+    "time": "2026-12-17T19:24:15.392324-06:00",
+    "entry": 3722.9,
+    "grade": "LOSS",
+    "result_r": -1.0
+   },
+   {
+    "contract": "MES",
+    "tf": "15m",
+    "dir": 1,
+    "time": "2026-12-16T20:57:54.594236-06:00",
+    "entry": 7054.5,
+    "grade": "NO FILL",
+    "result_r": 0.0
+   },
+   {
+    "contract": "MES",
+    "tf": "15m",
+    "dir": 1,
+    "time": "2026-12-16T20:14:12.159821-06:00",
+    "entry": 7054.25,
+    "grade": "NO FILL",
+    "result_r": 0.0
+   },
+   {
+    "contract": "MNQ",
+    "tf": "15m",
+    "dir": 1,
+    "time": "2026-12-16T20:14:12.159821-06:00",
+    "entry": 26638.0,
+    "grade": "NO FILL",
+    "result_r": 0.0
+   },
+   {
+    "contract": "MNQ",
+    "tf": "1h",
+    "dir": -1,
+    "time": "2026-12-15T21:28:05.361209-06:00",
+    "entry": 26212.25,
+    "grade": "LOSS",
+    "result_r": -1.0
+   },
+   {
+    "contract": "MGC",
+    "tf": "15m",
+    "dir": 1,
+    "time": "2026-12-14T22:28:48.402513-06:00",
+    "entry": 3703.0,
+    "grade": "NO FILL",
+    "result_r": 0.0
+   },
    {
     "contract": "MNQ",
     "tf": "1h",
@@ -1319,62 +1373,7 @@
   "2026-12-18 am",
   "2026-12-18 pm"
  ],
- "futures_pending": [
-  {
-   "contract": "MGC",
-   "tf": "15m",
-   "dir": -1,
-   "time": "2026-12-17T19:24:15.392324-06:00",
-   "entry": 3722.9,
-   "state": "retest",
-   "failed": "2026-12-17T19:30:00-06:00"
-  },
-  {
-   "contract": "MES",
-   "tf": "15m",
-   "dir": 1,
-   "time": "2026-12-16T20:57:54.594236-06:00",
-   "entry": 7054.5,
-   "state": "extended",
-   "failed": ""
-  },
-  {
-   "contract": "MES",
-   "tf": "15m",
-   "dir": 1,
-   "time": "2026-12-16T20:14:12.159821-06:00",
-   "entry": 7054.25,
-   "state": "retest",
-   "failed": ""
-  },
-  {
-   "contract": "MNQ",
-   "tf": "15m",
-   "dir": 1,
-   "time": "2026-12-16T20:14:12.159821-06:00",
-   "entry": 26638.0,
-   "state": "retest",
-   "failed": ""
-  },
-  {
-   "contract": "MNQ",
-   "tf": "1h",
-   "dir": -1,
-   "time": "2026-12-15T21:28:05.361209-06:00",
-   "entry": 26212.25,
-   "state": "retest",
-   "failed": "2026-12-15T21:45:00-06:00"
-  },
-  {
-   "contract": "MGC",
-   "tf": "15m",
-   "dir": 1,
-   "time": "2026-12-14T22:28:48.402513-06:00",
-   "entry": 3703.0,
-   "state": "extended",
-   "failed": ""
-  }
- ],
+ "futures_pending": [],
  "zenflow": {
   "time": "2026-12-18T15:17:03.635366-06:00",
   "recent": [

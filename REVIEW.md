@@ -1,6 +1,6 @@
 # Zen Review
 
-Sat 12/12 09:55 AM Central
+Sat 12/19 01:00 PM Central
 
 ```
 (skipped 8 picks from the old copy, 11/6 9:03am)
@@ -16,12 +16,12 @@ biggest peaks across all picks
    paid $42 | best +3114% | now +2914%
 
 #2 VZ CALL 48  exp 12/04
-   lotto | scanned 12/01 | score 60
+   short | scanned 12/01 | score 59
    paid $6 | best +2150% | now +650%
    box retest
 
 #3 VZ CALL 48  exp 12/04
-   short | scanned 12/01 | score 59
+   lotto | scanned 12/01 | score 60
    paid $6 | best +2150% | now +650%
    box retest
 
@@ -38,76 +38,105 @@ biggest peaks across all picks
    short | scanned 11/25 | score 46
    paid $96 | best +1567% | now +1479%
 
-#7 META CALL 650  exp 12/07
-   short | scanned 12/04 | score 54
-   paid $68 | best +1566% | now -12%
-   +100% in 3d
-
-#8 NKE PUT 35.5  exp 11/20
+#7 NKE PUT 35.5  exp 11/20
    lotto | scanned 11/18 | score 37
    paid $18 | best +1350% | now +1333%
 
-#9 BABA PUT 96  exp 11/27
+#8 BABA PUT 96  exp 11/27
    swing | scanned 11/06 | score 46
    paid $104 | best +1346% | now +508%
    earnings
 
-#10 AAPL CALL 347.5  exp 11/09
+#9 AAPL CALL 347.5  exp 11/09
    short | scanned 11/03 | score 52
    paid $56 | best +1307% | now +470%
 
-   cost under $50: 5 of 10
-   short list: 5 of 10
+#10 AMZN PUT 242.5  exp 11/25
+   lotto | scanned 11/24 | score 48
+   paid $48 | best +1262% | now -100%
+
+   cost under $50: 6 of 10
+   short list: 4 of 10
 
 ===== SECTOR TEST (since 11/9) =====
 (+100% / -50% win rate; measurement only)
-   defensive calls: 22 of 80 (28%)
-   defensive puts: 2 of 15 (13%)
-   other calls: 45 of 176 (26%)
-   other puts: 95 of 208 (46%)
-   tech calls: 19 of 109 (17%)
-   tech puts: 23 of 43 (53%)
-   against sector flow: 74 of 227 (33%)
-   with sector flow: 101 of 310 (33%)
+   defensive calls: 22 of 85 (26%)
+   defensive puts: 2 of 18 (11%)
+   other calls: 62 of 209 (30%)
+   other puts: 105 of 244 (43%)
+   tech calls: 29 of 136 (21%)
+   tech puts: 18 of 56 (32%)
+   against sector flow: 83 of 271 (31%)
+   with sector flow: 120 of 375 (32%)
    11/6 tally to beat: defensive calls 67%,
    tech calls 18%. Under ~20 picks a group = too early.
 
 ===== LOTTERY LIST (since 11/16) =====
 cheap, 1-7 days out | sell at +100%
 
+SMCI CALL 25.5  exp 12/18 | paid $34 | best +106% | DOUBLED
+SMCI CALL 25.5  exp 12/18 | paid $24 | best +192% | DOUBLED
+INTC CALL 60  exp 12/18 | paid $47 | best -68% | expired
+ORCL CALL 125  exp 12/18 | paid $48 | best -46% | expired
+HOOD CALL 74  exp 12/18 | paid $38 | best -11% | expired
+NFLX CALL 61  exp 12/18 | paid $31 | best +310% | DOUBLED
+INTC CALL 60  exp 12/18 | paid $46 | best -67% | expired
+SPY CALL 740  exp 12/22 | paid $11 | best +300% | DOUBLED
+AMZN CALL 270  exp 12/21 | paid $49 | best +63% | open
+NFLX CALL 61  exp 12/18 | paid $34 | best +274% | DOUBLED
+SMCI CALL 23  exp 12/18 | paid $42 | best +652% | DOUBLED
+SOFI CALL 12  exp 12/18 | paid $14 | best +714% | DOUBLED
+AAL PUT 12  exp 12/18 | paid $22 | best +18% | expired
+PFE PUT 25.5  exp 12/18 | paid $20 | best +25% | expired
+NFLX CALL 61  exp 12/18 | paid $26 | best +388% | DOUBLED
+NVDA CALL 125  exp 12/16 | paid $38 | best +92% | expired
+SMCI CALL 22  exp 12/18 | paid $46 | best +804% | DOUBLED
+SOFI CALL 12  exp 12/18 | paid $36 | best +217% | DOUBLED
+VZ CALL 48  exp 12/18 | paid $40 | best +428% | DOUBLED
+GOOGL CALL 272.5  exp 12/16 | paid $26 | best -58% | expired
+SNAP CALL 5.5  exp 12/18 | paid $14 | best +36% | expired
+AAL CALL 13  exp 12/18 | paid $22 | best +23% | expired
+RIVN CALL 12  exp 12/18 | paid $35 | best +77% | expired
+SOFI PUT 12.5  exp 12/18 | paid $30 | best +183% | DOUBLED
+CCL PUT 27.5  exp 12/18 | paid $43 | best +53% | expired
+LCID CALL 3  exp 12/18 | paid $15 | best +47% | expired
+AAL CALL 13  exp 12/18 | paid $34 | best +0% | expired
+RIVN PUT 11.5  exp 12/18 | paid $36 | best -28% | expired
+AMZN PUT 245  exp 12/14 | paid $43 | best -47% | expired
+QQQ CALL 662  exp 12/14 | paid $30 | best -70% | expired
 SMCI PUT 22.5  exp 12/11 | paid $46 | best +152% | DOUBLED
 RIVN CALL 11  exp 12/11 | paid $25 | best +302% | DOUBLED
-IWM PUT 262.5  exp 12/11 | paid $44 | best +170% | DOUBLED
-SOFI PUT 13  exp 12/11 | paid $26 | best +85% | expired
+IWM PUT 262.5  exp 12/11 | paid $44 | best -61% | expired
+SOFI PUT 13  exp 12/11 | paid $26 | best +81% | expired
 HOOD PUT 68  exp 12/11 | paid $49 | best +210% | DOUBLED
-LYFT PUT 15  exp 12/11 | paid $26 | best +81% | expired
-AAPL CALL 357.5  exp 12/09 | paid $38 | best +29% | expired
-MARA PUT 4.5  exp 12/11 | paid $18 | best -61% | expired
-AMZN CALL 267.5  exp 12/09 | paid $24 | best -8% | expired
-META CALL 690  exp 12/09 | paid $48 | best -27% | expired
-MARA PUT 4.5  exp 12/11 | paid $24 | best +33% | expired
-QQQ CALL 658  exp 12/08 | paid $40 | best -3% | expired
-CCL PUT 28  exp 12/11 | paid $40 | best -7% | expired
+LYFT PUT 15  exp 12/11 | paid $26 | best +42% | expired
+AAPL CALL 357.5  exp 12/09 | paid $38 | best -100% | expired
+MARA PUT 4.5  exp 12/11 | paid $18 | best -100% | expired
+AMZN CALL 267.5  exp 12/09 | paid $24 | best -100% | expired
+META CALL 690  exp 12/09 | paid $48 | best -100% | expired
+MARA PUT 4.5  exp 12/11 | paid $24 | best -67% | expired
+QQQ CALL 658  exp 12/08 | paid $40 | best -100% | expired
+CCL PUT 28  exp 12/11 | paid $40 | best -100% | expired
 AAL CALL 11.5  exp 12/11 | paid $36 | best +336% | DOUBLED
-MARA PUT 4.5  exp 12/11 | paid $20 | best +60% | expired
-CCL PUT 28  exp 12/11 | paid $46 | best -20% | expired
+MARA PUT 4.5  exp 12/11 | paid $20 | best -60% | expired
+CCL PUT 28  exp 12/11 | paid $46 | best -100% | expired
 AAL CALL 11.5  exp 12/11 | paid $48 | best +227% | DOUBLED
-AAPL CALL 357.5  exp 12/09 | paid $34 | best +144% | DOUBLED
-SPY PUT 707  exp 12/08 | paid $36 | best -69% | expired
-QQQ CALL 663  exp 12/08 | paid $30 | best -80% | expired
-AMZN PUT 245  exp 12/07 | paid $38 | best -74% | expired
-QQQ CALL 681  exp 12/07 | paid $8 | best -88% | expired
-QQQ CALL 679  exp 12/07 | paid $6 | best -83% | expired
-AAPL CALL 355  exp 12/07 | paid $10 | best +440% | DOUBLED
+AAPL CALL 357.5  exp 12/09 | paid $34 | best -100% | expired
+SPY PUT 707  exp 12/08 | paid $36 | best -100% | expired
+QQQ CALL 663  exp 12/08 | paid $30 | best -100% | expired
+AMZN PUT 245  exp 12/07 | paid $38 | best -100% | expired
+QQQ CALL 681  exp 12/07 | paid $8 | best -100% | expired
+QQQ CALL 679  exp 12/07 | paid $6 | best -100% | expired
+AAPL CALL 355  exp 12/07 | paid $10 | best -100% | expired
 AAL CALL 12  exp 12/11 | paid $48 | best +123% | DOUBLED
-AAPL CALL 355  exp 12/07 | paid $29 | best +86% | expired
-GOOGL CALL 292.5  exp 12/07 | paid $48 | best +298% | DOUBLED
-GOOGL CALL 297.5  exp 12/07 | paid $36 | best +39% | expired
-CCL CALL 30  exp 12/11 | paid $36 | best +58% | expired
-AMZN PUT 245  exp 12/07 | paid $36 | best -72% | expired
+AAPL CALL 355  exp 12/07 | paid $29 | best -100% | expired
+GOOGL CALL 292.5  exp 12/07 | paid $48 | best -100% | expired
+GOOGL CALL 297.5  exp 12/07 | paid $36 | best -100% | expired
+CCL CALL 30  exp 12/11 | paid $36 | best +44% | expired
+AMZN PUT 245  exp 12/07 | paid $36 | best -100% | expired
 INTC PUT 61  exp 12/04 | paid $48 | best +592% | DOUBLED
 SMCI PUT 26  exp 12/04 | paid $48 | best +373% | DOUBLED
-QQQ CALL 694  exp 12/07 | paid $20 | best -65% | expired
+QQQ CALL 694  exp 12/07 | paid $20 | best -100% | expired
 AAPL CALL 352.5  exp 12/04 | paid $24 | best -100% | expired
 AMZN CALL 267.5  exp 12/04 | paid $36 | best -100% | expired
 VZ CALL 48  exp 12/04 | paid $16 | best +744% | DOUBLED
@@ -231,235 +260,595 @@ BAC PUT 49.5  exp 11/20 | paid $34 | best +671% | DOUBLED
 T CALL 23  exp 11/20 | paid $10 | best -100% | expired
 AAPL CALL 365  exp 11/18 | paid $12 | best -100% | expired
 
-   doubled at some point: 37% (58 of 155)
+   doubled at some point: 36% (66 of 184)
    (break-even is about 50% if the misses go to zero)
-   if $50 each, sell at +100%: -$1,735
-   with sector flow: doubled 35% (69)
-   against sector flow: doubled 38% (47)
+   if $50 each, sell at +100%: -$2,242
+   with sector flow: doubled 33% (87)
+   against sector flow: doubled 38% (56)
 
 ===== OVERNIGHT TEST (evening vs midday) =====
 first trading day after the scan
 
-EVENING picks (~2:15 PM) (165)
+EVENING picks (~2:15 PM) (121)
    up at next open:      39%
    avg at next open:     -0%
-   avg best next day:    +29%
-   doubled by next day:  9%
-MIDDAY picks (~11:30 AM) (240)
-   up at next open:      44%
+   avg best next day:    +22%
+   doubled by next day:  8%
+MIDDAY picks (~11:30 AM) (253)
+   up at next open:      45%
    avg at next open:     +1%
-   avg best next day:    +25%
-   doubled by next day:  9%
+   avg best next day:    +29%
+   doubled by next day:  7%
    (option daily bars; the open is the first trade of the day)
 
-   same contract in both scans (134):
+   same contract in both scans (141):
    cheaper at 2:15 than 11:30: 43%
    typical price change:       +0%
 
 ===== SWING =====
 
+CCL CALL 29.5  exp 01/08
+   scanned 12/17 | score 71
+   paid $114 | open
+   now +141% | best +141%
+   RULES: WIN, hit +100% on 12/18
+
+BAC PUT 46  exp 01/08
+   scanned 12/17 | score 63
+   paid $106 | open
+   now -30% | best -9%
+   RULES: still open
+
+LCID PUT 2.5  exp 01/08
+   scanned 12/17 | score 61
+   paid $16 | open
+   now -38% | best -12%
+   RULES: LOSS, hit -50% on 12/18
+
+INTC PUT 52  exp 01/08
+   scanned 12/17 | score 58
+   paid $145 | open
+   now -30% | best +19%
+   RULES: still open
+
+NFLX PUT 54  exp 01/22
+   scanned 12/17 | score 57
+   paid $128 | open
+   now -14% | best -9%
+   RULES: still open
+
+MARA PUT 4.5  exp 01/08
+   scanned 12/17 | score 57
+   paid $40 | open
+   now -41% | best -17%
+   RULES: still open
+
+MARA PUT 4.5  exp 01/08
+   scanned 12/17 | score 57
+   paid $42 | open
+   now -44% | best -21%
+   RULES: still open
+
+SMCI CALL 26  exp 01/08
+   scanned 12/17 | score 56
+   paid $130 | open
+   now +25% | best +27%
+   RULES: still open
+
+SMCI CALL 28  exp 01/22
+   scanned 12/17 | score 56
+   paid $127 | open
+   now +17% | best +17%
+   RULES: still open
+
+GM CALL 89  exp 01/08
+   scanned 12/17 | score 54
+   paid $98 | open
+   now +66% | best +66%
+   RULES: still open
+
+ABNB CALL 195  exp 01/08
+   scanned 12/17 | score 54
+   paid $146 | open
+   now -7% | best +23%
+   RULES: still open
+
+RIVN PUT 12  exp 01/22
+   scanned 12/17 | score 53
+   paid $89 | open
+   now -38% | best -7%
+   RULES: still open
+
+GM PUT 78  exp 01/08
+   scanned 12/17 | score 52
+   paid $87 | open
+   now -7% | best -7%
+   RULES: still open
+
+PFE PUT 26  exp 01/22
+   scanned 12/17 | score 50
+   paid $101 | open
+   now -8% | best +7%
+   RULES: still open
+
+PFE PUT 25  exp 01/22
+   scanned 12/17 | score 47
+   paid $47 | open
+   now -1% | best +17%
+   RULES: still open
+
+NFLX PUT 56  exp 01/08
+   scanned 12/17 | score 46
+   paid $68 | open
+   now -56% | best -26%
+   RULES: LOSS, hit -50% on 12/18
+
+RIVN PUT 12  exp 01/22
+   scanned 12/17 | score 46
+   paid $96 | open
+   now -43% | best -14%
+   RULES: still open
+
+NKE CALL 37  exp 01/22
+   scanned 12/17 | score 44
+   paid $80 | open
+   now -86% | best -71%
+   RULES: LOSS, hit -50% on 12/18
+
+AAL CALL 12  exp 01/22
+   scanned 12/17 | score 44
+   paid $70 | open
+   now +28% | best +30%
+   RULES: still open
+
+LYFT CALL 14.5  exp 01/08
+   scanned 12/17 | score 43
+   paid $78 | open
+   now +21% | best +21%
+   RULES: still open
+
+RIVN PUT 11.5  exp 01/08
+   scanned 12/16 | score 60
+   paid $64 | open
+   now -52% | best -22%
+   RULES: LOSS, hit -50% on 12/18
+
+LCID CALL 2.5  exp 01/22
+   scanned 12/16 | score 57
+   paid $35 | open
+   now +16% | best +106%
+   RULES: WIN, hit +100% on 12/18
+
+PFE PUT 25  exp 01/22
+   scanned 12/16 | score 57
+   paid $60 | open
+   now -22% | best +8%
+   RULES: still open
+
+MCD CALL 295  exp 01/08
+   scanned 12/16 | score 53
+   paid $147 | open
+   now -28% | best -12%
+   RULES: LOSS, hit -50% on 12/17
+
+CVS PUT 73  exp 01/08
+   scanned 12/16 | score 52
+   paid $104 | open
+   now -67% | best -29%
+   RULES: LOSS, hit -50% on 12/18
+
+NKE PUT 32  exp 01/08
+   scanned 12/16 | score 52
+   paid $112 | open
+   now -1% | best -1%
+   RULES: still open
+
+SMCI CALL 25  exp 01/08
+   scanned 12/16 | score 50
+   paid $83 | open
+   now +166% | best +166%
+   RULES: WIN, hit +100% on 12/17
+
+NVO PUT 39  exp 01/08
+   scanned 12/16 | score 50
+   paid $110 | open
+   now +10% | best +27%
+   RULES: still open
+
+SOFI PUT 11.5  exp 01/22
+   scanned 12/16 | score 48
+   paid $69 | open
+   now -67% | best -35%
+   RULES: LOSS, hit -50% on 12/17
+
+GM CALL 86  exp 01/08
+   scanned 12/16 | score 47
+   paid $146 | open
+   now +92% | best +92%
+   RULES: still open
+
+NFLX PUT 52  exp 01/22
+   scanned 12/15 | score 64
+   paid $137 | open
+   now -42% | best -10%
+   RULES: LOSS, hit -50% on 12/18
+
+RIVN PUT 12.5  exp 01/22
+   scanned 12/15 | score 60
+   paid $130 | open
+   now -23% | best -10%
+   RULES: still open
+
+CCL PUT 25.5  exp 01/22
+   scanned 12/15 | score 56
+   paid $62 | open
+   now -5% | best -5%
+   RULES: still open
+
+SMCI CALL 22  exp 01/08
+   scanned 12/15 | score 54
+   paid $147 | open
+   now +203% | best +203%
+   RULES: WIN, hit +100% on 12/17
+
+NIO PUT 2.5  exp 01/08
+   scanned 12/15 | score 53
+   paid $12 | open
+   now -17% | best +25%
+   RULES: still open
+
+PFE PUT 26  exp 01/22
+   scanned 12/15 | score 52
+   paid $64 | open
+   now +45% | best +95%
+   RULES: still open
+
+LCID PUT 2.5  exp 01/08
+   scanned 12/15 | score 52
+   paid $21 | open
+   now -52% | best +29%
+   RULES: LOSS, hit -50% on 12/18
+
+NKE PUT 30  exp 01/08
+   scanned 12/15 | score 48
+   paid $43 | open
+   now -26% | best +5%
+   RULES: LOSS, hit -50% on 12/18
+
+GM CALL 88  exp 01/08
+   scanned 12/15 | score 47
+   paid $80 | open
+   now +123% | best +123%
+   RULES: WIN, hit +100% (est.)
+
+PYPL PUT 50  exp 01/08
+   scanned 12/15 | score 47
+   paid $61 | open
+   now -54% | best -13%
+   RULES: LOSS, hit -50% on 12/18
+
+CCL PUT 28  exp 01/15
+   scanned 12/14 | score 50
+   paid $114 | open
+   now -75% | best +25%
+   RULES: LOSS, hit -50% on 12/18
+
+HOOD PUT 60  exp 12/31
+   scanned 12/14 | score 46
+   paid $139 | open
+   now -83% | best +69%
+   RULES: LOSS, hit -50% on 12/17
+
+INTC CALL 59  exp 12/31
+   scanned 12/14 | score 45
+   paid $128 | open
+   now +100% | best +127%
+   RULES: WIN, hit +100% on 12/17
+
+LCID PUT 3  exp 01/15
+   scanned 12/14 | score 44
+   paid $55 | open
+   now -48% | best +11%
+   RULES: LOSS, hit -50% on 12/18
+
+NFLX PUT 58  exp 12/31
+   scanned 12/14 | score 44
+   paid $118 | open
+   now -72% | best +48%
+   RULES: LOSS, hit -50% on 12/18
+
+SMCI PUT 20  exp 12/31
+   scanned 12/14 | score 43
+   paid $87 | open
+   now -89% | best +10%
+   RULES: LOSS, hit -50% on 12/16
+
+RIVN PUT 13  exp 12/31
+   scanned 12/14 | score 42
+   paid $130 | open
+   now -45% | best +17%
+   RULES: still open
+
+MARA PUT 4  exp 12/31
+   scanned 12/14 | score 40
+   paid $25 | open
+   now -78% | best +40%
+   RULES: LOSS, hit -50% on 12/17
+
+AAL CALL 13.5  exp 12/31
+   scanned 12/14 | score 39
+   paid $26 | open
+   now -81% | best -27%
+   RULES: LOSS, hit -50% on 12/16
+
+RIOT PUT 16.5  exp 12/31
+   scanned 12/14 | score 39
+   paid $144 | open
+   now -75% | best +0%
+   RULES: LOSS, hit -50% on 12/17
+
+CCL CALL 33  exp 01/15
+   scanned 12/11 | score 54
+   paid $62 | open
+   now -6% | best +37%
+   RULES: LOSS, hit -50% on 12/14
+
+LCID PUT 3  exp 01/15
+   scanned 12/11 | score 50
+   paid $45 | open
+   now -37% | best +36%
+   RULES: still open
+
+AAL CALL 13  exp 12/31
+   scanned 12/11 | score 43
+   paid $54 | open
+   now -75% | best +6%
+   RULES: LOSS, hit -50% on 12/16
+
+SMCI PUT 20  exp 12/31
+   scanned 12/11 | score 43
+   paid $88 | open
+   now -89% | best +9%
+   RULES: LOSS, hit -50% on 12/16
+
+RIVN PUT 12  exp 12/31
+   scanned 12/11 | score 42
+   paid $83 | open
+   now -62% | best -4%
+   RULES: LOSS, hit -50% on 12/18
+
+INTC CALL 61  exp 12/31
+   scanned 12/11 | score 42
+   paid $148 | open
+   now +16% | best +49%
+   RULES: LOSS, hit -50% on 12/15
+
+NKE PUT 34  exp 12/31
+   scanned 12/11 | score 40
+   paid $130 | open
+   now +74% | best +76%
+   RULES: still open
+
+SOFI PUT 13  exp 12/31
+   scanned 12/11 | score 39
+   paid $70 | open
+   now -46% | best +94%
+   RULES: LOSS, hit -50% on 12/18
+
+CVX PUT 180  exp 01/15
+   scanned 12/11 | score 38
+   paid $102 | open
+   now -68% | best +86%
+   RULES: LOSS, hit -50% on 12/18
+
+NIO PUT 2.5  exp 12/31
+   scanned 12/11 | score 38
+   paid $8 | open
+   now -31% | best +50%
+   RULES: LOSS, hit -50% on 12/14
+
 CCL PUT 27  exp 01/15
    scanned 12/10 | score 48
    paid $76 | open
-   now -6% | best -6%
-   RULES: still open
+   now -71% | best +33%
+   RULES: LOSS, hit -50% on 12/18
 
 INTC PUT 48  exp 12/31
    scanned 12/10 | score 47
    paid $138 | open
-   now -5% | best +30%
-   RULES: still open
+   now -88% | best +30%
+   RULES: LOSS, hit -50% on 12/17
 
 RIVN PUT 12  exp 12/31
    scanned 12/10 | score 46
    paid $120 | open
-   now -44% | best +13%
-   RULES: still open
+   now -74% | best +13%
+   RULES: LOSS, hit -50% on 12/14
 
 LCID PUT 3  exp 01/15
    scanned 12/10 | score 45
    paid $54 | open
-   now -13% | best -7%
-   RULES: still open
+   now -47% | best +13%
+   RULES: LOSS, hit -50% on 12/18
 
 AAL PUT 12  exp 12/31
    scanned 12/10 | score 43
    paid $48 | open
-   now -57% | best -27%
+   now -54% | best -0%
    RULES: LOSS, hit -50% on 12/11
 
 ADBE PUT 180  exp 12/31
    scanned 12/10 | score 43
    paid $138 | open
-   now -61% | best -25%
-   RULES: LOSS, hit -50% (est.)
+   now -82% | best -1%
+   RULES: LOSS, hit -50% on 12/14
 
 SMCI PUT 22  exp 12/31
    scanned 12/10 | score 42
    paid $144 | open
-   now +26% | best +42%
-   RULES: still open
+   now -91% | best +42%
+   RULES: LOSS, hit -50% on 12/17
 
 MARA PUT 5  exp 12/31
    scanned 12/10 | score 41
    paid $40 | open
-   now +69% | best +75%
-   RULES: still open
+   now -16% | best +152%
+   RULES: WIN, hit +100% on 12/14
 
 NKE PUT 32.5  exp 01/15
    scanned 12/10 | score 40
    paid $102 | open
-   now +6% | best +10%
+   now +50% | best +50%
    RULES: still open
 
 SOFI PUT 13  exp 12/31
    scanned 12/10 | score 40
    paid $70 | open
-   now +21% | best +29%
-   RULES: still open
+   now -46% | best +94%
+   RULES: LOSS, hit -50% on 12/18
 
 CCL CALL 30  exp 12/31
    scanned 12/08 | score 46
    paid $94 | open
-   now +53% | best +89%
-   RULES: still open
+   now +71% | best +109%
+   RULES: WIN, hit +100% on 12/18
 
 LYFT PUT 14  exp 01/15
    scanned 12/08 | score 42
    paid $45 | open
-   now +10% | best +24%
+   now -17% | best +91%
    RULES: still open
 
 LCID CALL 2.5  exp 01/15
    scanned 12/08 | score 40
    paid $25 | open
-   now +130% | best +172%
+   now +132% | best +180%
    RULES: WIN, hit +100% on 12/10
 
 BAC PUT 46  exp 12/31
    scanned 12/08 | score 39
    paid $109 | open
-   now +45% | best +61%
-   RULES: still open
+   now -49% | best +125%
+   RULES: WIN, hit +100% on 12/15
 
 SOFI PUT 13.5  exp 12/31
    scanned 12/08 | score 39
    paid $99 | open
-   now +13% | best +23%
+   now -34% | best +82%
    RULES: still open
 
 AAL PUT 11  exp 01/15
    scanned 12/08 | score 38
    paid $43 | open
-   now -62% | best +0%
+   now -66% | best +0%
    RULES: LOSS, hit -50% on 12/11
 
 SMCI PUT 20  exp 12/31
    scanned 12/08 | score 38
    paid $119 | open
-   now -24% | best -3%
-   RULES: still open
+   now -92% | best -3%
+   RULES: LOSS, hit -50% on 12/14
 
 MARA PUT 4.5  exp 12/31
    scanned 12/08 | score 38
    paid $46 | open
-   now -15% | best -9%
+   now -68% | best +39%
    RULES: LOSS, hit -50% on 12/09
 
 NKE PUT 33  exp 12/31
    scanned 12/08 | score 38
    paid $121 | open
-   now -12% | best +27%
+   now +28% | best +28%
    RULES: still open
 
 F PUT 11.5  exp 12/31
    scanned 12/08 | score 35
    paid $28 | open
-   now +12% | best +71%
-   RULES: still open
+   now -61% | best +71%
+   RULES: LOSS, hit -50% on 12/18
 
 CCL PUT 28  exp 12/31
    scanned 12/07 | score 59
    paid $120 | open
-   now -38% | best -10%
-   RULES: still open
+   now -92% | best -7%
+   RULES: LOSS, hit -50% on 12/18
 
 CCL PUT 28  exp 12/31
    scanned 12/07 | score 58
    paid $122 | open
-   now -39% | best -11%
-   RULES: still open
+   now -92% | best -9%
+   RULES: LOSS, hit -50% on 12/18
 
 SMCI PUT 21  exp 12/31
    scanned 12/07 | score 56
    paid $112 | open
-   now +19% | best +76%
-   RULES: still open
+   now -88% | best +76%
+   RULES: LOSS, hit -50% on 12/17
 
 SMCI PUT 21  exp 12/31
    scanned 12/07 | score 55
    paid $128 | open
-   now +4% | best +54%
-   RULES: still open
+   now -89% | best +54%
+   RULES: LOSS, hit -50% on 12/16
 
 LYFT PUT 17.5  exp 12/31
    scanned 12/07 | score 55
    paid $132 | open
-   now +82% | best +117%
+   now +159% | best +179%
    RULES: WIN, hit +100% (est.)
 
 LCID PUT 2.5  exp 12/31
    scanned 12/07 | score 52
    paid $30 | open
-   now -55% | best +30%
+   now -80% | best +30%
    RULES: LOSS, hit -50% on 12/11
 
 LYFT PUT 17.5  exp 12/31
    scanned 12/07 | score 50
    paid $130 | open
-   now +85% | best +121%
+   now +163% | best +183%
    RULES: WIN, hit +100% (est.)
 
 AAL CALL 12  exp 12/31
    scanned 12/07 | score 50
    paid $42 | open
-   now +174% | best +198%
+   now +36% | best +198%
    RULES: WIN, hit +100% on 12/11
 
 ABNB PUT 165  exp 12/31
    scanned 12/07 | score 46
    paid $123 | open
-   now -35% | best -13%
+   now -65% | best -13%
    RULES: LOSS, hit -50% on 12/09
 
 RIVN PUT 12  exp 01/08
    scanned 12/07 | score 44
    paid $91 | open
-   now -29% | best +33%
-   RULES: still open
+   now -63% | best +33%
+   RULES: LOSS, hit -50% on 12/18
 
 RIOT CALL 18.5  exp 01/08
    scanned 12/07 | score 42
    paid $150 | open
-   now -35% | best -7%
-   RULES: still open
+   now -21% | best -5%
+   RULES: LOSS, hit -50% on 12/14
 
 NKE CALL 36  exp 12/31
    scanned 12/07 | score 42
    paid $128 | open
-   now -3% | best +25%
-   RULES: still open
+   now -98% | best +25%
+   RULES: LOSS, hit -50% on 12/16
 
 AAL CALL 12  exp 12/31
    scanned 12/07 | score 42
    paid $50 | open
-   now +130% | best +150%
+   now +14% | best +150%
    RULES: WIN, hit +100% on 12/11
 
 NKE PUT 31  exp 01/08
    scanned 12/07 | score 42
    paid $55 | open
-   now +35% | best +35%
+   now +13% | best +29%
    RULES: still open
 
 CVX CALL 235  exp 01/08
@@ -471,151 +860,151 @@ CVX CALL 235  exp 01/08
 F PUT 12  exp 01/08
    scanned 12/07 | score 40
    paid $43 | open
-   now +43% | best +95%
+   now -10% | best +95%
    RULES: still open
 
 RIVN PUT 12  exp 01/08
    scanned 12/07 | score 40
    paid $97 | open
-   now -33% | best +25%
-   RULES: still open
+   now -65% | best +25%
+   RULES: LOSS, hit -50% on 12/18
 
 SOFI PUT 13  exp 01/08
    scanned 12/07 | score 39
    paid $98 | open
-   now -7% | best +19%
-   RULES: still open
+   now -52% | best +42%
+   RULES: LOSS, hit -50% (est.)
 
 AAPL CALL 370  exp 12/31
    scanned 12/07 | score 39
    paid $142 | open
-   now -77% | best +65%
+   now -96% | best +65%
    RULES: LOSS, hit -50% on 12/10
 
 AAPL CALL 370  exp 12/31
    scanned 12/07 | score 37
    paid $125 | open
-   now -74% | best +88%
+   now -96% | best +88%
    RULES: LOSS, hit -50% on 12/10
 
 AAPL CALL 370  exp 12/24
    scanned 12/04 | score 53
    paid $60 | open
-   now -77% | best +133%
+   now -98% | best +133%
    RULES: WIN, hit +100% on 12/07
 
 AAPL CALL 370  exp 12/24
    scanned 12/04 | score 51
    paid $85 | open
-   now -84% | best +65%
+   now -99% | best +65%
    RULES: LOSS, hit -50% on 12/10
 
 SOFI CALL 13.5  exp 01/08
    scanned 12/04 | score 48
    paid $61 | open
-   now -50% | best +44%
-   RULES: LOSS, hit -50% (est.)
+   now -33% | best +44%
+   RULES: LOSS, hit -50% on 12/15
 
 LYFT PUT 17.5  exp 12/24
    scanned 12/04 | score 47
    paid $115 | open
-   now +148% | best +149%
+   now +133% | best +220%
    RULES: WIN, hit +100% on 12/10
 
 RIOT CALL 20  exp 12/24
    scanned 12/04 | score 46
    paid $132 | open
-   now -80% | best -37%
+   now -85% | best -37%
    RULES: LOSS, hit -50% on 12/08
 
 NIO CALL 2.5  exp 12/24
    scanned 12/04 | score 46
    paid $11 | open
-   now +100% | best +127%
+   now +82% | best +264%
    RULES: LOSS, hit -50% on 12/08
 
 GM PUT 81  exp 12/24
    scanned 12/04 | score 45
    paid $134 | open
-   now -21% | best +25%
-   RULES: still open
+   now -85% | best +34%
+   RULES: LOSS, hit -50% on 12/17
 
 RIOT CALL 20  exp 12/24
    scanned 12/04 | score 43
    paid $120 | open
-   now -78% | best -31%
+   now -84% | best -31%
    RULES: LOSS, hit -50% on 12/08
 
 LYFT PUT 17.5  exp 12/24
    scanned 12/04 | score 42
    paid $88 | open
-   now +224% | best +226%
+   now +205% | best +318%
    RULES: WIN, hit +100% on 12/08
 
 NKE PUT 31  exp 12/24
    scanned 12/04 | score 42
    paid $36 | open
-   now +1% | best +53%
-   RULES: still open
+   now -26% | best +58%
+   RULES: LOSS, hit -50% on 12/15
 
 MCD CALL 300  exp 12/24
    scanned 12/04 | score 42
    paid $88 | open
-   now -52% | best +70%
+   now -96% | best +70%
    RULES: LOSS, hit -50% on 12/10
 
 NKE PUT 35  exp 12/24
    scanned 12/04 | score 41
    paid $142 | open
-   now +43% | best +70%
-   RULES: still open
+   now +117% | best +132%
+   RULES: WIN, hit +100% on 12/18
 
 AAL PUT 12.5  exp 01/08
    scanned 12/04 | score 41
    paid $78 | open
-   now -44% | best +65%
+   now -31% | best +65%
    RULES: still open
 
 MARA PUT 5.5  exp 01/08
    scanned 12/04 | score 41
    paid $81 | open
-   now +42% | best +54%
+   now -7% | best +89%
    RULES: still open
 
 AAL PUT 12.5  exp 01/08
    scanned 12/04 | score 40
    paid $74 | open
-   now -41% | best +74%
+   now -27% | best +74%
    RULES: still open
 
 MARA PUT 5  exp 01/08
    scanned 12/04 | score 40
    paid $48 | open
-   now +55% | best +85%
-   RULES: still open
+   now -5% | best +127%
+   RULES: WIN, hit +100% on 12/14
 
 MSFT CALL 500  exp 12/24
    scanned 12/04 | score 40
    paid $142 | open
-   now -75% | best +333%
+   now -96% | best +333%
    RULES: WIN, hit +100% on 12/08
 
 NIO CALL 2.5  exp 12/24
    scanned 12/04 | score 38
    paid $12 | open
-   now +83% | best +108%
+   now +67% | best +233%
    RULES: LOSS, hit -50% on 12/08
 
 NFLX PUT 57  exp 12/24
    scanned 12/04 | score 38
    paid $120 | open
-   now -72% | best +2%
+   now -96% | best +2%
    RULES: LOSS, hit -50% on 12/09
 
 CVX CALL 230  exp 01/08
    scanned 12/04 | score 37
    paid $114 | open
-   now -89% | best +50%
+   now -94% | best +50%
    RULES: LOSS, hit -50% on 12/11
 
 CCL CALL 32  exp 12/24
@@ -627,109 +1016,109 @@ CCL CALL 32  exp 12/24
 CRM PUT 160  exp 12/24
    scanned 12/03 | score 47
    paid $128 | open
-   now +136% | best +170%
+   now +207% | best +514%
    RULES: LOSS, hit -50% on 12/04
 
 INTC PUT 55  exp 12/24
    scanned 12/03 | score 44
    paid $125 | open
-   now +166% | best +244%
+   now -62% | best +276%
    RULES: WIN, hit +100% on 12/04
 
 AAL PUT 11  exp 01/08
    scanned 12/03 | score 43
    paid $18 | open
-   now +6% | best +144%
+   now -53% | best +144%
    RULES: WIN, hit +100% on 12/08
 
 UBER PUT 61  exp 12/24
    scanned 12/03 | score 40
    paid $74 | open
-   now +145% | best +200%
+   now +122% | best +558%
    RULES: WIN, hit +100% on 12/08
 
 SOFI PUT 12  exp 12/24
    scanned 12/03 | score 39
    paid $16 | open
-   now +44% | best +137%
+   now -75% | best +250%
    RULES: WIN, hit +100% on 12/04
 
 F PUT 11  exp 01/08
    scanned 12/03 | score 39
    paid $36 | open
-   now -40% | best -19%
+   now -78% | best -19%
    RULES: LOSS, hit -50% on 12/04
 
 LYFT CALL 18  exp 12/24
    scanned 12/03 | score 38
    paid $44 | open
-   now -93% | best +23%
+   now -91% | best +23%
    RULES: LOSS, hit -50% on 12/08
 
 MARA PUT 6  exp 01/08
    scanned 12/03 | score 38
    paid $73 | open
-   now +110% | best +147%
+   now +40% | best +168%
    RULES: WIN, hit +100% on 12/08
 
 XLE PUT 59.5  exp 12/24
    scanned 12/03 | score 37
    paid $32 | open
-   now +509% | best +509%
+   now +53% | best +772%
    RULES: WIN, hit +100% on 12/11
 
 CCL CALL 30  exp 12/24
    scanned 12/02 | score 53
    paid $108 | open
-   now -32% | best +44%
-   RULES: still open
+   now +36% | best +76%
+   RULES: LOSS, hit -50% on 12/15
 
 VZ CALL 47  exp 12/24
    scanned 12/02 | score 52
    paid $136 | open
-   now +3% | best +91%
-   RULES: still open
+   now +114% | best +129%
+   RULES: WIN, hit +100% (est.)
 
 NKE PUT 32  exp 01/08
    scanned 12/02 | score 42
    paid $55 | open
-   now +54% | best +80%
-   RULES: still open
+   now +102% | best +102%
+   RULES: WIN, hit +100% on 12/16
 
 F PUT 11.5  exp 01/08
    scanned 12/02 | score 39
    paid $37 | open
-   now -20% | best +81%
-   RULES: still open
+   now -51% | best +81%
+   RULES: LOSS, hit -50% on 12/18
 
 LYFT PUT 16.5  exp 12/24
    scanned 12/02 | score 39
    paid $48 | open
-   now +233% | best +289%
+   now +282% | best +458%
    RULES: WIN, hit +100% on 12/08
 
 WMT CALL 140  exp 01/08
    scanned 12/02 | score 37
    paid $43 | open
-   now -65% | best +5%
+   now -93% | best +5%
    RULES: LOSS, hit -50% on 12/09
 
 AAPL CALL 380  exp 12/24
    scanned 12/02 | score 36
    paid $42 | open
-   now -89% | best -10%
+   now -98% | best -10%
    RULES: LOSS, hit -50% on 12/03
 
 SNAP PUT 5.5  exp 12/24
    scanned 12/02 | score 36
    paid $18 | open
-   now +56% | best +178%
+   now -36% | best +178%
    RULES: WIN, hit +100% on 12/04
 
 AAL PUT 12.5  exp 12/24
    scanned 12/02 | score 36
    paid $56 | open
-   now -49% | best +134%
+   now -41% | best +134%
    RULES: WIN, hit +100% on 12/08
 
 T CALL 24.5  exp 12/24
@@ -741,1303 +1130,1303 @@ T CALL 24.5  exp 12/24
 VZ CALL 47  exp 01/08
    scanned 12/01 | score 58
    paid $114 | open
-   now +85% | best +142%
+   now +179% | best +179%
    RULES: WIN, hit +100% on 12/04
 
 INTC PUT 55  exp 12/24
    scanned 12/01 | score 56
    paid $148 | open
-   now +125% | best +191%
+   now -68% | best +218%
    RULES: WIN, hit +100% on 12/07
 
 T PUT 22  exp 01/08
    scanned 12/01 | score 54
    paid $42 | open
-   now -2% | best +69%
-   RULES: still open
+   now -71% | best +69%
+   RULES: LOSS, hit -50% on 12/18
 
 CCL CALL 31  exp 12/24
    scanned 12/01 | score 46
    paid $93 | open
-   now -38% | best -5%
+   now -17% | best +17%
    RULES: LOSS, hit -50% on 12/07
 
 NKE PUT 32  exp 01/08
    scanned 12/01 | score 46
    paid $59 | open
-   now +43% | best +68%
+   now +88% | best +88%
    RULES: still open
 
 MSFT CALL 530  exp 12/24
    scanned 12/01 | score 45
    paid $150 | open
-   now -95% | best -7%
+   now -99% | best -7%
    RULES: LOSS, hit -50% on 12/03
 
 UBER CALL 68  exp 12/24
    scanned 12/01 | score 45
    paid $132 | open
-   now -92% | best +33%
+   now -99% | best +33%
    RULES: LOSS, hit -50% on 12/08
 
 SNAP CALL 6.5  exp 01/08
    scanned 12/01 | score 40
    paid $24 | open
-   now -75% | best -4%
+   now -85% | best -4%
    RULES: LOSS, hit -50% on 12/04
 
 AAPL CALL 380  exp 01/08
    scanned 12/01 | score 40
    paid $123 | open
-   now -81% | best +9%
+   now -95% | best +9%
    RULES: LOSS, hit -50% on 12/04
 
 NIO CALL 2.5  exp 12/24
    scanned 12/01 | score 39
    paid $24 | open
-   now -8% | best +4%
+   now -17% | best +67%
    RULES: LOSS, hit -50% on 12/03
 
 NIO PUT 3  exp 12/18
    scanned 11/30 | score 59
-   paid $28 | open
-   now +25% | best +168%
+   paid $28 | EXPIRED
+   now +18% | best +168%
    RULES: WIN, hit +100% on 12/04
 
 VZ CALL 47  exp 12/31
    scanned 11/30 | score 49
    paid $134 | open
-   now +16% | best +110%
+   now +100% | best +132%
    RULES: WIN, hit +100% on 12/04
 
 VZ CALL 47  exp 12/31
    scanned 11/30 | score 49
    paid $135 | open
-   now +15% | best +109%
+   now +98% | best +130%
    RULES: WIN, hit +100% on 12/04
 
 WMT CALL 137  exp 12/31
    scanned 11/30 | score 46
    paid $92 | open
-   now -76% | best -5%
+   now -98% | best -5%
    RULES: LOSS, hit -50% on 12/02
 
 CCL CALL 29  exp 12/31
    scanned 11/30 | score 44
    paid $136 | open
-   now +22% | best +54%
-   RULES: still open
+   now +93% | best +115%
+   RULES: WIN, hit +100% on 12/18
 
 CCL CALL 30  exp 12/18
    scanned 11/30 | score 43
-   paid $55 | open
-   now +41% | best +151%
+   paid $55 | EXPIRED
+   now +127% | best +222%
    RULES: WIN, hit +100% on 12/01
 
 NIO PUT 3  exp 12/18
    scanned 11/30 | score 43
-   paid $28 | open
-   now +25% | best +168%
+   paid $28 | EXPIRED
+   now +18% | best +168%
    RULES: WIN, hit +100% on 12/04
 
 NKE PUT 32  exp 12/31
    scanned 11/30 | score 41
    paid $51 | open
-   now +87% | best +87%
+   now +74% | best +82%
    RULES: still open
 
 NKE PUT 35  exp 12/31
    scanned 11/30 | score 41
    paid $142 | open
-   now +38% | best +64%
-   RULES: still open
+   now +125% | best +132%
+   RULES: WIN, hit +100% on 12/18
 
 GE CALL 370  exp 12/18
    scanned 11/30 | score 39
-   paid $38 | open
-   now +104% | best +216%
+   paid $38 | EXPIRED
+   now -100% | best +216%
    RULES: WIN, hit +100% on 12/01
 
 HD CALL 380  exp 12/18
    scanned 11/30 | score 36
-   paid $107 | open
-   now -94% | best +101%
+   paid $107 | EXPIRED
+   now -100% | best +101%
    RULES: WIN, hit +100% on 12/04
 
 JPM PUT 302.5  exp 12/18
    scanned 11/30 | score 36
-   paid $145 | open
-   now +214% | best +286%
+   paid $145 | EXPIRED
+   now -100% | best +894%
    RULES: WIN, hit +100% on 12/04
 
 HD CALL 380  exp 12/18
    scanned 11/30 | score 36
-   paid $98 | open
-   now -93% | best +119%
+   paid $98 | EXPIRED
+   now -100% | best +119%
    RULES: WIN, hit +100% on 12/04
 
 INTC PUT 52  exp 12/18
    scanned 11/30 | score 35
-   paid $138 | open
-   now -2% | best +68%
+   paid $138 | EXPIRED
+   now -100% | best +68%
    RULES: LOSS, hit -50% on 12/01
 
 T CALL 23  exp 12/31
    scanned 11/30 | score 32
    paid $77 | open
-   now -52% | best +17%
+   now +1% | best +17%
    RULES: LOSS, hit -50% on 12/08
 
 V CALL 450  exp 12/18
    scanned 11/30 | score 31
-   paid $127 | open
-   now -72% | best +137%
+   paid $127 | EXPIRED
+   now -100% | best +137%
    RULES: WIN, hit +100% on 12/07
 
 NFLX PUT 60  exp 12/18
    scanned 11/30 | score 31
-   paid $140 | open
-   now -55% | best +103%
+   paid $140 | EXPIRED
+   now -100% | best +103%
    RULES: WIN, hit +100% on 12/04
 
 T CALL 23  exp 12/31
    scanned 11/30 | score 31
    paid $81 | open
-   now -54% | best +11%
+   now -4% | best +11%
    RULES: LOSS, hit -50% on 12/08
 
 WMT CALL 134  exp 12/31
    scanned 11/30 | score 30
    paid $148 | open
-   now -74% | best -23%
+   now -95% | best -23%
    RULES: LOSS, hit -50% on 12/03
 
 AAPL PUT 330  exp 12/18
    scanned 11/30 | score 29
-   paid $147 | open
-   now +35% | best +77%
+   paid $147 | EXPIRED
+   now -100% | best +424%
    RULES: LOSS, hit -50% on 12/08
 
 NIO PUT 3  exp 12/18
    scanned 11/27 | score 68
-   paid $26 | open
-   now +35% | best +188%
+   paid $26 | EXPIRED
+   now +27% | best +188%
    RULES: WIN, hit +100% on 12/03
 
 NIO PUT 3  exp 12/18
    scanned 11/27 | score 68
-   paid $27 | open
-   now +30% | best +178%
+   paid $27 | EXPIRED
+   now +22% | best +178%
    RULES: WIN, hit +100% on 12/03
 
 VZ CALL 47  exp 12/18
    scanned 11/27 | score 52
-   paid $139 | open
-   now -6% | best +96%
-   RULES: still open
+   paid $139 | EXPIRED
+   now +124% | best +126%
+   RULES: LOSS, hit -50% on 12/16
 
 SNAP CALL 5  exp 12/18
    scanned 11/27 | score 44
-   paid $40 | open
-   now +12% | best +151%
+   paid $40 | EXPIRED
+   now +40% | best +151%
    RULES: WIN, hit +100% on 12/01
 
 CCL CALL 28  exp 12/18
    scanned 11/27 | score 43
-   paid $138 | open
-   now +40% | best +97%
-   RULES: still open
+   paid $138 | EXPIRED
+   now +136% | best +173%
+   RULES: WIN, hit +100% on 12/18
 
 CCL PUT 26  exp 12/18
    scanned 11/27 | score 43
-   paid $62 | open
-   now -69% | best -18%
+   paid $62 | EXPIRED
+   now -100% | best -18%
    RULES: LOSS, hit -50% on 12/01
 
 NKE CALL 40  exp 12/18
    scanned 11/27 | score 42
-   paid $74 | open
-   now -81% | best -7%
+   paid $74 | EXPIRED
+   now -100% | best -7%
    RULES: LOSS, hit -50% on 12/01
 
 SNAP CALL 5  exp 12/18
    scanned 11/27 | score 42
-   paid $44 | open
-   now +2% | best +128%
+   paid $44 | EXPIRED
+   now +27% | best +128%
    RULES: WIN, hit +100% on 12/01
 
 NKE CALL 40  exp 12/18
    scanned 11/27 | score 42
-   paid $74 | open
-   now -81% | best -7%
+   paid $74 | EXPIRED
+   now -100% | best -7%
    RULES: LOSS, hit -50% on 12/01
 
 MARA PUT 6  exp 12/18
    scanned 11/27 | score 40
-   paid $82 | open
-   now +66% | best +95%
+   paid $82 | EXPIRED
+   now +17% | best +139%
    RULES: LOSS, hit -50% on 12/01
 
 JPM PUT 292.5  exp 12/18
    scanned 11/27 | score 38
-   paid $106 | open
-   now +51% | best +172%
+   paid $106 | EXPIRED
+   now -100% | best +423%
    RULES: LOSS, hit -50% on 12/01
 
 MARA PUT 6  exp 12/18
    scanned 11/27 | score 38
-   paid $85 | open
-   now +60% | best +88%
+   paid $85 | EXPIRED
+   now +13% | best +131%
    RULES: LOSS, hit -50% on 12/01
 
 RIVN CALL 12.5  exp 12/18
    scanned 11/27 | score 37
-   paid $67 | open
-   now -62% | best +46%
+   paid $67 | EXPIRED
+   now -90% | best +46%
    RULES: LOSS, hit -50% on 12/08
 
 DIS CALL 131  exp 12/18
    scanned 11/27 | score 35
-   paid $111 | open
-   now +64% | best +224%
+   paid $111 | EXPIRED
+   now -100% | best +224%
    RULES: WIN, hit +100% on 12/01
 
 AAPL CALL 390  exp 12/31
    scanned 11/27 | score 35
    paid $75 | open
-   now -95% | best -8%
+   now -99% | best -8%
    RULES: LOSS, hit -50% on 11/30
 
 T CALL 24  exp 12/31
    scanned 11/27 | score 34
    paid $38 | open
-   now -72% | best -0%
+   now -36% | best -0%
    RULES: LOSS, hit -50% on 12/01
 
 AAPL CALL 390  exp 12/18
    scanned 11/27 | score 34
-   paid $22 | open
-   now -95% | best -9%
+   paid $22 | EXPIRED
+   now -100% | best -9%
    RULES: LOSS, hit -50% on 11/30
 
 T CALL 23  exp 12/18
    scanned 11/27 | score 34
-   paid $75 | open
-   now -77% | best +3%
+   paid $75 | EXPIRED
+   now -17% | best +3%
    RULES: LOSS, hit -50% on 12/01
 
 RIVN CALL 12.5  exp 12/18
    scanned 11/27 | score 34
-   paid $62 | open
-   now -59% | best +58%
+   paid $62 | EXPIRED
+   now -89% | best +58%
    RULES: LOSS, hit -50% on 12/09
 
 IWM PUT 248  exp 12/18
    scanned 11/27 | score 33
-   paid $109 | open
-   now -64% | best -12%
+   paid $109 | EXPIRED
+   now -100% | best -12%
    RULES: LOSS, hit -50% on 12/01
 
 NIO PUT 2.5  exp 12/18
    scanned 11/26 | score 48
-   paid $13 | open
-   now -65% | best +115%
+   paid $13 | EXPIRED
+   now -100% | best +115%
    RULES: LOSS, hit -50% on 11/27
 
 NIO PUT 2.5  exp 12/18
    scanned 11/26 | score 48
-   paid $13 | open
-   now -65% | best +115%
+   paid $13 | EXPIRED
+   now -100% | best +115%
    RULES: LOSS, hit -50% on 11/27
 
 NKE CALL 38.5  exp 12/18
    scanned 11/26 | score 41
-   paid $112 | open
-   now -72% | best +12%
+   paid $112 | EXPIRED
+   now -100% | best +12%
    RULES: LOSS, hit -50% on 12/03
 
 NKE CALL 38.5  exp 12/18
    scanned 11/26 | score 41
-   paid $112 | open
-   now -72% | best +12%
+   paid $112 | EXPIRED
+   now -100% | best +12%
    RULES: LOSS, hit -50% on 12/03
 
 HD CALL 390  exp 12/18
    scanned 11/26 | score 39
-   paid $106 | open
-   now -95% | best -10%
+   paid $106 | EXPIRED
+   now -100% | best -10%
    RULES: LOSS, hit -50% on 11/30
 
 HD CALL 390  exp 12/18
    scanned 11/26 | score 39
-   paid $106 | open
-   now -95% | best -10%
+   paid $106 | EXPIRED
+   now -100% | best -10%
    RULES: LOSS, hit -50% on 11/30
 
 MARA PUT 6  exp 12/31
    scanned 11/26 | score 39
    paid $108 | open
-   now +35% | best +50%
+   now -2% | best +81%
    RULES: LOSS, hit -50% on 12/01
 
 MARA PUT 6  exp 12/31
    scanned 11/26 | score 39
    paid $108 | open
-   now +35% | best +50%
+   now -2% | best +81%
    RULES: LOSS, hit -50% on 12/01
 
 PLUG CALL 1  exp 12/18
    scanned 11/26 | score 39
-   paid $12 | open
-   now -50% | best +175%
+   paid $12 | EXPIRED
+   now +8% | best +175%
    RULES: WIN, hit +100% on 12/02
 
 PLUG CALL 1  exp 12/18
    scanned 11/26 | score 39
-   paid $12 | open
-   now -50% | best +175%
+   paid $12 | EXPIRED
+   now +8% | best +175%
    RULES: WIN, hit +100% on 12/02
 
 VZ CALL 48.5  exp 12/18
    scanned 11/26 | score 37
-   paid $72 | open
-   now -45% | best +93%
+   paid $72 | EXPIRED
+   now +124% | best +124%
    RULES: LOSS, hit -50% on 11/30
 
 VZ CALL 48.5  exp 12/18
    scanned 11/26 | score 37
-   paid $72 | open
-   now -45% | best +93%
+   paid $72 | EXPIRED
+   now +124% | best +124%
    RULES: LOSS, hit -50% on 11/30
 
 SMCI CALL 25.5  exp 12/18
    scanned 11/26 | score 36
-   paid $130 | open
-   now -90% | best +88%
+   paid $130 | EXPIRED
+   now -57% | best +88%
    RULES: LOSS, hit -50% on 12/08
 
 SMCI CALL 25.5  exp 12/18
    scanned 11/26 | score 36
-   paid $130 | open
-   now -90% | best +88%
+   paid $130 | EXPIRED
+   now -57% | best +88%
    RULES: LOSS, hit -50% on 12/08
 
 AAPL CALL 385  exp 12/18
    scanned 11/26 | score 34
-   paid $47 | open
-   now -94% | best +43%
+   paid $47 | EXPIRED
+   now -100% | best +43%
    RULES: LOSS, hit -50% on 11/30
 
 AAPL CALL 385  exp 12/18
    scanned 11/26 | score 34
-   paid $47 | open
-   now -94% | best +43%
+   paid $47 | EXPIRED
+   now -100% | best +43%
    RULES: LOSS, hit -50% on 11/30
 
 BAC PUT 45.5  exp 12/18
    scanned 11/26 | score 34
-   paid $57 | open
-   now +40% | best +75%
+   paid $57 | EXPIRED
+   now -100% | best +242%
    RULES: LOSS, hit -50% on 12/01
 
 BAC PUT 45.5  exp 12/18
    scanned 11/26 | score 34
-   paid $57 | open
-   now +40% | best +75%
+   paid $57 | EXPIRED
+   now -100% | best +242%
    RULES: LOSS, hit -50% on 12/01
 
 AAL PUT 12  exp 12/31
    scanned 11/26 | score 33
    paid $52 | open
-   now -61% | best +77%
+   now -58% | best +77%
    RULES: LOSS, hit -50% on 11/30
 
 AAL PUT 12  exp 12/31
    scanned 11/26 | score 33
    paid $52 | open
-   now -61% | best +77%
+   now -58% | best +77%
    RULES: LOSS, hit -50% on 11/30
 
 NIO PUT 2.5  exp 12/18
    scanned 11/25 | score 52
-   paid $13 | open
-   now -65% | best +115%
+   paid $13 | EXPIRED
+   now -100% | best +115%
    RULES: LOSS, hit -50% on 11/27
 
 CCL CALL 30  exp 12/18
    scanned 11/25 | score 50
-   paid $65 | open
-   now +19% | best +112%
+   paid $65 | EXPIRED
+   now +92% | best +172%
    RULES: WIN, hit +100% on 12/11
 
 NKE PUT 34.5  exp 12/18
    scanned 11/25 | score 45
-   paid $136 | open
-   now +26% | best +36%
-   RULES: still open
+   paid $136 | EXPIRED
+   now +102% | best +105%
+   RULES: WIN, hit +100% (est.)
 
 CCL PUT 26  exp 12/18
    scanned 11/25 | score 44
-   paid $86 | open
-   now -78% | best -16%
+   paid $86 | EXPIRED
+   now -100% | best -16%
    RULES: LOSS, hit -50% on 11/30
 
 NKE CALL 41  exp 12/18
    scanned 11/25 | score 41
-   paid $48 | open
-   now -80% | best +13%
+   paid $48 | EXPIRED
+   now -100% | best +13%
    RULES: LOSS, hit -50% on 12/01
 
 MARA PUT 5.5  exp 12/18
    scanned 11/25 | score 39
-   paid $74 | open
-   now +11% | best +55%
+   paid $74 | EXPIRED
+   now -38% | best +100%
    RULES: LOSS, hit -50% on 12/01
 
 MARA PUT 6  exp 12/31
    scanned 11/25 | score 39
    paid $102 | open
-   now +43% | best +59%
+   now +3% | best +92%
    RULES: LOSS, hit -50% on 12/01
 
 NIO CALL 2.5  exp 12/18
    scanned 11/25 | score 37
-   paid $25 | open
-   now -26% | best +92%
+   paid $25 | EXPIRED
+   now -32% | best +92%
    RULES: LOSS, hit -50% on 12/03
 
 T CALL 24.5  exp 12/31
    scanned 11/25 | score 36
    paid $29 | open
-   now -88% | best -14%
+   now -64% | best -14%
    RULES: LOSS, hit -50% on 12/01
 
 VZ CALL 49  exp 12/31
    scanned 11/25 | score 36
    paid $86 | open
-   now -31% | best +70%
+   now +58% | best +70%
    RULES: LOSS, hit -50% on 11/30
 
 VZ CALL 49.5  exp 12/18
    scanned 11/25 | score 35
-   paid $52 | open
-   now -69% | best +113%
+   paid $52 | EXPIRED
+   now +17% | best +113%
    RULES: LOSS, hit -50% on 11/30
 
 HD CALL 395  exp 12/18
    scanned 11/25 | score 35
-   paid $69 | open
-   now -90% | best -35%
+   paid $69 | EXPIRED
+   now -100% | best -35%
    RULES: LOSS, hit -50% on 11/30
 
 T CALL 23.5  exp 12/31
    scanned 11/25 | score 35
    paid $66 | open
-   now -71% | best -5%
+   now -30% | best -5%
    RULES: LOSS, hit -50% on 12/01
 
 SMCI CALL 25.5  exp 12/18
    scanned 11/25 | score 34
-   paid $125 | open
-   now -90% | best +95%
+   paid $125 | EXPIRED
+   now -55% | best +95%
    RULES: LOSS, hit -50% on 12/08
 
 JNJ CALL 295  exp 12/18
    scanned 11/25 | score 34
-   paid $138 | open
-   now -82% | best -32%
+   paid $138 | EXPIRED
+   now -100% | best -32%
    RULES: LOSS, hit -50% on 11/30
 
 JNJ CALL 295  exp 12/18
    scanned 11/25 | score 33
-   paid $140 | open
-   now -82% | best -33%
+   paid $140 | EXPIRED
+   now -100% | best -33%
    RULES: LOSS, hit -50% on 11/30
 
 BAC PUT 44.5  exp 12/18
    scanned 11/25 | score 33
-   paid $42 | open
-   now -8% | best +38%
+   paid $42 | EXPIRED
+   now -100% | best +150%
    RULES: LOSS, hit -50% on 11/30
 
 AAL PUT 11.5  exp 12/18
    scanned 11/25 | score 32
-   paid $38 | open
-   now -91% | best +47%
+   paid $38 | EXPIRED
+   now -100% | best +47%
    RULES: LOSS, hit -50% on 11/27
 
 BAC PUT 47  exp 12/18
    scanned 11/25 | score 31
-   paid $124 | open
-   now +47% | best +60%
+   paid $124 | EXPIRED
+   now -65% | best +178%
    RULES: LOSS, hit -50% on 11/30
 
 WMT CALL 138  exp 12/18
    scanned 11/25 | score 31
-   paid $114 | open
-   now -99% | best -8%
+   paid $114 | EXPIRED
+   now -100% | best -8%
    RULES: LOSS, hit -50% on 11/30
 
 NIO PUT 2.5  exp 12/31
    scanned 11/24 | score 50
    paid $18 | open
-   now -53% | best +72%
+   now -69% | best +72%
    RULES: LOSS, hit -50% on 12/11
 
 NKE PUT 32  exp 12/31
    scanned 11/24 | score 49
    paid $73 | open
-   now +31% | best +31%
+   now +21% | best +27%
    RULES: still open
 
 CCL CALL 29  exp 12/18
    scanned 11/24 | score 48
-   paid $104 | open
-   now +28% | best +92%
-   RULES: still open
+   paid $104 | EXPIRED
+   now +116% | best +166%
+   RULES: LOSS, hit -50% on 12/16
 
 CCL CALL 28  exp 12/18
    scanned 11/24 | score 48
-   paid $148 | open
-   now +30% | best +84%
-   RULES: still open
+   paid $148 | EXPIRED
+   now +120% | best +155%
+   RULES: WIN, hit +100% on 12/18
 
 NKE PUT 32.5  exp 12/18
    scanned 11/24 | score 47
-   paid $82 | open
-   now +2% | best +11%
+   paid $82 | EXPIRED
+   now -9% | best +13%
    RULES: LOSS, hit -50% on 11/27
 
 MARA CALL 5  exp 12/31
    scanned 11/24 | score 45
    paid $84 | open
-   now -60% | best +86%
+   now -55% | best +86%
    RULES: LOSS, hit -50% on 12/07
 
 MARA PUT 6  exp 12/31
    scanned 11/24 | score 38
    paid $108 | open
-   now +35% | best +50%
+   now -2% | best +81%
    RULES: LOSS, hit -50% on 12/01
 
 NIO CALL 2.5  exp 12/18
    scanned 11/24 | score 37
-   paid $23 | open
-   now -20% | best +109%
+   paid $23 | EXPIRED
+   now -26% | best +109%
    RULES: WIN, hit +100% on 11/27
 
 VZ CALL 49  exp 12/31
    scanned 11/24 | score 36
    paid $68 | open
-   now -13% | best +115%
+   now +100% | best +115%
    RULES: WIN, hit +100% on 12/04
 
 VZ CALL 50  exp 12/31
    scanned 11/24 | score 35
    paid $46 | open
-   now -23% | best +126%
+   now +66% | best +126%
    RULES: LOSS, hit -50% on 11/30
 
 JNJ CALL 300  exp 12/18
    scanned 11/24 | score 35
-   paid $88 | open
-   now -94% | best +30%
+   paid $88 | EXPIRED
+   now -100% | best +30%
    RULES: LOSS, hit -50% on 11/30
 
 JNJ CALL 300  exp 12/18
    scanned 11/24 | score 35
-   paid $91 | open
-   now -95% | best +25%
+   paid $91 | EXPIRED
+   now -100% | best +25%
    RULES: LOSS, hit -50% on 11/30
 
 AAPL CALL 385  exp 12/31
    scanned 11/24 | score 34
    paid $97 | open
-   now -93% | best +70%
+   now -92% | best +70%
    RULES: LOSS, hit -50% on 12/01
 
 AAL PUT 11.5  exp 12/31
    scanned 11/24 | score 34
    paid $35 | open
-   now -64% | best +91%
+   now -66% | best +91%
    RULES: LOSS, hit -50% on 12/11
 
 AAL PUT 12  exp 12/31
    scanned 11/24 | score 34
    paid $52 | open
-   now -61% | best +92%
+   now -58% | best +92%
    RULES: LOSS, hit -50% on 11/30
 
 AAPL CALL 380  exp 12/31
    scanned 11/24 | score 34
    paid $149 | open
-   now -93% | best +53%
+   now -96% | best +53%
    RULES: LOSS, hit -50% on 12/01
 
 WMT CALL 140  exp 12/31
    scanned 11/24 | score 32
    paid $110 | open
-   now -67% | best +24%
+   now -98% | best +24%
    RULES: LOSS, hit -50% on 11/30
 
 SMCI PUT 21  exp 12/18
    scanned 11/24 | score 32
-   paid $144 | open
-   now -47% | best +55%
+   paid $144 | EXPIRED
+   now -100% | best +55%
    RULES: LOSS, hit -50% on 11/30
 
 WMT CALL 145  exp 12/18
    scanned 11/24 | score 31
-   paid $20 | open
-   now -95% | best +25%
+   paid $20 | EXPIRED
+   now -100% | best +25%
    RULES: LOSS, hit -50% on 11/30
 
 SMCI PUT 20  exp 12/18
    scanned 11/24 | score 31
-   paid $125 | open
-   now -64% | best +46%
+   paid $125 | EXPIRED
+   now -100% | best +46%
    RULES: LOSS, hit -50% on 11/30
 
 CCL CALL 28.5  exp 12/11
    scanned 11/23 | score 58
    paid $88 | EXPIRED
    now +9% | best +130%
-   RULES: WIN, hit +100% on 12/11
+   RULES: WIN, hit +100% (est.)
 
 AMZN CALL 285  exp 12/11
    scanned 11/23 | score 56
    paid $100 | EXPIRED
-   now -100% | best +7%
-   RULES: LOSS, hit -50% on 11/24
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 AMZN CALL 280  exp 12/11
    scanned 11/23 | score 56
    paid $148 | EXPIRED
-   now -100% | best +22%
-   RULES: LOSS, hit -50% on 11/25
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 RIVN PUT 11  exp 12/11
    scanned 11/23 | score 55
    paid $66 | EXPIRED
-   now -100% | best +23%
-   RULES: LOSS, hit -50% on 11/27
+   now -100% | best -59%
+   RULES: LOSS, hit -50% (est.)
 
 NIO PUT 2.5  exp 12/11
    scanned 11/23 | score 53
    paid $16 | EXPIRED
    now -100% | best +56%
-   RULES: LOSS, hit -50% on 11/25
+   RULES: LOSS, hit -50% (est.)
 
 NIO PUT 2.5  exp 12/11
    scanned 11/23 | score 53
    paid $16 | EXPIRED
    now -100% | best +56%
-   RULES: LOSS, hit -50% on 11/25
+   RULES: LOSS, hit -50% (est.)
 
 LCID PUT 2.5  exp 12/11
    scanned 11/23 | score 49
    paid $22 | EXPIRED
-   now -100% | best +41%
-   RULES: LOSS, hit -50% on 11/30
+   now -100% | best +23%
+   RULES: LOSS, hit -50% (est.)
 
 LCID PUT 2.5  exp 12/11
    scanned 11/23 | score 48
    paid $22 | EXPIRED
-   now -100% | best +41%
-   RULES: LOSS, hit -50% on 11/30
+   now -100% | best +23%
+   RULES: LOSS, hit -50% (est.)
 
 RIVN PUT 11  exp 12/11
    scanned 11/23 | score 46
    paid $63 | EXPIRED
-   now -100% | best +29%
-   RULES: LOSS, hit -50% on 11/27
+   now -100% | best -57%
+   RULES: LOSS, hit -50% (est.)
 
 NKE PUT 31  exp 12/31
    scanned 11/23 | score 46
    paid $87 | open
-   now -43% | best -32%
+   now -49% | best -26%
    RULES: LOSS, hit -50% on 11/30
 
 MARA CALL 5.5  exp 12/11
    scanned 11/23 | score 45
    paid $72 | EXPIRED
    now -100% | best +47%
-   RULES: LOSS, hit -50% on 11/25
+   RULES: LOSS, hit -50% (est.)
 
 MARA CALL 5.5  exp 12/11
    scanned 11/23 | score 45
    paid $62 | EXPIRED
    now -100% | best +71%
-   RULES: LOSS, hit -50% on 12/04
+   RULES: LOSS, hit -50% (est.)
 
 SMCI CALL 26  exp 12/11
    scanned 11/23 | score 45
    paid $136 | EXPIRED
-   now -100% | best +24%
-   RULES: LOSS, hit -50% on 11/24
+   now -100% | best -46%
+   RULES: LOSS, hit -50% (est.)
 
 UBER CALL 69  exp 12/11
    scanned 11/23 | score 45
    paid $62 | EXPIRED
-   now -100% | best +108%
-   RULES: WIN, hit +100% on 11/25
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 T PUT 21.5  exp 12/31
    scanned 11/23 | score 45
    paid $38 | open
-   now -47% | best +24%
+   now -95% | best +24%
    RULES: LOSS, hit -50% on 11/30
 
 SMCI CALL 26  exp 12/11
    scanned 11/23 | score 44
    paid $148 | EXPIRED
-   now -100% | best +14%
-   RULES: LOSS, hit -50% on 11/24
+   now -100% | best -50%
+   RULES: LOSS, hit -50% (est.)
 
 CCL CALL 28  exp 12/11
    scanned 11/23 | score 44
    paid $121 | EXPIRED
    now +21% | best +108%
-   RULES: LOSS, hit -50% on 11/25
+   RULES: WIN, hit +100% (est.)
 
 UBER CALL 69  exp 12/11
    scanned 11/23 | score 42
    paid $78 | EXPIRED
-   now -100% | best +65%
-   RULES: LOSS, hit -50% on 12/01
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 WMT CALL 137  exp 12/31
    scanned 11/23 | score 41
    paid $104 | open
-   now -79% | best +103%
+   now -98% | best +103%
    RULES: WIN, hit +100% on 11/25
 
 F CALL 12.5  exp 12/31
    scanned 11/23 | score 41
    paid $16 | open
-   now -44% | best +156%
+   now -66% | best +156%
    RULES: WIN, hit +100% on 11/25
 
 NIO PUT 2.5  exp 12/11
    scanned 11/20 | score 69
    paid $20 | EXPIRED
    now -100% | best +25%
-   RULES: LOSS, hit -50% on 11/25
+   RULES: LOSS, hit -50% (est.)
 
 MARA PUT 5.5  exp 12/11
    scanned 11/20 | score 52
    paid $74 | EXPIRED
-   now +16% | best +47%
-   RULES: LOSS, hit -50% on 11/30
+   now +16% | best +46%
+   RULES: expired between lines (+16%)
 
 XLF PUT 53  exp 12/11
    scanned 11/20 | score 48
    paid $54 | EXPIRED
-   now -100% | best -26%
-   RULES: LOSS, hit -50% on 11/27
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 MARA PUT 6  exp 12/24
    scanned 11/20 | score 46
    paid $106 | open
-   now +35% | best +52%
+   now +2% | best +85%
    RULES: LOSS, hit -50% on 12/01
 
 XLF PUT 53  exp 12/11
    scanned 11/20 | score 46
    paid $48 | EXPIRED
-   now -100% | best -17%
-   RULES: LOSS, hit -50% on 11/27
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 RIVN CALL 10.5  exp 12/24
    scanned 11/20 | score 45
    paid $93 | open
-   now +70% | best +149%
+   now +150% | best +150%
    RULES: WIN, hit +100% on 11/27
 
 SMCI CALL 24  exp 12/11
    scanned 11/20 | score 45
    paid $132 | EXPIRED
-   now -100% | best +167%
-   RULES: WIN, hit +100% on 11/23
+   now -100% | best +108%
+   RULES: WIN, hit +100% (est.)
 
 SOFI CALL 13  exp 12/24
    scanned 11/20 | score 45
    paid $92 | open
-   now -56% | best +54%
+   now -60% | best +54%
    RULES: LOSS, hit -50% on 12/10
 
 SOFI CALL 13  exp 12/24
    scanned 11/20 | score 45
    paid $80 | open
-   now -49% | best +77%
+   now -54% | best +77%
    RULES: LOSS, hit -50% on 12/11
 
 BAC PUT 44  exp 12/11
    scanned 11/20 | score 45
    paid $46 | EXPIRED
-   now -100% | best -30%
-   RULES: LOSS, hit -50% on 11/27
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 AAL PUT 11  exp 12/11
    scanned 11/20 | score 44
    paid $26 | EXPIRED
-   now -100% | best -19%
-   RULES: LOSS, hit -50% on 11/23
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 SMCI CALL 24  exp 12/11
    scanned 11/20 | score 41
    paid $120 | EXPIRED
-   now -100% | best +194%
-   RULES: WIN, hit +100% on 11/23
+   now -100% | best +128%
+   RULES: WIN, hit +100% (est.)
 
 WMT CALL 135  exp 12/11
    scanned 11/20 | score 39
    paid $108 | EXPIRED
-   now -100% | best +91%
-   RULES: LOSS, hit -50% on 11/30
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 SPY CALL 768  exp 12/24
    scanned 11/20 | score 39
    paid $77 | open
-   now -96% | best +252%
+   now -97% | best +252%
    RULES: WIN, hit +100% on 11/23
 
 WMT CALL 135  exp 12/11
    scanned 11/20 | score 38
    paid $120 | EXPIRED
-   now -100% | best +72%
-   RULES: LOSS, hit -50% on 11/30
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 DIS PUT 115  exp 12/11
    scanned 11/20 | score 37
    paid $138 | EXPIRED
-   now -100% | best +17%
-   RULES: LOSS, hit -50% on 11/25
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 UBER PUT 61  exp 12/11
    scanned 11/20 | score 37
    paid $118 | EXPIRED
    now -47% | best +3%
-   RULES: LOSS, hit -50% on 11/25
+   RULES: expired between lines (-47%)
 
 AAL PUT 12  exp 12/11
    scanned 11/20 | score 36
    paid $50 | EXPIRED
    now -100% | best +56%
-   RULES: LOSS, hit -50% on 11/27
+   RULES: LOSS, hit -50% (est.)
 
 RIVN PUT 11.5  exp 12/24
    scanned 11/20 | score 35
    paid $146 | open
-   now -77% | best -21%
+   now -97% | best -21%
    RULES: LOSS, hit -50% on 11/27
 
 UBER PUT 61  exp 12/11
    scanned 11/20 | score 34
    paid $86 | EXPIRED
-   now -27% | best +42%
-   RULES: LOSS, hit -50% on 11/27
+   now -27% | best +41%
+   RULES: expired between lines (-27%)
 
 MARA PUT 7  exp 12/11
    scanned 11/19 | score 55
    paid $108 | EXPIRED
    now +119% | best +139%
-   RULES: WIN, hit +100% on 12/07
+   RULES: WIN, hit +100% (est.)
 
 BAC PUT 46  exp 12/11
    scanned 11/19 | score 52
    paid $56 | EXPIRED
-   now +20% | best +100%
-   RULES: WIN, hit +100% on 11/20
+   now +20% | best +73%
+   RULES: expired between lines (+20%)
 
 MARA PUT 7  exp 12/11
    scanned 11/19 | score 47
    paid $110 | EXPIRED
    now +115% | best +135%
-   RULES: WIN, hit +100% on 12/07
+   RULES: WIN, hit +100% (est.)
 
 BAC PUT 45  exp 12/11
    scanned 11/19 | score 46
    paid $50 | EXPIRED
-   now -100% | best +88%
-   RULES: LOSS, hit -50% on 11/24
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 NKE PUT 32  exp 12/24
    scanned 11/19 | score 45
    paid $108 | open
-   now -30% | best +52%
+   now -44% | best +52%
    RULES: LOSS, hit -50% on 11/25
 
 SOFI CALL 13.5  exp 12/11
    scanned 11/19 | score 44
    paid $90 | EXPIRED
-   now -100% | best -0%
-   RULES: LOSS, hit -50% on 11/20
+   now -100% | best -34%
+   RULES: LOSS, hit -50% (est.)
 
 WMT CALL 135  exp 12/11
    scanned 11/19 | score 43
    paid $60 | EXPIRED
-   now -100% | best +243%
-   RULES: WIN, hit +100% on 11/20
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 T PUT 21.5  exp 12/24
    scanned 11/19 | score 41
    paid $56 | open
-   now -79% | best -21%
+   now -96% | best -21%
    RULES: LOSS, hit -50% on 11/24
 
 T PUT 20.5  exp 12/24
    scanned 11/19 | score 41
    paid $28 | open
-   now -46% | best -32%
+   now -96% | best -32%
    RULES: LOSS, hit -50% on 11/24
 
 NFLX PUT 54  exp 12/11
    scanned 11/19 | score 40
    paid $58 | EXPIRED
-   now -100% | best +102%
-   RULES: WIN, hit +100% on 11/20
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 BABA CALL 92  exp 12/11
    scanned 11/19 | score 40
    paid $134 | EXPIRED
-   now -100% | best +110%
-   RULES: LOSS, hit -50% on 11/25
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 DIS CALL 125  exp 12/11
    scanned 11/19 | score 39
    paid $133 | EXPIRED
    now +404% | best +568%
-   RULES: WIN, hit +100% on 11/25
+   RULES: WIN, hit +100% (est.)
 
 UBER PUT 63  exp 12/11
    scanned 11/19 | score 38
    paid $132 | EXPIRED
    now +99% | best +143%
-   RULES: LOSS, hit -50% on 11/27
+   RULES: WIN, hit +100% (est.)
 
 NFLX PUT 54  exp 12/11
    scanned 11/19 | score 36
    paid $48 | EXPIRED
-   now -100% | best +144%
-   RULES: WIN, hit +100% on 11/20
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 XLE PUT 58.5  exp 12/11
    scanned 11/19 | score 36
    paid $74 | EXPIRED
-   now -100% | best +23%
-   RULES: LOSS, hit -50% on 12/01
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 BABA CALL 95  exp 12/11
    scanned 11/19 | score 36
    paid $107 | EXPIRED
-   now -100% | best +54%
-   RULES: LOSS, hit -50% on 11/20
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 SOFI CALL 15  exp 12/24
    scanned 11/19 | score 36
    paid $44 | open
-   now -92% | best -7%
+   now -95% | best -7%
    RULES: LOSS, hit -50% on 11/20
 
 UBER PUT 63  exp 12/11
    scanned 11/19 | score 33
    paid $108 | EXPIRED
    now +144% | best +197%
-   RULES: LOSS, hit -50% on 12/01
+   RULES: WIN, hit +100% (est.)
 
 XLF PUT 54  exp 12/11
    scanned 11/19 | score 33
    paid $62 | EXPIRED
-   now -100% | best +87%
-   RULES: LOSS, hit -50% on 11/27
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 VZ CALL 46  exp 12/11
    scanned 11/19 | score 33
    paid $88 | EXPIRED
    now +119% | best +305%
-   RULES: WIN, hit +100% on 11/20
+   RULES: WIN, hit +100% (est.)
 
 NIO PUT 2.5  exp 12/11
    scanned 11/18 | score 59
    paid $8 | EXPIRED
    now -100% | best +212%
-   RULES: WIN, hit +100% on 11/20
+   RULES: WIN, hit +100% (est.)
 
 LYFT CALL 18  exp 12/11
    scanned 11/18 | score 54
    paid $78 | EXPIRED
-   now -100% | best +3%
-   RULES: LOSS, hit -50% on 11/23
+   now -100% | best -90%
+   RULES: LOSS, hit -50% (est.)
 
 NFLX CALL 65  exp 12/24
    scanned 11/18 | score 50
    paid $93 | open
-   now -33% | best +13%
+   now -89% | best +13%
    RULES: LOSS, hit -50% on 11/20
 
 BABA CALL 95  exp 12/11
    scanned 11/18 | score 50
    paid $138 | EXPIRED
-   now -100% | best +20%
-   RULES: LOSS, hit -50% on 11/20
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 XOM CALL 175  exp 12/11
    scanned 11/18 | score 45
    paid $94 | EXPIRED
-   now -100% | best -10%
-   RULES: LOSS, hit -50% on 11/20
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 WMT CALL 136  exp 12/11
    scanned 11/18 | score 45
    paid $144 | EXPIRED
-   now -100% | best -15%
-   RULES: LOSS, hit -50% on 11/19
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 WMT CALL 140  exp 12/11
    scanned 11/18 | score 45
    paid $92 | EXPIRED
-   now -100% | best -24%
-   RULES: LOSS, hit -50% on 11/19
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 PYPL CALL 60  exp 12/24
    scanned 11/18 | score 43
    paid $148 | open
-   now -92% | best +35%
+   now -99% | best +35%
    RULES: LOSS, hit -50% on 11/20
 
 CVX PUT 190  exp 12/11
    scanned 11/18 | score 43
    paid $126 | EXPIRED
-   now -100% | best -13%
-   RULES: LOSS, hit -50% on 11/25
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 GM PUT 80  exp 12/11
    scanned 11/18 | score 42
    paid $145 | EXPIRED
-   now -100% | best +60%
-   RULES: LOSS, hit -50% on 11/27
+   now -100% | best +17%
+   RULES: LOSS, hit -50% (est.)
 
 CVX PUT 190  exp 12/11
    scanned 11/18 | score 42
    paid $130 | EXPIRED
-   now -100% | best -15%
-   RULES: LOSS, hit -50% on 11/25
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 BAC PUT 48  exp 12/11
    scanned 11/18 | score 40
    paid $106 | EXPIRED
    now +152% | best +180%
-   RULES: LOSS, hit -50% on 12/01
+   RULES: WIN, hit +100% (est.)
 
 JPM PUT 290  exp 12/11
    scanned 11/18 | score 40
    paid $110 | EXPIRED
-   now -100% | best +200%
-   RULES: WIN, hit +100% on 11/20
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 DIS PUT 115  exp 12/24
    scanned 11/18 | score 40
    paid $128 | open
-   now -89% | best +110%
+   now -91% | best +110%
    RULES: WIN, hit +100% on 11/20
 
 BAC PUT 48  exp 12/11
    scanned 11/18 | score 38
    paid $108 | EXPIRED
    now +147% | best +175%
-   RULES: LOSS, hit -50% on 12/01
+   RULES: WIN, hit +100% (est.)
 
 NKE PUT 35  exp 12/11
    scanned 11/18 | score 37
    paid $81 | EXPIRED
-   now +4% | best +251%
-   RULES: WIN, hit +100% on 11/19
+   now +4% | best +160%
+   RULES: WIN, hit +100% (est.)
 
 NFLX PUT 57  exp 12/11
    scanned 11/18 | score 36
    paid $100 | EXPIRED
-   now -100% | best +120%
-   RULES: WIN, hit +100% on 11/20
+   now -100% | best -56%
+   RULES: LOSS, hit -50% (est.)
 
 UBER CALL 73  exp 12/11
    scanned 11/18 | score 36
    paid $119 | EXPIRED
-   now -100% | best -44%
-   RULES: LOSS, hit -50% on 11/19
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 SNAP PUT 6  exp 12/24
    scanned 11/18 | score 35
    paid $66 | open
-   now -22% | best +127%
+   now -32% | best +127%
    RULES: WIN, hit +100% on 11/20
 
 T PUT 21.5  exp 12/24
    scanned 11/18 | score 34
    paid $50 | open
-   now -76% | best +32%
+   now -96% | best +32%
    RULES: LOSS, hit -50% on 11/24
 
 NKE PUT 35  exp 12/11
    scanned 11/17 | score 62
    paid $130 | EXPIRED
-   now -35% | best +118%
-   RULES: WIN, hit +100% on 11/20
+   now -35% | best +62%
+   RULES: expired between lines (-35%)
 
 NIO PUT 2.5  exp 12/11
    scanned 11/17 | score 54
    paid $8 | EXPIRED
    now -100% | best +212%
-   RULES: WIN, hit +100% on 11/20
+   RULES: WIN, hit +100% (est.)
 
 NIO PUT 2.5  exp 12/11
    scanned 11/17 | score 53
    paid $8 | EXPIRED
    now -100% | best +212%
-   RULES: WIN, hit +100% on 11/20
+   RULES: WIN, hit +100% (est.)
 
 WMT PUT 113  exp 12/11
    scanned 11/17 | score 52
    paid $76 | EXPIRED
-   now -100% | best +8%
-   RULES: LOSS, hit -50% on 11/19
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 CCL PUT 28  exp 12/24
    scanned 11/17 | score 50
    paid $142 | open
-   now -49% | best +41%
+   now -98% | best +41%
    RULES: LOSS, hit -50% on 12/01
 
 NKE CALL 40  exp 12/11
    scanned 11/17 | score 47
    paid $58 | EXPIRED
-   now -100% | best -47%
-   RULES: LOSS, hit -50% on 11/18
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 WMT PUT 113  exp 12/11
    scanned 11/17 | score 47
    paid $74 | EXPIRED
-   now -100% | best +11%
-   RULES: LOSS, hit -50% on 11/19
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 IWM CALL 291  exp 12/24
    scanned 11/17 | score 45
    paid $80 | open
-   now -98% | best -11%
+   now -99% | best -11%
    RULES: LOSS, hit -50% on 11/20
 
 SOFI CALL 14.5  exp 12/24
    scanned 11/17 | score 43
    paid $97 | open
-   now -94% | best -9%
+   now -98% | best -9%
    RULES: LOSS, hit -50% on 11/20
 
 MARA PUT 7  exp 12/24
    scanned 11/17 | score 43
    paid $117 | open
-   now +93% | best +121%
+   now +87% | best +153%
    RULES: WIN, hit +100% on 12/07
 
 SNAP PUT 6  exp 12/24
    scanned 11/17 | score 42
    paid $74 | open
-   now -30% | best +103%
+   now -39% | best +103%
    RULES: WIN, hit +100% on 11/20
 
 IWM PUT 245  exp 12/11
    scanned 11/17 | score 42
    paid $120 | EXPIRED
-   now -100% | best +296%
-   RULES: WIN, hit +100% on 11/20
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 MARA PUT 7  exp 12/24
    scanned 11/17 | score 40
    paid $106 | open
-   now +113% | best +143%
+   now +107% | best +179%
    RULES: WIN, hit +100% on 12/07
 
 UBER CALL 73  exp 12/11
    scanned 11/17 | score 39
    paid $108 | EXPIRED
-   now -100% | best +25%
-   RULES: LOSS, hit -50% on 11/19
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 BAC PUT 48  exp 12/24
    scanned 11/17 | score 39
    paid $130 | open
-   now +126% | best +128%
+   now +16% | best +242%
    RULES: WIN, hit +100% on 12/10
 
 BAC PUT 48  exp 12/11
    scanned 11/17 | score 39
    paid $100 | EXPIRED
    now +167% | best +197%
-   RULES: WIN, hit +100% on 11/20
+   RULES: WIN, hit +100% (est.)
 
 AAL CALL 12.5  exp 12/11
    scanned 11/17 | score 38
    paid $94 | EXPIRED
-   now -55% | best +6%
-   RULES: LOSS, hit -50% on 11/20
+   now -55% | best -15%
+   RULES: LOSS, hit -50% (est.)
 
 AAL CALL 12.5  exp 12/11
    scanned 11/17 | score 37
    paid $103 | EXPIRED
-   now -59% | best -3%
-   RULES: LOSS, hit -50% on 11/20
+   now -59% | best -22%
+   RULES: LOSS, hit -50% (est.)
 
 UBER CALL 73  exp 12/11
    scanned 11/17 | score 36
    paid $88 | EXPIRED
-   now -100% | best +53%
-   RULES: LOSS, hit -50% on 11/19
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 NFLX PUT 53  exp 12/11
    scanned 11/17 | score 35
    paid $32 | EXPIRED
-   now -100% | best +162%
-   RULES: WIN, hit +100% on 11/20
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 NIO PUT 2.5  exp 12/18
    scanned 11/16 | score 60
-   paid $12 | open
-   now -62% | best +133%
+   paid $12 | EXPIRED
+   now -100% | best +133%
    RULES: WIN, hit +100% on 11/20
 
 NIO PUT 2.5  exp 12/18
    scanned 11/16 | score 55
-   paid $11 | open
-   now -59% | best +155%
+   paid $11 | EXPIRED
+   now -100% | best +155%
    RULES: WIN, hit +100% on 11/20
 
 NKE CALL 40  exp 12/18
    scanned 11/16 | score 48
-   paid $121 | open
-   now -88% | best +85%
+   paid $121 | EXPIRED
+   now -100% | best +85%
    RULES: LOSS, hit -50% on 11/17
 
 DIS CALL 130  exp 12/18
    scanned 11/16 | score 45
-   paid $102 | open
-   now +160% | best +341%
+   paid $102 | EXPIRED
+   now -100% | best +341%
    RULES: LOSS, hit -50% on 11/17
 
 DIS CALL 130  exp 12/18
    scanned 11/16 | score 43
-   paid $108 | open
-   now +145% | best +317%
+   paid $108 | EXPIRED
+   now -100% | best +317%
    RULES: LOSS, hit -50% on 11/17
 
 NKE PUT 35  exp 12/18
    scanned 11/16 | score 43
-   paid $96 | open
-   now +103% | best +228%
+   paid $96 | EXPIRED
+   now +239% | best +243%
    RULES: LOSS, hit -50% on 11/17
 
 WMT CALL 140  exp 12/18
    scanned 11/16 | score 42
-   paid $146 | open
-   now -99% | best +6%
+   paid $146 | EXPIRED
+   now -100% | best +6%
    RULES: LOSS, hit -50% on 11/19
 
 WMT CALL 139  exp 12/04
@@ -2066,8 +2455,8 @@ LCID PUT 2.5  exp 12/04
 
 LCID PUT 3  exp 12/18
    scanned 11/16 | score 37
-   paid $51 | open
-   now -51% | best +51%
+   paid $51 | EXPIRED
+   now -100% | best +51%
    RULES: LOSS, hit -50% on 12/10
 
 BAC PUT 49  exp 12/04
@@ -2078,14 +2467,14 @@ BAC PUT 49  exp 12/04
 
 CCL PUT 26  exp 12/18
    scanned 11/16 | score 35
-   paid $51 | open
-   now -63% | best +165%
+   paid $51 | EXPIRED
+   now -100% | best +165%
    RULES: WIN, hit +100% on 11/20
 
 CCL PUT 27  exp 12/18
    scanned 11/16 | score 35
-   paid $83 | open
-   now -64% | best +116%
+   paid $83 | EXPIRED
+   now -100% | best +116%
    RULES: WIN, hit +100% on 11/20
 
 SOFI CALL 14.5  exp 12/04
@@ -2126,14 +2515,14 @@ NIO PUT 3  exp 12/04
 
 CCL CALL 30  exp 12/18
    scanned 11/13 | score 41
-   paid $127 | open
-   now -39% | best +12%
+   paid $127 | EXPIRED
+   now -2% | best +39%
    RULES: LOSS, hit -50% on 11/20
 
 DIS CALL 130  exp 12/18
    scanned 11/13 | score 41
-   paid $118 | open
-   now +125% | best +281%
+   paid $118 | EXPIRED
+   now -100% | best +281%
    RULES: LOSS, hit -50% on 11/17
 
 BABA CALL 104  exp 12/04
@@ -2180,14 +2569,14 @@ NVO CALL 42  exp 12/04
 
 NIO CALL 3  exp 12/18
    scanned 11/12 | score 65
-   paid $27 | open
-   now -94% | best -11%
+   paid $27 | EXPIRED
+   now -100% | best -11%
    RULES: LOSS, hit -50% on 11/16
 
 NKE CALL 42.5  exp 12/18
    scanned 11/12 | score 48
-   paid $66 | open
-   now -93% | best +67%
+   paid $66 | EXPIRED
+   now -100% | best +67%
    RULES: LOSS, hit -50% on 11/17
 
 WMT CALL 136  exp 12/04
@@ -2198,20 +2587,20 @@ WMT CALL 136  exp 12/04
 
 LCID CALL 3  exp 12/18
    scanned 11/12 | score 41
-   paid $60 | open
-   now -70% | best -28%
+   paid $60 | EXPIRED
+   now -80% | best -28%
    RULES: LOSS, hit -50% on 11/16
 
 DIS CALL 130  exp 12/18
    scanned 11/12 | score 41
-   paid $117 | open
-   now +126% | best +285%
+   paid $117 | EXPIRED
+   now -100% | best +285%
    RULES: LOSS, hit -50% on 11/17
 
 CCL CALL 32  exp 12/18
    scanned 11/12 | score 40
-   paid $84 | open
-   now -78% | best -18%
+   paid $84 | EXPIRED
+   now -100% | best -18%
    RULES: LOSS, hit -50% on 11/16
 
 SMCI PUT 24  exp 12/04
@@ -2240,26 +2629,26 @@ NVO CALL 41  exp 12/04
 
 NIO PUT 3  exp 12/18
    scanned 11/11 | score 52
-   paid $12 | open
-   now +192% | best +525%
+   paid $12 | EXPIRED
+   now +175% | best +525%
    RULES: WIN, hit +100% on 11/13
 
 BABA PUT 90  exp 12/18
    scanned 11/11 | score 46
-   paid $150 | open
-   now +143% | best +561%
+   paid $150 | EXPIRED
+   now +324% | best +561%
    RULES: WIN, hit +100% on 11/12
 
 LCID CALL 4  exp 12/18
    scanned 11/11 | score 45
-   paid $30 | open
-   now -92% | best -27%
+   paid $30 | EXPIRED
+   now -100% | best -27%
    RULES: LOSS, hit -50% on 11/12
 
 DIS CALL 130  exp 12/18
    scanned 11/11 | score 43
-   paid $116 | open
-   now +128% | best +288%
+   paid $116 | EXPIRED
+   now -100% | best +288%
    RULES: LOSS, hit -50% on 11/17
 
 WMT PUT 111  exp 12/04
@@ -2270,20 +2659,20 @@ WMT PUT 111  exp 12/04
 
 PLUG PUT 1.5  exp 12/18
    scanned 11/11 | score 36
-   paid $24 | open
-   now +94% | best +233%
+   paid $24 | EXPIRED
+   now +54% | best +233%
    RULES: WIN, hit +100% on 11/16
 
 BAC PUT 46  exp 12/18
    scanned 11/11 | score 35
-   paid $30 | open
-   now +263% | best +393%
+   paid $30 | EXPIRED
+   now -100% | best +717%
    RULES: WIN, hit +100% on 11/17
 
 CVS PUT 80  exp 12/18
    scanned 11/11 | score 34
-   paid $62 | open
-   now +106% | best +429%
+   paid $62 | EXPIRED
+   now +60% | best +661%
    RULES: WIN, hit +100% on 11/18
 
 MARA PUT 8  exp 12/04
@@ -2294,14 +2683,14 @@ MARA PUT 8  exp 12/04
 
 AAPL CALL 385  exp 12/18
    scanned 11/11 | score 33
-   paid $142 | open
-   now -98% | best +48%
+   paid $142 | EXPIRED
+   now -100% | best +48%
    RULES: LOSS, hit -50% on 11/19
 
 MARA CALL 7  exp 12/18
    scanned 11/10 | score 45
-   paid $100 | open
-   now -99% | best +46%
+   paid $100 | EXPIRED
+   now -100% | best +46%
    RULES: LOSS, hit -50% on 11/18
 
 WMT CALL 138  exp 12/04
@@ -2312,8 +2701,8 @@ WMT CALL 138  exp 12/04
 
 LCID CALL 4  exp 12/18
    scanned 11/10 | score 43
-   paid $47 | open
-   now -95% | best -26%
+   paid $47 | EXPIRED
+   now -100% | best -26%
    RULES: LOSS, hit -50% on 11/12
 
 DIS CALL 127  exp 12/04
@@ -2324,14 +2713,14 @@ DIS CALL 127  exp 12/04
 
 NIO CALL 3  exp 12/18
    scanned 11/10 | score 42
-   paid $40 | open
-   now -96% | best -10%
+   paid $40 | EXPIRED
+   now -100% | best -10%
    RULES: LOSS, hit -50% on 11/13
 
 CCL CALL 34  exp 12/18
    scanned 11/10 | score 42
-   paid $58 | open
-   now -89% | best +2%
+   paid $58 | EXPIRED
+   now -100% | best +2%
    RULES: LOSS, hit -50% on 11/13
 
 PLUG PUT 1.5  exp 12/04
@@ -2342,20 +2731,20 @@ PLUG PUT 1.5  exp 12/04
 
 LYFT CALL 17  exp 12/18
    scanned 11/10 | score 36
-   paid $104 | open
-   now -97% | best +68%
+   paid $104 | EXPIRED
+   now -100% | best +68%
    RULES: LOSS, hit -50% on 11/24
 
 AAPL CALL 385  exp 12/18
    scanned 11/10 | score 36
-   paid $78 | open
-   now -96% | best +169%
+   paid $78 | EXPIRED
+   now -100% | best +169%
    RULES: WIN, hit +100% on 11/12
 
 BAC PUT 50  exp 12/18
    scanned 11/10 | score 35
-   paid $146 | open
-   now +220% | best +240%
+   paid $146 | EXPIRED
+   now +136% | best +342%
    RULES: WIN, hit +100% on 11/20
 
 BABA PUT 95  exp 11/27
@@ -2367,8 +2756,8 @@ BABA PUT 95  exp 11/27
 WMT PUT 111  exp 12/11
    scanned 11/09 | score 60
    paid $83 | EXPIRED
-   now -100% | best -4%
-   RULES: LOSS, hit -50% on 11/13
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 SNAP CALL 5  exp 11/27
    scanned 11/09 | score 45
@@ -2385,8 +2774,8 @@ DIS CALL 126  exp 11/27
 LYFT CALL 17  exp 12/11
    scanned 11/09 | score 43
    paid $87 | EXPIRED
-   now -100% | best +72%
-   RULES: LOSS, hit -50% on 11/24
+   now -100% | best +44%
+   RULES: LOSS, hit -50% (est.)
 
 NIO CALL 3.5  exp 11/27
    scanned 11/09 | score 41
@@ -2398,13 +2787,13 @@ MARA PUT 6.5  exp 12/11
    scanned 11/09 | score 39
    paid $74 | EXPIRED
    now +151% | best +181%
-   RULES: LOSS, hit -50% on 11/11
+   RULES: WIN, hit +100% (est.)
 
 AAPL CALL 380  exp 12/11
    scanned 11/09 | score 38
    paid $102 | EXPIRED
-   now -100% | best +113%
-   RULES: WIN, hit +100% on 11/13
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 CVS PUT 83  exp 11/27
    scanned 11/09 | score 37
@@ -2415,14 +2804,14 @@ CVS PUT 83  exp 11/27
 PYPL CALL 62  exp 12/11
    scanned 11/09 | score 35
    paid $140 | EXPIRED
-   now -100% | best -37%
-   RULES: LOSS, hit -50% on 11/12
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 MARA PUT 6.5  exp 12/11
    scanned 11/06 | score 54
    paid $102 | EXPIRED
    now +82% | best +104%
-   RULES: LOSS, hit -50% on 11/10
+   RULES: WIN, hit +100% (est.)
 
 NIO PUT 3.5  exp 11/27
    scanned 11/06 | score 53
@@ -2439,8 +2828,8 @@ IWM PUT 253  exp 11/27
 AAPL CALL 375  exp 12/11
    scanned 11/06 | score 48
    paid $134 | EXPIRED
-   now -100% | best +150%
-   RULES: WIN, hit +100% on 11/12
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 BABA PUT 96  exp 11/27
    scanned 11/06 | score 46
@@ -2469,14 +2858,14 @@ LYFT CALL 18.5  exp 11/27
 SNAP PUT 5  exp 12/11
    scanned 11/06 | score 38
    paid $39 | EXPIRED
-   now -100% | best +26%
-   RULES: LOSS, hit -50% on 11/11
+   now -100% | best +21%
+   RULES: LOSS, hit -50% (est.)
 
 XLE PUT 59.5  exp 12/11
    scanned 11/06 | score 37
    paid $104 | EXPIRED
-   now -35% | best +27%
-   RULES: LOSS, hit -50% on 11/11
+   now -35% | best -28%
+   RULES: expired between lines (-35%)
 
 BABA PUT 95  exp 11/27
    scanned 11/05 | score 58
@@ -2559,8 +2948,8 @@ CVS PUT 81  exp 11/27
 NVO PUT 38  exp 12/11
    scanned 11/03 | score 56
    paid $110 | EXPIRED
-   now -100% | best +13%
-   RULES: LOSS, hit -50% on 11/04
+   now -100% | best -77%
+   RULES: LOSS, hit -50% (est.)
 
 LYFT CALL 16.5  exp 11/27
    scanned 11/03 | score 55
@@ -2571,8 +2960,8 @@ LYFT CALL 16.5  exp 11/27
 SNAP PUT 5  exp 12/11
    scanned 11/03 | score 48
    paid $31 | EXPIRED
-   now -100% | best +58%
-   RULES: LOSS, hit -50% on 11/17
+   now -100% | best +52%
+   RULES: LOSS, hit -50% (est.)
 
 AAPL PUT 300  exp 11/27
    scanned 11/03 | score 47
@@ -2602,7 +2991,7 @@ PLUG PUT 1.5  exp 12/11
    scanned 11/03 | score 45
    paid $23 | EXPIRED
    now +87% | best +191%
-   RULES: WIN, hit +100% on 11/17
+   RULES: WIN, hit +100% (est.)
 
 NVO PUT 39  exp 12/04
    scanned 11/02 | score 50
@@ -3170,277 +3559,457 @@ UBER PUT 72  exp 11/27
 
 SWING EXIT-RULES SCORECARD
    (sell at +100% / cut at -50%)
-   wins 142 | losses 286 | open 48
-   win rate: 32%  (break-even ~33%)
-   if $100 per trade: +$39 on 437 trades
-   high scores win  34%
-   low scores win   31%
-   box retests win  47% (45)
-   earnings picks win 31% (178) +$50
-   no earnings    win 33% (259) -$11
+   wins 155 | losses 336 | open 39
+   win rate: 31%  (break-even ~33%)
+   if $100 per trade: -$1,268 on 506 trades
+   high scores win  32%
+   low scores win   29%
+   box retests win  47% (49)
+   earnings picks win 33% (199) +$500
+   no earnings    win 29% (307) -$1,768
    with a -70% stop instead:
-     wins 156 | losses 230 | win rate 39%
-     (break-even ~41%) | -$415
+     wins 171 | losses 285 | win rate 36%
+     (break-even ~41%) | -$2,987
    split exit (half at +100%, rest rides,
    rest out if it falls back to entry):
-     +$564 on 437 trades
-     avg win +104% (vs +100% all-out)
-   peaked +500% or more:  15 of 485
-   peaked +1000% or more: 5 of 485
+     -$767 on 506 trades
+     avg win +103% (vs +100% all-out)
+   peaked +500% or more:  20 of 545
+   peaked +1000% or more: 5 of 545
 
-SWING HOLD-TO-EXPIRY (237 expired)
+SWING HOLD-TO-EXPIRY (339 expired)
    profitable:      25%
-   doubled at peak: 37%
-   went to zero:    65%
-   avg return:      -17%
-   high scores win  27%
-   low scores win   23%
+   doubled at peak: 38%
+   went to zero:    64%
+   avg return:      -26%
+   high scores win  28%
+   low scores win   22%
    (if these match, the score
     has no edge yet)
-   box retests win  41% (39)
-   all others win   22% (198)
+   box retests win  40% (42)
+   all others win   23% (297)
 
 ===== SHORT =====
 
+SMCI CALL 25.5  exp 12/24
+   scanned 12/17 | score 60
+   paid $86 | open
+   now +34% | best +34%
+   RULES: still open
+
+AMZN CALL 272.5  exp 12/23
+   scanned 12/17 | score 58
+   paid $68 | open
+   now -1% | best +81%
+   RULES: still open
+
+CCL CALL 30.5  exp 12/24
+   scanned 12/17 | score 56
+   paid $44 | open
+   now +148% | best +239%
+   RULES: WIN, hit +100% on 12/18
+
+AMZN CALL 272.5  exp 12/24
+   scanned 12/17 | score 56
+   paid $98 | open
+   now -7% | best +57%
+   RULES: still open
+
+NFLX CALL 63  exp 12/24
+   scanned 12/17 | score 56
+   paid $34 | open
+   now +22% | best +112%
+   RULES: WIN, hit +100% on 12/18
+
+GOOGL CALL 290  exp 12/21
+   scanned 12/17 | score 54
+   paid $98 | open
+   now -64% | best -18%
+   RULES: LOSS, hit -50% on 12/18
+
+SMCI CALL 25.5  exp 12/24
+   scanned 12/17 | score 54
+   paid $74 | open
+   now +56% | best +56%
+   RULES: still open
+
+MARA CALL 4.5  exp 12/24
+   scanned 12/17 | score 50
+   paid $40 | open
+   now +51% | best +57%
+   RULES: still open
+
+NFLX CALL 63  exp 12/24
+   scanned 12/17 | score 50
+   paid $36 | open
+   now +15% | best +100%
+   RULES: WIN, hit +100% on 12/18
+
+CCL PUT 28.5  exp 12/24
+   scanned 12/17 | score 49
+   paid $74 | open
+   now -85% | best -84%
+   RULES: LOSS, hit -50% on 12/18
+
+SMCI PUT 21.5  exp 12/24
+   scanned 12/16 | score 59
+   paid $68 | open
+   now -96% | best -69%
+   RULES: LOSS, hit -50% on 12/17
+
+AAL PUT 12.5  exp 12/24
+   scanned 12/16 | score 49
+   paid $66 | open
+   now -50% | best +12%
+   RULES: LOSS, hit -50% on 12/18
+
+SOFI CALL 12  exp 12/24
+   scanned 12/16 | score 48
+   paid $29 | open
+   now +303% | best +307%
+   RULES: WIN, hit +100% on 12/17
+
+PLUG CALL 1  exp 12/24
+   scanned 12/16 | score 47
+   paid $6 | open
+   now +117% | best +133%
+   RULES: WIN, hit +100% on 12/18
+
+PFE PUT 26.5  exp 12/24
+   scanned 12/16 | score 47
+   paid $91 | open
+   now -22% | best +14%
+   RULES: still open
+
+AAOI CALL 33.5  exp 12/18
+   scanned 12/15 | score 55
+   paid $98 | EXPIRED
+   now +94% | best +308%
+   RULES: WIN, hit +100% on 12/17
+
+MARA CALL 4.5  exp 12/18
+   scanned 12/15 | score 50
+   paid $14 | EXPIRED
+   now +286% | best +293%
+   RULES: LOSS, hit -50% on 12/16
+
+SOFI CALL 12.5  exp 12/24
+   scanned 12/15 | score 46
+   paid $29 | open
+   now +152% | best +152%
+   RULES: LOSS, hit -50% on 12/16
+
+SMCI CALL 21.5  exp 12/18
+   scanned 12/15 | score 45
+   paid $67 | EXPIRED
+   now +581% | best +596%
+   RULES: WIN, hit +100% on 12/16
+
+INTC CALL 54  exp 12/18
+   scanned 12/15 | score 44
+   paid $95 | EXPIRED
+   now +405% | best +426%
+   RULES: WIN, hit +100% on 12/17
+
+CCL PUT 28.5  exp 12/24
+   scanned 12/14 | score 48
+   paid $91 | open
+   now -88% | best +33%
+   RULES: LOSS, hit -50% on 12/18
+
+MARA CALL 4.5  exp 12/18
+   scanned 12/14 | score 46
+   paid $18 | EXPIRED
+   now +200% | best +206%
+   RULES: LOSS, hit -50% on 12/16
+
+SNAP CALL 5.5  exp 12/18
+   scanned 12/14 | score 45
+   paid $14 | EXPIRED
+   now -57% | best +36%
+   RULES: LOSS, hit -50% on 12/15
+
+SMCI PUT 21  exp 12/24
+   scanned 12/14 | score 44
+   paid $99 | open
+   now -98% | best +8%
+   RULES: LOSS, hit -50% on 12/16
+
+AAL CALL 12.5  exp 12/18
+   scanned 12/14 | score 43
+   paid $52 | EXPIRED
+   now -100% | best +12%
+   RULES: LOSS, hit -50% on 12/15
+
+SMCI CALL 23  exp 12/18
+   scanned 12/11 | score 56
+   paid $68 | EXPIRED
+   now +350% | best +365%
+   RULES: LOSS, hit -50% on 12/14
+
+LCID CALL 3  exp 12/18
+   scanned 12/11 | score 53
+   paid $15 | EXPIRED
+   now -20% | best +47%
+   RULES: LOSS, hit -50% on 12/14
+
+AAL CALL 12.5  exp 12/18
+   scanned 12/11 | score 49
+   paid $62 | EXPIRED
+   now -100% | best +8%
+   RULES: LOSS, hit -50% on 12/15
+
+CCL CALL 30.5  exp 12/18
+   scanned 12/11 | score 48
+   paid $82 | EXPIRED
+   now -9% | best +55%
+   RULES: LOSS, hit -50% on 12/14
+
+TSLA CALL 360  exp 12/14
+   scanned 12/11 | score 45
+   paid $78 | EXPIRED
+   now +229% | best +1260%
+   RULES: WIN, hit +100% on 12/14
+
 IWM PUT 262  exp 12/14
    scanned 12/10 | score 48
-   paid $80 | open
-   now +12% | best +145%
+   paid $80 | EXPIRED
+   now +35% | best +145%
    RULES: WIN, hit +100% on 12/11
 
 VZ CALL 47.5  exp 12/18
    scanned 12/10 | score 46
-   paid $92 | open
-   now +23% | best +32%
-   RULES: still open
+   paid $92 | EXPIRED
+   now +184% | best +184%
+   RULES: LOSS, hit -50% on 12/16
 
 RIVN PUT 11.5  exp 12/18
    scanned 12/10 | score 46
-   paid $70 | open
-   now -63% | best -14%
+   paid $70 | EXPIRED
+   now -100% | best -14%
    RULES: LOSS, hit -50% on 12/11
 
 MARA PUT 5.5  exp 12/18
    scanned 12/10 | score 44
-   paid $49 | open
-   now +68% | best +94%
-   RULES: still open
+   paid $49 | EXPIRED
+   now -6% | best +202%
+   RULES: WIN, hit +100% on 12/14
 
 CCL PUT 28  exp 12/18
    scanned 12/10 | score 44
-   paid $55 | open
-   now +2% | best +2%
-   RULES: still open
+   paid $55 | EXPIRED
+   now -100% | best +60%
+   RULES: LOSS, hit -50% on 12/18
 
 SMCI CALL 23  exp 12/11
    scanned 12/08 | score 50
    paid $63 | EXPIRED
-   now -100% | best +138%
-   RULES: WIN, hit +100% on 12/09
+   now -100% | best +73%
+   RULES: LOSS, hit -50% (est.)
 
 MARA PUT 4.5  exp 12/11
    scanned 12/08 | score 47
    paid $18 | EXPIRED
-   now -100% | best -61%
-   RULES: LOSS, hit -50% on 12/09
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 CCL PUT 28.5  exp 12/18
    scanned 12/08 | score 44
-   paid $95 | open
-   now -37% | best -8%
+   paid $95 | EXPIRED
+   now -100% | best +19%
    RULES: LOSS, hit -50% on 12/11
 
 LYFT PUT 15  exp 12/11
    scanned 12/08 | score 43
    paid $26 | EXPIRED
-   now -69% | best +81%
-   RULES: LOSS, hit -50% on 12/09
+   now -69% | best +42%
+   RULES: LOSS, hit -50% (est.)
 
 IWM PUT 264  exp 12/11
    scanned 12/08 | score 42
    paid $88 | EXPIRED
-   now -15% | best +130%
-   RULES: LOSS, hit -50% on 12/09
+   now -15% | best +90%
+   RULES: expired between lines (-15%)
 
 MARA PUT 4.5  exp 12/11
    scanned 12/07 | score 54
    paid $24 | EXPIRED
-   now -100% | best +33%
-   RULES: LOSS, hit -50% on 12/09
+   now -100% | best -67%
+   RULES: LOSS, hit -50% (est.)
 
 AAL CALL 11.5  exp 12/11
    scanned 12/07 | score 48
    paid $36 | EXPIRED
    now +294% | best +336%
-   RULES: LOSS, hit -50% on 12/08
+   RULES: WIN, hit +100% (est.)
 
 MARA PUT 4.5  exp 12/11
    scanned 12/07 | score 48
    paid $20 | EXPIRED
-   now -100% | best +60%
-   RULES: LOSS, hit -50% on 12/09
+   now -100% | best -60%
+   RULES: LOSS, hit -50% (est.)
 
 CCL PUT 28  exp 12/11
    scanned 12/07 | score 48
    paid $40 | EXPIRED
-   now -100% | best -7%
-   RULES: LOSS, hit -50% on 12/08
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 AAL CALL 11.5  exp 12/11
    scanned 12/07 | score 47
    paid $48 | EXPIRED
    now +196% | best +227%
-   RULES: LOSS, hit -50% on 12/08
+   RULES: WIN, hit +100% (est.)
 
 CCL PUT 28  exp 12/11
    scanned 12/07 | score 46
    paid $46 | EXPIRED
-   now -100% | best -20%
-   RULES: LOSS, hit -50% on 12/08
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 SOFI PUT 12.5  exp 12/11
    scanned 12/07 | score 44
    paid $30 | EXPIRED
-   now -100% | best -3%
-   RULES: LOSS, hit -50% on 12/08
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 SMCI PUT 22.5  exp 12/11
    scanned 12/07 | score 43
    paid $90 | EXPIRED
-   now +2% | best +126%
-   RULES: WIN, hit +100% on 12/08
+   now +2% | best +93%
+   RULES: expired between lines (+2%)
 
 SOFI PUT 12.5  exp 12/11
    scanned 12/07 | score 42
    paid $30 | EXPIRED
-   now -100% | best -3%
-   RULES: LOSS, hit -50% on 12/08
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 SMCI PUT 22.5  exp 12/11
    scanned 12/07 | score 40
    paid $79 | EXPIRED
-   now +16% | best +157%
-   RULES: WIN, hit +100% on 12/08
+   now +16% | best +120%
+   RULES: WIN, hit +100% (est.)
 
 TSLA CALL 427.5  exp 12/07
    scanned 12/04 | score 70
    paid $90 | EXPIRED
-   now -100% | best -81%
-   RULES: LOSS, hit -50% on 12/07
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 TSLA CALL 425  exp 12/07
    scanned 12/04 | score 70
    paid $72 | EXPIRED
-   now -100% | best -86%
-   RULES: LOSS, hit -50% on 12/07
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 META CALL 650  exp 12/07
    scanned 12/04 | score 54
    paid $68 | EXPIRED
-   now -12% | best +1566%
-   RULES: WIN, hit +100% on 12/07
+   now -12% | best +1250%
+   RULES: WIN, hit +100% (est.)
 
 NVDA PUT 132  exp 12/07
    scanned 12/04 | score 53
    paid $83 | EXPIRED
-   now +36% | best +587%
-   RULES: WIN, hit +100% on 12/07
+   now +36% | best +558%
+   RULES: WIN, hit +100% (est.)
 
 SMCI CALL 25.5  exp 12/11
    scanned 12/04 | score 52
    paid $74 | EXPIRED
-   now -100% | best -41%
-   RULES: LOSS, hit -50% on 12/07
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 META CALL 660  exp 12/07
    scanned 12/04 | score 52
    paid $73 | EXPIRED
-   now -100% | best +653%
-   RULES: LOSS, hit -50% on 12/07
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 QQQ CALL 669  exp 12/07
    scanned 12/04 | score 51
    paid $53 | EXPIRED
-   now -100% | best -91%
-   RULES: LOSS, hit -50% on 12/07
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 AAPL CALL 350  exp 12/07
    scanned 12/04 | score 50
    paid $52 | EXPIRED
-   now -100% | best +448%
-   RULES: LOSS, hit -50% on 12/07
+   now -100% | best +315%
+   RULES: WIN, hit +100% (est.)
 
 QQQ CALL 681  exp 12/07
    scanned 12/04 | score 50
    paid $8 | EXPIRED
-   now -100% | best -88%
-   RULES: LOSS, hit -50% on 12/07
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 SMCI CALL 25.5  exp 12/11
    scanned 12/04 | score 48
    paid $80 | EXPIRED
-   now -100% | best -45%
-   RULES: LOSS, hit -50% on 12/07
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 F PUT 11  exp 12/11
    scanned 12/03 | score 47
    paid $16 | EXPIRED
-   now -100% | best -63%
-   RULES: LOSS, hit -50% on 12/04
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 VZ CALL 47  exp 12/11
    scanned 12/03 | score 46
    paid $96 | EXPIRED
    now -3% | best +167%
-   RULES: WIN, hit +100% on 12/04
+   RULES: WIN, hit +100% (est.)
 
 AAPL CALL 357.5  exp 12/09
    scanned 12/03 | score 45
    paid $54 | EXPIRED
-   now -100% | best +113%
-   RULES: LOSS, hit -50% on 12/04
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 CCL CALL 30  exp 12/11
    scanned 12/03 | score 44
    paid $47 | EXPIRED
-   now -100% | best +21%
-   RULES: LOSS, hit -50% on 12/07
+   now -100% | best +11%
+   RULES: LOSS, hit -50% (est.)
 
 GOOGL CALL 300  exp 12/07
    scanned 12/03 | score 42
    paid $92 | EXPIRED
-   now -100% | best +38%
-   RULES: LOSS, hit -50% on 12/04
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 VZ CALL 47.5  exp 12/11
    scanned 12/02 | score 51
    paid $72 | EXPIRED
-   now -40% | best +187%
-   RULES: WIN, hit +100% on 12/04
+   now -40% | best +186%
+   RULES: WIN, hit +100% (est.)
 
 NIO CALL 2.5  exp 12/11
    scanned 12/02 | score 45
    paid $12 | EXPIRED
    now +8% | best +67%
-   RULES: LOSS, hit -50% on 12/04
+   RULES: expired between lines (+8%)
 
 F PUT 11.5  exp 12/11
    scanned 12/02 | score 39
    paid $17 | EXPIRED
-   now -100% | best +188%
-   RULES: WIN, hit +100% on 12/03
+   now -100% | best +135%
+   RULES: WIN, hit +100% (est.)
 
 AMZN CALL 272.5  exp 12/07
    scanned 12/02 | score 38
    paid $84 | EXPIRED
-   now -100% | best -51%
-   RULES: LOSS, hit -50% on 12/03
+   now -100% | best -100%
+   RULES: LOSS, hit -50% (est.)
 
 CCL CALL 30  exp 12/11
    scanned 12/02 | score 36
    paid $46 | EXPIRED
-   now -100% | best +24%
-   RULES: LOSS, hit -50% on 12/03
+   now -100% | best +13%
+   RULES: LOSS, hit -50% (est.)
 
 VZ CALL 48  exp 12/04
    scanned 12/01 | score 59
@@ -4794,45 +5363,45 @@ CRWV PUT 54  exp 10/30
 
 SHORT EXIT-RULES SCORECARD
    (sell at +100% / cut at -50%)
-   wins 83 | losses 169 | open 3
-   win rate: 32%  (break-even ~33%)
-   if $100 per trade: -$61 on 262 trades
-   high scores win  31%
-   low scores win   32%
-   box retests win  38% (50)
-   earnings picks win 35% (40) +$174
-   no earnings    win 31% (222) -$235
+   wins 94 | losses 182 | open 6
+   win rate: 33%  (break-even ~33%)
+   if $100 per trade: +$385 on 289 trades
+   high scores win  32%
+   low scores win   33%
+   box retests win  37% (51)
+   earnings picks win 33% (45) +$74
+   no earnings    win 32% (244) +$311
    with a -70% stop instead:
-     wins 84 | losses 166 | win rate 32%
-     (break-even ~41%) | -$3,131
+     wins 96 | losses 178 | win rate 33%
+     (break-even ~41%) | -$2,844
    split exit (half at +100%, rest rides,
    rest out if it falls back to entry):
-     +$3,590 on 262 trades
-     avg win +144% (vs +100% all-out)
-   peaked +500% or more:  16 of 265
-   peaked +1000% or more: 7 of 265
+     +$4,694 on 289 trades
+     avg win +146% (vs +100% all-out)
+   peaked +500% or more:  17 of 295
+   peaked +1000% or more: 8 of 295
 
-SHORT HOLD-TO-EXPIRY (259 expired)
-   profitable:      21%
+SHORT HOLD-TO-EXPIRY (277 expired)
+   profitable:      23%
    doubled at peak: 34%
-   went to zero:    68%
-   avg return:      -11%
-   high scores win  16%
-   low scores win   27%
+   went to zero:    66%
+   avg return:      -4%
+   high scores win  18%
+   low scores win   28%
    (if these match, the score
     has no edge yet)
-   box retests win  20% (49)
-   all others win   21% (210)
+   box retests win  24% (51)
+   all others win   23% (226)
 ```
 
 ## Futures
 
 ```
 ===== FUTURES REVIEW (Asia day trades, 1 micro each) =====
-ALL  filled 7/17  3W 2L 2 timed-out  total +8.4R  avg +1.20R  $+1,833  (10 no fill, 0 open)
-MES  filled 3/7  1W 1L 1 timed-out  total +2.2R  avg +0.73R  $+255  (4 no fill, 0 open)
-MGC  filled 1/4  1W 0L 0 timed-out  total +4.5R  avg +4.48R  $+685  (3 no fill, 0 open)
-MNQ  filled 3/6  1W 1L 1 timed-out  total +1.7R  avg +0.58R  $+893  (3 no fill, 0 open)
-WHAT IF you entered right away (at the price when logged): 6W 2L 8 timed-out  avg +0.43R over 16
-logged when price was already 2R+ past the entry: 5 of 17
+ALL  filled 9/23  3W 4L 2 timed-out  total +6.4R  avg +0.71R  $+1,479  (14 no fill, 0 open)
+MES  filled 3/9  1W 1L 1 timed-out  total +2.2R  avg +0.73R  $+255  (6 no fill, 0 open)
+MGC  filled 2/6  1W 1L 0 timed-out  total +3.5R  avg +1.74R  $+631  (4 no fill, 0 open)
+MNQ  filled 4/8  1W 2L 1 timed-out  total +0.7R  avg +0.18R  $+594  (4 no fill, 0 open)
+WHAT IF you entered right away (at the price when logged): 9W 4L 9 timed-out  avg +0.29R over 22
+logged when price was already 2R+ past the entry: 5 of 23
 ```
