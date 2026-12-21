@@ -1,0 +1,7 @@
+date,time,list,symbol,price,move,list_median,qqq_move,red_day,alerted
+2026-12-21,11:34,Tech,RDDT,112.445,2.07,-1.59,-0.71,Yes,Yes
+2026-12-21,11:34,Tech,AAPL,339.88,1.09,-1.59,-0.71,Yes,Yes
+2026-12-21,11:34,Tech,SOUN,2.855,1.06,-1.59,-0.71,Yes,Yes
+2026-12-21,11:34,Tech,SMCI,26.515,0.99,-1.59,-0.71,Yes,Yes
+2026-12-21,11:34,Memory,MRAM,13.73,5.45,-1.56,-0.71,Yes,Yes
+2026-12-21,11:34,Leveraged,METU,28.97,0.87,-3.54,-0.71,Yes,Yes
