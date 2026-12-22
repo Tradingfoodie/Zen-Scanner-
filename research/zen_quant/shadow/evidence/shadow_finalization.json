@@ -1,0 +1,27 @@
+{
+  "session": "2026-12-21",
+  "approaching_examined": 1,
+  "candidate_audit": [
+    {
+      "ticker": "ENPH",
+      "direction": "CALL",
+      "approach_status": "APPROACHING_GEAR_CLOSE",
+      "chart": {
+        "chart_pass": false,
+        "reason": "higher_gear_midpoint_space_gate_pending"
+      },
+      "news_checked": false,
+      "contract": {
+        "status": "target_first_blocked",
+        "reason": "completed_breakout_pending",
+        "matches": [],
+        "target_gate_pass": false,
+        "provider_called": false
+      },
+      "ready": false
+    }
+  ],
+  "ready": [],
+  "errors": [],
+  "orders": 0
+}

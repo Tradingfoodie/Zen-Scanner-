@@ -1,0 +1,24 @@
+{
+  "mode": "offline_historical_shadow",
+  "session": "2026-12-21",
+  "cutoff": "2026-12-21 14:30:00-06:00",
+  "equities_evaluated": 110,
+  "states": {
+    "DEVELOPING_SPACE_BLOCKED": 43,
+    "NO_VALIDATED_ACTIVE_BOX": 61,
+    "PROVISIONAL_CHANNEL_ONLY": 4,
+    "APPROACHING_GEAR_CLOSE": 1,
+    "INVALIDATED": 1
+  },
+  "approaching": 1,
+  "target_gate_pass": 0,
+  "provider_calls": 0,
+  "qualified_contracts": 0,
+  "orders": 0,
+  "legacy_same_date_rows_by_style": {
+    "lotto": 5,
+    "short": 5,
+    "swing": 10
+  },
+  "comparison_limit": "Different universe, cutoff/provenance and filters; descriptive counts only, not a matched A/B performance comparison."
+}
