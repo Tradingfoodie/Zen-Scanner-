@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
+from zen_scorecard import legacy_cards
 
 DOCS = "docs"
 DATA = os.path.join(DOCS, "data.json")
@@ -158,22 +159,7 @@ def update_review(z, now):
     df = z.LAST_REVIEW
     if df is None or df.empty:
         return
-    cards = []
-    for style in ("short", "swing"):
-        g = df[df["style"] == style]
-        dec = g[g["grade"].isin(["WIN", "LOSS", "EXPIRED"])]
-        if not len(dec):
-            continue
-        w, l, n, dollars = z.rule_stats(dec, "grade", z.CUT_AT)
-        cards.append(dict(style=style, wins=w, losses=l, n=n, rate=w / n, dollars=dollars,
-                          open=int((g["grade"] == "open").sum())))
-    lot = df[df["style"] == "lotto"]
-    lot = lot[lot["expired"] | (lot["peak_ret"] >= 1)]
-    if len(lot):
-        dbl = lot["peak_ret"] >= 1
-        res = float((dbl * 1.0 + (~dbl) * lot["final_ret"].clip(lower=-1)).sum()) * 50
-        cards.append(dict(style="lottery", wins=int(dbl.sum()), losses=int((~dbl).sum()),
-                          n=len(lot), rate=float(dbl.mean()), dollars=res * 2, open=0, lotto=True))
+    cards, cohorts = legacy_cards(df, z.WIN_AT, z.CUT_AT)
     top = []
     for _, r in df.sort_values("peak_ret", ascending=False).head(6).iterrows():
         if r["peak_ret"] <= 0:
@@ -186,7 +172,7 @@ def update_review(z, now):
         t = df[df["grade"].isin(["WIN", "LOSS"]) & (df["group"].fillna("").astype(str) != "")]
         for (grp, side), g in t.groupby(["group", "side"]):
             sector.append(dict(group=grp, side=side, wins=int((g["grade"] == "WIN").sum()), n=len(g)))
-    d["review"] = dict(time=now.isoformat(), cards=cards, top=top, sector=sector)
+    d["review"] = dict(time=now.isoformat(), cards=cards, cohorts=cohorts, model="legacy_estimate", top=top, sector=sector)
     save(d)
 
 
@@ -380,21 +366,40 @@ def review_html(rv):
     if not rv:
         return '<p class="empty">The scorecard updates after the Saturday review.</p>'
     cards = []
+    def render_card(c, cohort=False):
+        lotto=c.get("lotto")
+        dollars=c.get("dollars")
+        rate=c.get("rate")
+        good=dollars is not None and dollars>=0
+        tone="pos" if good else "neg" if dollars is not None else "warn"
+        label="doubled" if lotto else "target rate"
+        rate_text=f"{rate:.0%}" if rate is not None else "—"
+        dollars_text=("+" if dollars>=0 else "−")+f"${abs(dollars):,.0f}" if dollars is not None else "—"
+        other=c.get("other", c.get("n",0)-c["wins"]-c["losses"])
+        # Historical published lottery open was hardcoded; don't repeat it as truth.
+        opened=c.get("open") if (not lotto or rv.get("model")=="legacy_estimate") else None
+        opened_text=str(opened) if opened is not None else "unknown"
+        est=c.get("estimated")
+        estimate_text=f" · {est} fallback-estimated exits" if est is not None else ""
+        title=esc(c["style"].upper())+" · "+esc(c.get("version","all versions")) if cohort else esc(c["style"].upper())+" list"
+        return f'''<div class="card stat"><p class="sub">{title}</p>
+          <b class="big {tone}">{rate_text}</b><p>{label} · {c["wins"]}W {c["losses"]}L · {other} other resolved · {opened_text} open</p>
+          <p class="{tone}">{dollars_text} modeled at $100/trade</p>
+          <p class="note">{c.get("n",0)} resolved{estimate_text} · Legacy estimates, not executed trades.</p></div>'''
     for c in rv.get("cards", []):
-        lotto = c.get("lotto")
-        good = c["dollars"] >= 0  # colour follows profit/loss at $100/trade
-        cards.append(f'''<div class="card stat"><p class="sub">{c["style"].upper()} list</p>
-          <b class="big {"pos" if good else "neg"}">{c["rate"]:.0%}</b><p>{"doubled" if lotto else "win rate"} · {c["wins"]}W {c["losses"]}L · {c["open"]} open</p>
-          <p class="{"pos" if c["dollars"] >= 0 else "neg"}">{"+" if c["dollars"] >= 0 else "−"}${abs(c["dollars"]):,.0f} at $100/trade</p>
-          <p class="note">Break-even is about {"50% (misses go to zero)" if lotto else "33%"}.</p></div>''')
+        cards.append(render_card(c))
+    cohorts="".join(render_card(c,True) for c in rv.get("cohorts",[]))
+    cohort_html=(f'<h3>Scanner version cohorts · legacy estimates</h3><div class="grid stat-grid">{cohorts}</div>'
+                 if cohorts else '<p class="note">Version cohorts unavailable in this historical snapshot. Rerun the review to populate them.</p>')
     top = "".join(f'<li><b>{esc(t["ticker"])}</b> {"C" if t["side"] == "call" else "P"} {t["strike"]:g} '
                   f'<span class="pos">best {t["peak"]:+.0%}</span> <span class="note">now {t["now"]:+.0%}</span></li>'
                   for t in rv.get("top", []))
     sec = "".join(f'<li>{esc(s["group"]).capitalize()} {esc(s["side"])}s: <b>{s["wins"]} of {s["n"]}</b> '
                   f'({s["wins"] / s["n"]:.0%})</li>' for s in rv.get("sector", []) if s["n"])
     sec = sec or '<li class="note">Sector test results start after the first tagged picks are graded (from 11/9).</li>'
-    return (f'<div class="grid stat-grid">{"".join(cards)}</div>'
-            f'<div class="grid two"><div class="card"><h3>Top runners</h3><ul class="list">{top}</ul></div>'
+    return ('<p class="note">Legacy research scorecard (reviewed rows only): modeled midpoint entries, daily bars and estimated exit paths. Not actual brokerage returns. Quote-based scorecard unavailable until timestamped, verified bid/ask data is captured.</p>'
+            f'<div class="grid stat-grid">{"".join(cards)}</div>{cohort_html}'
+            f'<div class="grid two"><div class="card"><h3>Top observed peaks · estimates</h3><ul class="list">{top}</ul></div>'
             f'<div class="card"><h3>Sector test (11/9–11/20)</h3><ul class="list">{sec}</ul>'
             f'<p class="note">To beat: defensive calls 67%, tech calls 18%.</p></div></div>')
 
@@ -888,7 +893,7 @@ def render():
 <section class="tab-panel" id="boxes"><h2>BOX WATCH {age_chip(scan.get("time"), 26)}</h2>{boxes_html(scan.get("watches"))}</section>
 
 <section class="tab-panel" id="scorecard"><h2>SCORECARD</h2>{review_html(rv)}
-<p class="note">Latest review: {esc(fmt_time((rv or {}).get("time", "")))} · rules: sell at +100%, cut at −50%.</p></section>
+<p class="note">Latest review: {esc(fmt_time((rv or {}).get("time", "")))} · legacy short/swing rules: +100% target, −50% modeled stop; lottery: +100% or expiry.</p></section>
 
 <footer>RESEARCH TOOL · NOT FINANCIAL ADVICE · DATA: YAHOO FINANCE<br>
 Page built {esc(built.strftime("%a %b %-d, %-I:%M %p CT"))}</footer>
