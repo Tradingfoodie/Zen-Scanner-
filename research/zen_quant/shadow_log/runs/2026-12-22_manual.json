@@ -1,0 +1,1822 @@
+{
+ "engine": "Zen Quant Box Ladder (frozen Dec21) + target_first router",
+ "mode": "shadow_no_options",
+ "session": "2026-12-22",
+ "scan": "manual",
+ "v33_asof": "2026-12-22T08:49:54.810202-06:00",
+ "cutoff": "2026-12-22T09:45:00-05:00",
+ "provider": "yahoo (yfinance 1.9.0, auto_adjust=False)",
+ "daily_period": "2y",
+ "universe": [
+  "AAOI",
+  "V",
+  "UNH",
+  "XLV",
+  "CRWV",
+  "LULU",
+  "WMT",
+  "DIS",
+  "AAPL",
+  "MSFT",
+  "NVDA",
+  "AMD",
+  "AMZN",
+  "META",
+  "GOOGL",
+  "TSLA",
+  "NFLX",
+  "AVGO",
+  "ORCL",
+  "CRM",
+  "ADBE",
+  "INTC",
+  "MU",
+  "SMCI",
+  "PLTR",
+  "COIN",
+  "MSTR",
+  "HOOD",
+  "SOFI",
+  "SHOP",
+  "UBER",
+  "ABNB",
+  "SNOW",
+  "NET",
+  "CRWD",
+  "PANW",
+  "ARM",
+  "DELL",
+  "ANET",
+  "JPM",
+  "BAC",
+  "GS",
+  "MA",
+  "PYPL",
+  "XOM",
+  "CVX",
+  "LLY",
+  "NVO",
+  "MRNA",
+  "PFE",
+  "JNJ",
+  "CVS",
+  "COST",
+  "TGT",
+  "HD",
+  "NKE",
+  "SBUX",
+  "MCD",
+  "BA",
+  "CAT",
+  "DE",
+  "GE",
+  "F",
+  "GM",
+  "RIVN",
+  "NIO",
+  "BABA",
+  "SPY",
+  "QQQ",
+  "IWM",
+  "XLF",
+  "XLE",
+  "SMH",
+  "AAL",
+  "CCL",
+  "SNAP",
+  "LYFT",
+  "MARA",
+  "RIOT",
+  "PLUG",
+  "LCID",
+  "T",
+  "VZ"
+ ],
+ "started": "2026-12-22T14:49:55.151637+00:00",
+ "records": [
+  {
+   "ticker": "AAOI",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 18
+  },
+  {
+   "ticker": "V",
+   "status": "PROVISIONAL_CHANNEL_ONLY",
+   "zones": 16
+  },
+  {
+   "ticker": "UNH",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 13
+  },
+  {
+   "ticker": "XLV",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 14
+  },
+  {
+   "ticker": "CRWV",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 16
+  },
+  {
+   "ticker": "LULU",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 17
+  },
+  {
+   "ticker": "WMT",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 14
+  },
+  {
+   "ticker": "DIS",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 17
+  },
+  {
+   "ticker": "AAPL",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 23
+  },
+  {
+   "ticker": "MSFT",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 18
+  },
+  {
+   "ticker": "NVDA",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 17
+  },
+  {
+   "ticker": "AMD",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 18
+  },
+  {
+   "ticker": "AMZN",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 19
+  },
+  {
+   "ticker": "META",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 12
+  },
+  {
+   "ticker": "GOOGL",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 15
+  },
+  {
+   "ticker": "TSLA",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 17
+  },
+  {
+   "ticker": "NFLX",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 16
+  },
+  {
+   "ticker": "AVGO",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 16
+  },
+  {
+   "ticker": "ORCL",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 13
+  },
+  {
+   "ticker": "CRM",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 16
+  },
+  {
+   "ticker": "ADBE",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 16
+  },
+  {
+   "ticker": "INTC",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 15
+  },
+  {
+   "ticker": "MU",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 21
+  },
+  {
+   "ticker": "SMCI",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 19
+  },
+  {
+   "ticker": "PLTR",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 18
+  },
+  {
+   "ticker": "COIN",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 22
+  },
+  {
+   "ticker": "MSTR",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 19
+  },
+  {
+   "ticker": "HOOD",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 20
+  },
+  {
+   "ticker": "SOFI",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 16
+  },
+  {
+   "ticker": "SHOP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 19
+  },
+  {
+   "ticker": "UBER",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 17
+  },
+  {
+   "ticker": "ABNB",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 18
+  },
+  {
+   "ticker": "SNOW",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 18
+  },
+  {
+   "ticker": "NET",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 16
+  },
+  {
+   "ticker": "CRWD",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 17
+  },
+  {
+   "ticker": "PANW",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 17
+  },
+  {
+   "ticker": "ARM",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 15
+  },
+  {
+   "ticker": "DELL",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 18
+  },
+  {
+   "ticker": "ANET",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 18
+  },
+  {
+   "ticker": "JPM",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 16
+  },
+  {
+   "ticker": "BAC",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 16
+  },
+  {
+   "ticker": "GS",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 15
+  },
+  {
+   "ticker": "MA",
+   "status": "PROVISIONAL_CHANNEL_ONLY",
+   "zones": 14
+  },
+  {
+   "ticker": "PYPL",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 19
+  },
+  {
+   "ticker": "XOM",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 13
+  },
+  {
+   "ticker": "CVX",
+   "status": "PROVISIONAL_CHANNEL_ONLY",
+   "zones": 14
+  },
+  {
+   "ticker": "LLY",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 16
+  },
+  {
+   "ticker": "NVO",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 13
+  },
+  {
+   "ticker": "MRNA",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 18
+  },
+  {
+   "ticker": "PFE",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 17
+  },
+  {
+   "ticker": "JNJ",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 19
+  },
+  {
+   "ticker": "CVS",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 18
+  },
+  {
+   "ticker": "COST",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 16
+  },
+  {
+   "ticker": "TGT",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 19
+  },
+  {
+   "ticker": "HD",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 17
+  },
+  {
+   "ticker": "NKE",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 16
+  },
+  {
+   "ticker": "SBUX",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 17
+  },
+  {
+   "ticker": "MCD",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 16
+  },
+  {
+   "ticker": "BA",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 14
+  },
+  {
+   "ticker": "CAT",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 18
+  },
+  {
+   "ticker": "DE",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 16
+  },
+  {
+   "ticker": "GE",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 21
+  },
+  {
+   "ticker": "F",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 16
+  },
+  {
+   "ticker": "GM",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 20
+  },
+  {
+   "ticker": "RIVN",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 16
+  },
+  {
+   "ticker": "NIO",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 17
+  },
+  {
+   "ticker": "BABA",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 17
+  },
+  {
+   "ticker": "SPY",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 17
+  },
+  {
+   "ticker": "QQQ",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 17
+  },
+  {
+   "ticker": "IWM",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 17
+  },
+  {
+   "ticker": "XLF",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 19
+  },
+  {
+   "ticker": "XLE",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 21
+  },
+  {
+   "ticker": "SMH",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 18
+  },
+  {
+   "ticker": "AAL",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 17
+  },
+  {
+   "ticker": "CCL",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 17
+  },
+  {
+   "ticker": "SNAP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 15
+  },
+  {
+   "ticker": "LYFT",
+   "status": "PROVISIONAL_CHANNEL_ONLY",
+   "zones": 17
+  },
+  {
+   "ticker": "MARA",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 21
+  },
+  {
+   "ticker": "RIOT",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 17
+  },
+  {
+   "ticker": "PLUG",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 17
+  },
+  {
+   "ticker": "LCID",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 16
+  },
+  {
+   "ticker": "T",
+   "status": "NO_VALIDATED_ACTIVE_BOX",
+   "zones": 14
+  },
+  {
+   "ticker": "VZ",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "zones": 18
+  }
+ ],
+ "candidates": [
+  {
+   "ticker": "UNH",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 388.3900146484375,
+   "midpoint": 401.69500732421875,
+   "midpoint_reference": 348.7300109863281,
+   "midpoint_pass": true,
+   "conditional_trigger": 387.7920861380441,
+   "entry_reference": 348.2099914550781,
+   "structural_stop": 401.69500732421875,
+   "spot": 348.2099914550781,
+   "break_time": "2026-11-18T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-10-27:2026-11-17",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-10-27",
+     "2026-10-29",
+     "2026-11-05",
+     "2026-11-16"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-06",
+     "2026-11-17"
+    ],
+    "current_top": 415.0,
+    "current_bottom": 388.3900146484375
+   },
+   "space": {
+    "passes": false,
+    "reason": "intervening_confirmed_wick_pivot",
+    "rr": 0.11909868612122468,
+    "preferred_3R": null,
+    "target": 341.8399963378906,
+    "target_zone": "H:231:243",
+    "obstruction": 347.1000061035156
+   }
+  },
+  {
+   "ticker": "LULU",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 92.87999725341797,
+   "midpoint": 102.70499801635742,
+   "midpoint_reference": 89.94000244140625,
+   "midpoint_pass": true,
+   "conditional_trigger": 92.63549720219203,
+   "entry_reference": 90.4800033569336,
+   "structural_stop": 102.70499801635742,
+   "spot": 90.4800033569336,
+   "break_time": "2026-12-15T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-10-09:2026-11-09",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-04",
+     "2026-11-09"
+    ],
+    "bottom_touch_dates": [
+     "2026-10-09",
+     "2026-10-14"
+    ],
+    "current_top": 112.52999877929688,
+    "current_bottom": 92.87999725341797
+   },
+   "space": {
+    "passes": false,
+    "reason": "next_verified_box_missing",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": null
+   }
+  },
+  {
+   "ticker": "AAPL",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 341.42999267578125,
+   "midpoint": 350.239990234375,
+   "midpoint_reference": 342.010009765625,
+   "midpoint_pass": true,
+   "conditional_trigger": 341.04367109026225,
+   "entry_reference": 341.04367109026225,
+   "structural_stop": 350.239990234375,
+   "spot": 343.25,
+   "break_time": "2026-12-11T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-09:2026-12-10",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-12",
+     "2026-11-27"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-20",
+     "2026-12-10"
+    ],
+    "current_top": 359.04998779296875,
+    "current_bottom": 341.42999267578125
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:451:465"
+   }
+  },
+  {
+   "ticker": "MSFT",
+   "direction": "CALL",
+   "setup": "CHANNEL_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 447.11334228515625,
+   "midpoint": 429.115421295166,
+   "midpoint_reference": 458.760009765625,
+   "midpoint_pass": true,
+   "conditional_trigger": 447.8555204119001,
+   "entry_reference": 460.56500244140625,
+   "structural_stop": 429.115421295166,
+   "spot": 460.56500244140625,
+   "break_time": "2026-12-18T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "PARALLEL_CHANNEL:2026-11-17:2026-12-17",
+    "kind": "PARALLEL_CHANNEL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-19",
+     "2026-11-27",
+     "2026-12-08"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-20",
+     "2026-12-04",
+     "2026-12-15"
+    ],
+    "current_top": 439.6716766357422,
+    "current_bottom": 403.6758346557617
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:256:286"
+   }
+  },
+  {
+   "ticker": "AMZN",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 259.6700134277344,
+   "midpoint": 254.74000549316406,
+   "midpoint_reference": 269.6199951171875,
+   "midpoint_pass": true,
+   "conditional_trigger": 260.0381204332624,
+   "entry_reference": 270.95001220703125,
+   "structural_stop": 254.74000549316406,
+   "spot": 270.95001220703125,
+   "break_time": "2026-12-18T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-12-03:2026-12-16",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-12-03",
+     "2026-12-08",
+     "2026-12-15"
+    ],
+    "bottom_touch_dates": [
+     "2026-12-10",
+     "2026-12-15"
+    ],
+    "current_top": 259.6700134277344,
+    "current_bottom": 249.80999755859375
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:341:370"
+   }
+  },
+  {
+   "ticker": "NFLX",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 61.88999938964844,
+   "midpoint": 59.885000228881836,
+   "midpoint_reference": 63.06999969482422,
+   "midpoint_pass": true,
+   "conditional_trigger": 61.98999937602452,
+   "entry_reference": 63.570594787597656,
+   "structural_stop": 59.885000228881836,
+   "spot": 63.570594787597656,
+   "break_time": "2026-12-21T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-23:2026-12-11",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-30",
+     "2026-12-11"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-23",
+     "2026-12-04"
+    ],
+    "current_top": 61.88999938964844,
+    "current_bottom": 57.880001068115234
+   },
+   "space": {
+    "passes": false,
+    "reason": "below_2R",
+    "rr": 0.08937682456206629,
+    "preferred_3R": false,
+    "target": 63.900001525878906,
+    "target_zone": "H:437:460",
+    "obstruction": null
+   }
+  },
+  {
+   "ticker": "ORCL",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 116.66999816894531,
+   "midpoint": 105.56499862670898,
+   "midpoint_reference": 120.9800033569336,
+   "midpoint_pass": true,
+   "conditional_trigger": 116.99789109911238,
+   "entry_reference": 116.99789109911238,
+   "structural_stop": 105.56499862670898,
+   "spot": 116.7699966430664,
+   "break_time": "2026-12-17T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-18:2026-12-11",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-18",
+     "2026-11-23"
+    ],
+    "bottom_touch_dates": [
+     "2026-12-07",
+     "2026-12-11"
+    ],
+    "current_top": 116.66999816894531,
+    "current_bottom": 94.45999908447266
+   },
+   "space": {
+    "passes": false,
+    "reason": "below_2R",
+    "rr": 0.2660840048796032,
+    "preferred_3R": false,
+    "target": 120.04000091552734,
+    "target_zone": "H:378:394",
+    "obstruction": null
+   }
+  },
+  {
+   "ticker": "CRM",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 213.47999572753906,
+   "midpoint": 221.61499786376953,
+   "midpoint_reference": 155.35000610351562,
+   "midpoint_pass": true,
+   "conditional_trigger": 213.07260284423828,
+   "entry_reference": 156.27000427246094,
+   "structural_stop": 221.61499786376953,
+   "spot": 156.27000427246094,
+   "break_time": "2026-11-17T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-02:2026-11-16",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-02",
+     "2026-11-04"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-06",
+     "2026-11-16"
+    ],
+    "current_top": 229.75,
+    "current_bottom": 213.47999572753906
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:369:379"
+   }
+  },
+  {
+   "ticker": "INTC",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 51.279998779296875,
+   "midpoint": 73.40499877929688,
+   "midpoint_reference": 59.20000076293945,
+   "midpoint_pass": true,
+   "conditional_trigger": 51.06399876730783,
+   "entry_reference": 51.06399876730783,
+   "structural_stop": 73.40499877929688,
+   "spot": 55.8572998046875,
+   "break_time": null,
+   "break_gear": null,
+   "source": {
+    "stable_id": "HORIZONTAL:2026-10-15:2026-11-20",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-10-15",
+     "2026-10-19",
+     "2026-10-28"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-05",
+     "2026-11-20"
+    ],
+    "current_top": 95.52999877929688,
+    "current_bottom": 51.279998779296875
+   },
+   "space": {
+    "passes": false,
+    "reason": "below_2R",
+    "rr": 0.021216535269932987,
+    "preferred_3R": false,
+    "target": 50.59000015258789,
+    "target_zone": "H:273:285",
+    "obstruction": null
+   }
+  },
+  {
+   "ticker": "MU",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 761.0999755859375,
+   "midpoint": 712.875,
+   "midpoint_reference": 800.0,
+   "midpoint_pass": true,
+   "conditional_trigger": 764.3779394967215,
+   "entry_reference": 764.3779394967215,
+   "structural_stop": 712.875,
+   "spot": 763.5850219726562,
+   "break_time": "2026-12-16T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-30:2026-12-11",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-12-03",
+     "2026-12-11"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-30",
+     "2026-12-07"
+    ],
+    "current_top": 761.0999755859375,
+    "current_bottom": 664.6500244140625
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:343:357"
+   }
+  },
+  {
+   "ticker": "MSTR",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 63.880001068115234,
+   "midpoint": 74.63500022888184,
+   "midpoint_reference": 57.97999954223633,
+   "midpoint_pass": true,
+   "conditional_trigger": 63.494001156943185,
+   "entry_reference": 58.939998626708984,
+   "structural_stop": 74.63500022888184,
+   "spot": 58.939998626708984,
+   "break_time": "2026-12-11T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-24:2026-12-10",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-27",
+     "2026-12-01"
+    ],
+    "bottom_touch_dates": [
+     "2026-12-04",
+     "2026-12-10"
+    ],
+    "current_top": 85.38999938964844,
+    "current_bottom": 63.880001068115234
+   },
+   "space": {
+    "passes": false,
+    "reason": "next_verified_box_missing",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": null
+   }
+  },
+  {
+   "ticker": "HOOD",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 85.74500274658203,
+   "midpoint": 73.95750045776367,
+   "midpoint_reference": 75.05000305175781,
+   "midpoint_pass": true,
+   "conditional_trigger": 85.99134201322283,
+   "entry_reference": 85.99134201322283,
+   "structural_stop": 73.95750045776367,
+   "spot": 73.85489654541016,
+   "break_time": null,
+   "break_gear": null,
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-05:2026-11-25",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-05",
+     "2026-11-11"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-20",
+     "2026-11-25"
+    ],
+    "current_top": 85.74500274658203,
+    "current_bottom": 62.16999816894531
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:119:134"
+   }
+  },
+  {
+   "ticker": "SHOP",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 142.55999755859375,
+   "midpoint": 133.13999938964844,
+   "midpoint_reference": 173.64999389648438,
+   "midpoint_pass": true,
+   "conditional_trigger": 142.98174408503942,
+   "entry_reference": 174.14500427246094,
+   "structural_stop": 133.13999938964844,
+   "spot": 174.14500427246094,
+   "break_time": "2026-12-07T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-18:2026-12-02",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-18",
+     "2026-11-27",
+     "2026-12-01"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-20",
+     "2026-11-25"
+    ],
+    "current_top": 142.55999755859375,
+    "current_bottom": 123.72000122070312
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:202:214"
+   }
+  },
+  {
+   "ticker": "UBER",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 68.12000274658203,
+   "midpoint": 69.64500045776367,
+   "midpoint_reference": 60.41999816894531,
+   "midpoint_pass": true,
+   "conditional_trigger": 68.00554204668317,
+   "entry_reference": 60.6150016784668,
+   "structural_stop": 69.64500045776367,
+   "spot": 60.6150016784668,
+   "break_time": "2026-11-19T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-04:2026-11-17",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-05",
+     "2026-11-09"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-04",
+     "2026-11-06"
+    ],
+    "current_top": 71.16999816894531,
+    "current_bottom": 68.12000274658203
+   },
+   "space": {
+    "passes": false,
+    "reason": "next_verified_box_missing",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": null
+   }
+  },
+  {
+   "ticker": "PANW",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 339.9200134277344,
+   "midpoint": 324.6050109863281,
+   "midpoint_reference": 493.260009765625,
+   "midpoint_pass": true,
+   "conditional_trigger": 340.92994188581196,
+   "entry_reference": 486.19500732421875,
+   "structural_stop": 324.6050109863281,
+   "spot": 486.19500732421875,
+   "break_time": "2026-11-19T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-05:2026-11-18",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-05",
+     "2026-11-11",
+     "2026-11-18"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-06",
+     "2026-11-17"
+    ],
+    "current_top": 339.9200134277344,
+    "current_bottom": 309.2900085449219
+   },
+   "space": {
+    "passes": false,
+    "reason": "next_verified_box_missing",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": null
+   }
+  },
+  {
+   "ticker": "ARM",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 239.10000610351562,
+   "midpoint": 194.32250213623047,
+   "midpoint_reference": 197.1999969482422,
+   "midpoint_pass": true,
+   "conditional_trigger": 239.98174890790668,
+   "entry_reference": 239.98174890790668,
+   "structural_stop": 194.32250213623047,
+   "spot": 183.0,
+   "break_time": null,
+   "break_gear": null,
+   "source": {
+    "stable_id": "HORIZONTAL:2026-10-16:2026-11-25",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-10-16",
+     "2026-10-28"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-20",
+     "2026-11-25"
+    ],
+    "current_top": 239.10000610351562,
+    "current_bottom": 149.5449981689453
+   },
+   "space": {
+    "passes": false,
+    "reason": "below_2R",
+    "rr": 0.10421233203980652,
+    "preferred_3R": false,
+    "target": 244.74000549316406,
+    "target_zone": "H:381:397",
+    "obstruction": null
+   }
+  },
+  {
+   "ticker": "DELL",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 444.5,
+   "midpoint": 515.2799987792969,
+   "midpoint_reference": 355.67999267578125,
+   "midpoint_pass": true,
+   "conditional_trigger": 442.94435740879607,
+   "entry_reference": 338.2850036621094,
+   "structural_stop": 515.2799987792969,
+   "spot": 338.2850036621094,
+   "break_time": "2026-10-30T16:00:00-04:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-10-07:2026-10-20",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-10-07",
+     "2026-10-09"
+    ],
+    "bottom_touch_dates": [
+     "2026-10-16",
+     "2026-10-20"
+    ],
+    "current_top": 586.0599975585938,
+    "current_bottom": 444.5
+   },
+   "space": {
+    "passes": false,
+    "reason": "intervening_confirmed_wick_pivot",
+    "rr": 0.6808384881336714,
+    "preferred_3R": null,
+    "target": 217.77999877929688,
+    "target_zone": "H:324:340",
+    "obstruction": 321.25
+   }
+  },
+  {
+   "ticker": "ANET",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 206.6300048828125,
+   "midpoint": 182.89500427246094,
+   "midpoint_reference": 230.6699981689453,
+   "midpoint_pass": true,
+   "conditional_trigger": 207.16605137416295,
+   "entry_reference": 223.69000244140625,
+   "structural_stop": 182.89500427246094,
+   "spot": 223.69000244140625,
+   "break_time": "2026-12-17T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-02:2026-12-16",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-12",
+     "2026-12-16"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-05",
+     "2026-11-25"
+    ],
+    "current_top": 206.6300048828125,
+    "current_bottom": 159.16000366210938
+   },
+   "space": {
+    "passes": false,
+    "reason": "next_verified_box_missing",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": null
+   }
+  },
+  {
+   "ticker": "JPM",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 310.5299987792969,
+   "midpoint": 319.0249938964844,
+   "midpoint_reference": 305.92999267578125,
+   "midpoint_pass": true,
+   "conditional_trigger": 310.15446297781807,
+   "entry_reference": 305.4200134277344,
+   "structural_stop": 319.0249938964844,
+   "spot": 305.4200134277344,
+   "break_time": "2026-12-10T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-18:2026-12-02",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-18",
+     "2026-11-30",
+     "2026-12-02"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-20",
+     "2026-11-25"
+    ],
+    "current_top": 327.5199890136719,
+    "current_bottom": 310.5299987792969
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:155:187"
+   }
+  },
+  {
+   "ticker": "BAC",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 47.040000915527344,
+   "midpoint": 49.03000068664551,
+   "midpoint_reference": 46.900001525878906,
+   "midpoint_pass": true,
+   "conditional_trigger": 46.98285808563232,
+   "entry_reference": 46.79499816894531,
+   "structural_stop": 49.03000068664551,
+   "spot": 46.79499816894531,
+   "break_time": "2026-12-04T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-06:2026-11-25",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-10",
+     "2026-11-13"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-20",
+     "2026-11-25"
+    ],
+    "current_top": 51.02000045776367,
+    "current_bottom": 47.040000915527344
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:0:21"
+   }
+  },
+  {
+   "ticker": "MRNA",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 262.20001220703125,
+   "midpoint": 240.41500854492188,
+   "midpoint_reference": 245.66000366210938,
+   "midpoint_pass": true,
+   "conditional_trigger": 263.1825158800398,
+   "entry_reference": 263.1825158800398,
+   "structural_stop": 240.41500854492188,
+   "spot": 248.05999755859375,
+   "break_time": null,
+   "break_gear": null,
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-25:2026-12-17",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-12-07",
+     "2026-12-17"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-25",
+     "2026-12-15"
+    ],
+    "current_top": 262.20001220703125,
+    "current_bottom": 218.6300048828125
+   },
+   "space": {
+    "passes": false,
+    "reason": "next_verified_box_missing",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": null
+   }
+  },
+  {
+   "ticker": "F",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 12.329999923706055,
+   "midpoint": 11.75,
+   "midpoint_reference": 12.5,
+   "midpoint_pass": true,
+   "conditional_trigger": 12.34985706124987,
+   "entry_reference": 12.454999923706055,
+   "structural_stop": 11.75,
+   "spot": 12.454999923706055,
+   "break_time": "2026-12-21T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-10:2026-12-16",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-10",
+     "2026-11-27"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-19",
+     "2026-12-16"
+    ],
+    "current_top": 12.329999923706055,
+    "current_bottom": 11.170000076293945
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:196:206"
+   }
+  },
+  {
+   "ticker": "GM",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 85.62000274658203,
+   "midpoint": 83.08500289916992,
+   "midpoint_reference": 91.43000030517578,
+   "midpoint_pass": true,
+   "conditional_trigger": 85.75500275748117,
+   "entry_reference": 90.76499938964844,
+   "structural_stop": 83.08500289916992,
+   "spot": 90.76499938964844,
+   "break_time": "2026-12-21T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-23:2026-12-14",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-27",
+     "2026-12-14"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-24",
+     "2026-12-03"
+    ],
+    "current_top": 85.62000274658203,
+    "current_bottom": 80.55000305175781
+   },
+   "space": {
+    "passes": false,
+    "reason": "next_verified_box_missing",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": null
+   }
+  },
+  {
+   "ticker": "NIO",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 3.190000057220459,
+   "midpoint": 3.3100000619888306,
+   "midpoint_reference": 2.75,
+   "midpoint_pass": true,
+   "conditional_trigger": 3.183678629568645,
+   "entry_reference": 2.720599889755249,
+   "structural_stop": 3.3100000619888306,
+   "spot": 2.720599889755249,
+   "break_time": "2026-11-12T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-10-19:2026-11-05",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-10-19",
+     "2026-11-05"
+    ],
+    "bottom_touch_dates": [
+     "2026-10-30",
+     "2026-11-05"
+    ],
+    "current_top": 3.430000066757202,
+    "current_bottom": 3.190000057220459
+   },
+   "space": {
+    "passes": false,
+    "reason": "next_verified_box_missing",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": null
+   }
+  },
+  {
+   "ticker": "BABA",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 82.58000183105469,
+   "midpoint": 85.40999984741211,
+   "midpoint_reference": 84.72000122070312,
+   "midpoint_pass": true,
+   "conditional_trigger": 82.47295543125698,
+   "entry_reference": 82.47295543125698,
+   "structural_stop": 85.40999984741211,
+   "spot": 83.4395980834961,
+   "break_time": null,
+   "break_gear": null,
+   "source": {
+    "stable_id": "HORIZONTAL:2026-12-02:2026-12-18",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-12-02",
+     "2026-12-09"
+    ],
+    "bottom_touch_dates": [
+     "2026-12-15",
+     "2026-12-18"
+    ],
+    "current_top": 88.23999786376953,
+    "current_bottom": 82.58000183105469
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:9:48"
+   }
+  },
+  {
+   "ticker": "SPY",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 739.1799926757812,
+   "midpoint": 713.875,
+   "midpoint_reference": 731.47998046875,
+   "midpoint_pass": true,
+   "conditional_trigger": 739.770314679827,
+   "entry_reference": 739.770314679827,
+   "structural_stop": 713.875,
+   "spot": 727.9099731445312,
+   "break_time": null,
+   "break_gear": null,
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-18:2026-12-15",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-19",
+     "2026-12-01"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-20",
+     "2026-12-15"
+    ],
+    "current_top": 739.1799926757812,
+    "current_bottom": 688.5700073242188
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:366:385"
+   }
+  },
+  {
+   "ticker": "XLE",
+   "direction": "PUT",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 66.5,
+   "midpoint": 68.2599983215332,
+   "midpoint_reference": 60.54999923706055,
+   "midpoint_pass": true,
+   "conditional_trigger": 66.42317856379918,
+   "entry_reference": 61.470001220703125,
+   "structural_stop": 68.2599983215332,
+   "spot": 61.470001220703125,
+   "break_time": "2026-11-04T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-10-13:2026-11-02",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-10-26",
+     "2026-10-30"
+    ],
+    "bottom_touch_dates": [
+     "2026-10-13",
+     "2026-10-15"
+    ],
+    "current_top": 70.0199966430664,
+    "current_bottom": 66.5
+   },
+   "space": {
+    "passes": false,
+    "reason": "intervening_confirmed_wick_pivot",
+    "rr": 0.268041306615834,
+    "preferred_3R": null,
+    "target": 59.650001525878906,
+    "target_zone": "H:332:341",
+    "obstruction": 61.41999816894531
+   }
+  },
+  {
+   "ticker": "SMH",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 469.1700134277344,
+   "midpoint": 434.61500549316406,
+   "midpoint_reference": 465.92999267578125,
+   "midpoint_pass": true,
+   "conditional_trigger": 470.6474417550223,
+   "entry_reference": 470.6474417550223,
+   "structural_stop": 434.61500549316406,
+   "spot": 442.20001220703125,
+   "break_time": null,
+   "break_gear": null,
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-20:2026-12-04",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-23",
+     "2026-12-01",
+     "2026-12-03"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-20",
+     "2026-11-25"
+    ],
+    "current_top": 469.1700134277344,
+    "current_bottom": 400.05999755859375
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:467:478"
+   }
+  },
+  {
+   "ticker": "CCL",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 30.079999923706055,
+   "midpoint": 29.130000114440918,
+   "midpoint_reference": 31.09000015258789,
+   "midpoint_pass": true,
+   "conditional_trigger": 30.130035625185286,
+   "entry_reference": 31.1200008392334,
+   "structural_stop": 29.130000114440918,
+   "spot": 31.1200008392334,
+   "break_time": "2026-12-18T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-30:2026-12-11",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-12-01",
+     "2026-12-11"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-30",
+     "2026-12-07"
+    ],
+    "current_top": 30.079999923706055,
+    "current_bottom": 28.18000030517578
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:157:178"
+   }
+  },
+  {
+   "ticker": "SNAP",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 5.940000057220459,
+   "midpoint": 5.245000123977661,
+   "midpoint_reference": 5.809999942779541,
+   "midpoint_pass": true,
+   "conditional_trigger": 5.959467913423266,
+   "entry_reference": 5.959467913423266,
+   "structural_stop": 5.245000123977661,
+   "spot": 5.769000053405762,
+   "break_time": null,
+   "break_gear": null,
+   "source": {
+    "stable_id": "HORIZONTAL:2026-10-29:2026-12-01",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-04",
+     "2026-12-01"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-20",
+     "2026-11-25"
+    ],
+    "current_top": 5.940000057220459,
+    "current_bottom": 4.550000190734863
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:266:281"
+   }
+  },
+  {
+   "ticker": "RIOT",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 15.614999771118164,
+   "midpoint": 13.727499961853027,
+   "midpoint_reference": 17.549999237060547,
+   "midpoint_pass": true,
+   "conditional_trigger": 15.683899763652256,
+   "entry_reference": 16.8799991607666,
+   "structural_stop": 13.727499961853027,
+   "spot": 16.8799991607666,
+   "break_time": "2026-11-06T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-10-15:2026-11-05",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-10-15",
+     "2026-11-04"
+    ],
+    "bottom_touch_dates": [
+     "2026-10-26",
+     "2026-11-02"
+    ],
+    "current_top": 15.614999771118164,
+    "current_bottom": 11.84000015258789
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:167:186"
+   }
+  },
+  {
+   "ticker": "VZ",
+   "direction": "CALL",
+   "setup": "BOX_FLIP",
+   "status": "DEVELOPING_SPACE_BLOCKED",
+   "boundary": 46.97999954223633,
+   "midpoint": 46.05500030517578,
+   "midpoint_reference": 50.18000030517578,
+   "midpoint_pass": true,
+   "conditional_trigger": 47.03021384647914,
+   "entry_reference": 50.30500030517578,
+   "structural_stop": 46.05500030517578,
+   "spot": 50.30500030517578,
+   "break_time": "2026-11-24T16:00:00-05:00",
+   "break_gear": "24H",
+   "source": {
+    "stable_id": "HORIZONTAL:2026-11-04:2026-11-18",
+    "kind": "HORIZONTAL",
+    "validated": true,
+    "top_touch_dates": [
+     "2026-11-05",
+     "2026-11-12"
+    ],
+    "bottom_touch_dates": [
+     "2026-11-06",
+     "2026-11-18"
+    ],
+    "current_top": 46.97999954223633,
+    "current_bottom": 45.130001068115234
+   },
+   "space": {
+    "passes": false,
+    "reason": "entry_inside_prior_box",
+    "rr": null,
+    "preferred_3R": null,
+    "target": null,
+    "target_zone": null,
+    "obstruction": "H:289:304"
+   }
+  }
+ ],
+ "excluded": [],
+ "archive_conflicts": {},
+ "provider_calls": 0,
+ "orders": 0,
+ "finished": "2026-12-22T14:50:22.763010+00:00",
+ "counts": {
+  "universe": 83,
+  "evaluated": 83,
+  "excluded": 0,
+  "states": {
+   "NO_VALIDATED_ACTIVE_BOX": 47,
+   "PROVISIONAL_CHANNEL_ONLY": 4,
+   "DEVELOPING_SPACE_BLOCKED": 32
+  },
+  "target_gate_pass": 0,
+  "qualified_contracts": 0
+ }
+}
