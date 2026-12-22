@@ -364,6 +364,7 @@ def option_rows(tk, price, today, exps, band):
         exp_d = dt.date.fromisoformat(exp)
         dte = (exp_d - today).days
         chain = tk.option_chain(exp)
+        observed_at = dt.datetime.now(dt.timezone.utc).isoformat()
         for side, df in (("call", chain.calls), ("put", chain.puts)):
             df = df[(df["strike"] - price).abs() / price <= band]
             for _, r in df.iterrows():
@@ -374,7 +375,8 @@ def option_rows(tk, price, today, exps, band):
                 spread = (ask - bid) / mid
                 vol, oi = nz(r.get("volume")), nz(r.get("openInterest"))
                 rows.append(dict(side=side, expiry=exp_d, dte=dte, strike=float(r["strike"]),
-                                 mid=mid, spread_pct=spread, volume=vol, oi=oi,
+                                 mid=mid, bid=bid, ask=ask, spread_pct=spread, volume=vol, oi=oi,
+                                 quote_observed_at=observed_at, quote_source="yahoo_unattested",
                                  vol_oi=vol / max(oi, 1), iv=nz(r.get("impliedVolatility")),
                                  contract=r.get("contractSymbol", "")))
     return pd.DataFrame(rows)
@@ -506,6 +508,8 @@ def score_side(side, o, s, earn, style, box=None, today=None):
                 box_mid=round(box["mid"], 2) if box_state else None,
                 box_target=round(box["target"], 2) if box_state else None,
                 expiry=pick["expiry"], dte=int(pick["dte"]), mid=round(pick["mid"], 2),
+                 bid=pick["bid"], ask=pick["ask"], spread_pct=pick["spread_pct"],
+                 quote_observed_at=pick["quote_observed_at"], quote_source=pick["quote_source"],
                 opt_vol=int(pick["volume"]), vol_oi=round(pick["vol_oi"], 1),
                 iv=round(pick["iv"], 2), contract=pick["contract"], why="; ".join(why),
                 hv20=round(s.get("hv20", 0), 2),
@@ -1075,7 +1079,7 @@ def run_review(today):
                 nopen = o1 / entry - 1 if o1 > 0 else None
                 nhigh = h1 / entry - 1 if h1 > 0 else None
             bs = r.get("box_state", "")
-            out.append(dict(style=r["style"], box=bs if isinstance(bs, str) else "",
+            out.append(dict(style=r["style"], ver=r.get("ver", "unversioned"), box=bs if isinstance(bs, str) else "",
                             scan=scan_d, ticker=sym, side=r["side"], strike=k,
                             expiry=exp_d, entry=entry, expired=exp_d < today, src=src,
                             final_ret=fr, peak_ret=pr, score=r["score"],
