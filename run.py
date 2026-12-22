@@ -199,6 +199,28 @@ if mode == "alert-test":
     zf.send_test_alert(now)
     sys.exit(0)
 
+
+def shadow_step(label):
+    """Research only: the target-first scanner (research/zen_quant) on the same Yahoo
+    universe and cutoff as this scan. Own process (its frozen code has its own
+    zen_scanner.py), own output in research/zen_quant/shadow_log/, no options, no orders,
+    no alerts. A failure here is printed and never stops the production scan."""
+    import subprocess
+    try:
+        r = subprocess.run([sys.executable, "research/zen_quant/shadow/yahoo_shadow.py", "--session", label,
+                            "--asof", now.isoformat(), "--tickers", ",".join(z.DEFAULT_UNIVERSE)],
+                           capture_output=True, text=True, timeout=600)
+        print((r.stdout.strip().splitlines() or ["shadow: no output"])[-1])
+        if r.returncode:
+            print("shadow step failed:", (r.stderr.strip().splitlines() or ["?"])[-1])
+    except Exception as e:
+        print("shadow step failed:", e)
+
+
+if mode == "shadow":
+    shadow_step("manual")
+    sys.exit(0)
+
 if mode == "watch":
     # Every ~15 min in the Asia session: alert when tonight's setup fails (15m close back
     # inside the box past the entry, or the stop is hit). Writes the log only when one fails.
@@ -272,6 +294,7 @@ elif mode == "scan":
         d = zen_site.load()
         d["scan_keys"] = (d.get("scan_keys", []) + [f"{now:%Y-%m-%d} {session}"])[-20:]
         zen_site.save(d)
+    shadow_step(session)   # last: after picks, alert, bot and scan key, so it can never delay them
 else:
     out = capture(z.run_review, z.market_today())
     fout = capture_safe(zf.run_review, now)

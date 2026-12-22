@@ -16,7 +16,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PATHS = [HERE / "shadow", HERE / "box" / "src", HERE / "box" / "adapter", HERE / "research_baseline"]
-SUITES = [("shadow", "test_target_first.py", 23), ("box/src", "test_ladder.py", 27)]
+SUITES = [("shadow", "test_target_first.py", 23), ("box/src", "test_ladder.py", 27),
+          ("shadow", "test_yahoo_shadow.py", 13)]  # 50 handoff tests + 13 shadow-adapter tests
 
 
 def isolate():
