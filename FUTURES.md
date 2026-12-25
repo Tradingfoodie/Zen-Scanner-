@@ -1,9 +1,9 @@
 # Zen Futures (Asia session)
 
-**asia mid** · Thu 12/24 08:24 PM Central
+**asia mid** · Thu 12/24 08:41 PM Central
 
 ```
-===== FUTURES · ASIA ASIA MID · Thu 12/24 08:24 PM Central =====
+===== FUTURES · ASIA ASIA MID · Thu 12/24 08:41 PM Central =====
 1. MGC  1h LONG  extended entry 3,625.40  stop 3,606.80  target 3,662.60  R 2.0  risk $186/micro ($1,860 full)
    15m trend MIXED  << trend doesn't agree, treat as a watch
 
