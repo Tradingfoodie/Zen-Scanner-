@@ -1,6 +1,6 @@
 # ZenFlow signals (bot)
 
-Thu 12/24 08:53 PM Central
+Thu 12/24 11:42 PM Central
 
 ```
 MES 15m: 79 signals since 10/14 · 30W of 78 closed · PF 1.26 · net $1,555 at 1 micro
