@@ -1,6 +1,6 @@
 # Zen Scanner
 
-**Evening scan 2026-12-24** · Thu 12/24 02:47 PM Central
+**Evening scan 2026-12-25** · Fri 12/25 02:45 PM Central
 
 ```
 Scanning 83 tickers... (3-6 min)
@@ -13,7 +13,7 @@ Scanning 83 tickers... (3-6 min)
   70/83 done
   80/83 done
 
-===== TODAY'S PICKS Thu 12/24 =====
+===== TODAY'S PICKS Fri 12/25 =====
 #  TICKER  STRIKE   EXP   COST SC
 1  INTC  P 55     12/31   $74 64s F
 2  HOOD  C 80     12/31   $93 62s F
