@@ -1,36 +1,221 @@
 {
  "review": {
-  "time": "2026-12-19T13:00:17.971494-06:00",
+  "time": "2026-12-26T13:18:00.332456-06:00",
   "cards": [
    {
     "style": "short",
-    "wins": 94,
-    "losses": 182,
-    "n": 289,
-    "rate": 0.32525951557093424,
-    "dollars": 384.96556558068824,
-    "open": 6
+    "version": "all versions",
+    "wins": 102,
+    "losses": 192,
+    "other": 16,
+    "n": 310,
+    "rate": 0.32903225806451614,
+    "dollars": 691.4272254540924,
+    "open": 0,
+    "estimated": 277,
+    "lotto": false,
+    "model": "legacy_estimate"
    },
    {
     "style": "swing",
-    "wins": 155,
-    "losses": 336,
-    "n": 506,
-    "rate": 0.30632411067193677,
-    "dollars": -1268.4288062934586,
-    "open": 39
+    "version": "all versions",
+    "wins": 171,
+    "losses": 367,
+    "other": 22,
+    "n": 560,
+    "rate": 0.3053571428571429,
+    "dollars": -1324.4903320771946,
+    "open": 15,
+    "estimated": 343,
+    "lotto": false,
+    "model": "legacy_estimate"
    },
    {
     "style": "lottery",
-    "wins": 66,
-    "losses": 118,
-    "n": 184,
-    "rate": 0.358695652173913,
-    "dollars": -4483.516698545747,
+    "version": "all versions",
+    "wins": 71,
+    "losses": 129,
+    "other": 0,
+    "n": 200,
+    "rate": 0.355,
+    "dollars": -4918.810973268576,
     "open": 0,
-    "lotto": true
+    "estimated": null,
+    "lotto": true,
+    "model": "legacy_estimate"
    }
   ],
+  "cohorts": [
+   {
+    "style": "short",
+    "version": "unversioned",
+    "wins": 28,
+    "losses": 51,
+    "other": 1,
+    "n": 80,
+    "rate": 0.35,
+    "dollars": 210.86971448815387,
+    "open": 0,
+    "estimated": 80,
+    "lotto": false,
+    "model": "legacy_estimate"
+   },
+   {
+    "style": "short",
+    "version": "v27",
+    "wins": 1,
+    "losses": 4,
+    "other": 0,
+    "n": 5,
+    "rate": 0.2,
+    "dollars": -100.0,
+    "open": 0,
+    "estimated": 5,
+    "lotto": false,
+    "model": "legacy_estimate"
+   },
+   {
+    "style": "short",
+    "version": "v29",
+    "wins": 6,
+    "losses": 18,
+    "other": 1,
+    "n": 25,
+    "rate": 0.24,
+    "dollars": -341.4634704589844,
+    "open": 0,
+    "estimated": 25,
+    "lotto": false,
+    "model": "legacy_estimate"
+   },
+   {
+    "style": "short",
+    "version": "v32",
+    "wins": 41,
+    "losses": 70,
+    "other": 9,
+    "n": 120,
+    "rate": 0.3416666666666667,
+    "dollars": 778.1098181249188,
+    "open": 0,
+    "estimated": 120,
+    "lotto": false,
+    "model": "legacy_estimate"
+   },
+   {
+    "style": "short",
+    "version": "v33",
+    "wins": 26,
+    "losses": 49,
+    "other": 5,
+    "n": 80,
+    "rate": 0.325,
+    "dollars": 143.91116330000415,
+    "open": 0,
+    "estimated": 47,
+    "lotto": false,
+    "model": "legacy_estimate"
+   },
+   {
+    "style": "swing",
+    "version": "unversioned",
+    "wins": 39,
+    "losses": 69,
+    "other": 7,
+    "n": 115,
+    "rate": 0.3391304347826087,
+    "dollars": 607.9291211197559,
+    "open": 0,
+    "estimated": 115,
+    "lotto": false,
+    "model": "legacy_estimate"
+   },
+   {
+    "style": "swing",
+    "version": "v27",
+    "wins": 3,
+    "losses": 6,
+    "other": 1,
+    "n": 10,
+    "rate": 0.3,
+    "dollars": -34.6153552715595,
+    "open": 0,
+    "estimated": 10,
+    "lotto": false,
+    "model": "legacy_estimate"
+   },
+   {
+    "style": "swing",
+    "version": "v29",
+    "wins": 22,
+    "losses": 25,
+    "other": 3,
+    "n": 50,
+    "rate": 0.44,
+    "dollars": 929.5626047486659,
+    "open": 0,
+    "estimated": 50,
+    "lotto": false,
+    "model": "legacy_estimate"
+   },
+   {
+    "style": "swing",
+    "version": "v32",
+    "wins": 74,
+    "losses": 155,
+    "other": 11,
+    "n": 240,
+    "rate": 0.30833333333333335,
+    "dollars": -527.3667026740569,
+    "open": 0,
+    "estimated": 164,
+    "lotto": false,
+    "model": "legacy_estimate"
+   },
+   {
+    "style": "swing",
+    "version": "v33",
+    "wins": 33,
+    "losses": 112,
+    "other": 0,
+    "n": 145,
+    "rate": 0.22758620689655173,
+    "dollars": -2300.0,
+    "open": 15,
+    "estimated": 4,
+    "lotto": false,
+    "model": "legacy_estimate"
+   },
+   {
+    "style": "lottery",
+    "version": "v32",
+    "wins": 46,
+    "losses": 74,
+    "other": 0,
+    "n": 120,
+    "rate": 0.38333333333333336,
+    "dollars": -2500.000069358132,
+    "open": 0,
+    "estimated": null,
+    "lotto": true,
+    "model": "legacy_estimate"
+   },
+   {
+    "style": "lottery",
+    "version": "v33",
+    "wins": 25,
+    "losses": 55,
+    "other": 0,
+    "n": 80,
+    "rate": 0.3125,
+    "dollars": -2418.810903910444,
+    "open": 0,
+    "estimated": null,
+    "lotto": true,
+    "model": "legacy_estimate"
+   }
+  ],
+  "model": "legacy_estimate",
   "top": [
    {
     "ticker": "GOOGL",
@@ -48,7 +233,7 @@
     "expiry": "2026-12-04",
     "peak": 21.499974568684898,
     "now": 6.500012715657553,
-    "style": "short"
+    "style": "lotto"
    },
    {
     "ticker": "VZ",
@@ -57,7 +242,7 @@
     "expiry": "2026-12-04",
     "peak": 21.499974568684898,
     "now": 6.500012715657553,
-    "style": "lotto"
+    "style": "short"
    },
    {
     "ticker": "TSLA",
@@ -91,38 +276,38 @@
    {
     "group": "defensive",
     "side": "call",
-    "wins": 22,
-    "n": 85
+    "wins": 27,
+    "n": 84
    },
    {
     "group": "defensive",
     "side": "put",
     "wins": 2,
-    "n": 18
+    "n": 25
    },
    {
     "group": "other",
     "side": "call",
-    "wins": 62,
-    "n": 209
+    "wins": 70,
+    "n": 219
    },
    {
     "group": "other",
     "side": "put",
-    "wins": 105,
-    "n": 244
+    "wins": 111,
+    "n": 274
    },
    {
     "group": "tech",
     "side": "call",
-    "wins": 29,
-    "n": 136
+    "wins": 41,
+    "n": 160
    },
    {
     "group": "tech",
     "side": "put",
     "wins": 18,
-    "n": 56
+    "n": 63
    }
   ]
  },
@@ -1484,55 +1669,55 @@
   }
  },
  "futures_review": {
-  "time": "2026-12-19T13:00:17.971494-06:00",
+  "time": "2026-12-26T13:18:00.332456-06:00",
   "stats": [
    {
     "name": "ALL",
-    "logged": 23,
-    "filled": 9,
+    "logged": 29,
+    "filled": 13,
     "wins": 3,
-    "losses": 4,
-    "timed": 2,
-    "nofill": 14,
+    "losses": 6,
+    "timed": 4,
+    "nofill": 16,
     "open": 0,
-    "total_r": 6.419630272569908,
-    "avg_r": 0.7132922525077675,
-    "dollars_micro": 1479.499999999999
+    "total_r": 6.115585977914158,
+    "avg_r": 0.47042969060878137,
+    "dollars_micro": 1656.0
    },
    {
     "name": "MES",
-    "logged": 9,
-    "filled": 3,
+    "logged": 10,
+    "filled": 4,
     "wins": 1,
     "losses": 1,
-    "timed": 1,
+    "timed": 2,
     "nofill": 6,
     "open": 0,
-    "total_r": 2.205,
-    "avg_r": 0.735,
-    "dollars_micro": 255.0
+    "total_r": 2.1751492537313433,
+    "avg_r": 0.5437873134328358,
+    "dollars_micro": 252.5
    },
    {
     "name": "MGC",
-    "logged": 6,
-    "filled": 2,
+    "logged": 10,
+    "filled": 5,
     "wins": 1,
-    "losses": 1,
-    "timed": 0,
-    "nofill": 4,
+    "losses": 3,
+    "timed": 1,
+    "nofill": 5,
     "open": 0,
-    "total_r": 3.4771241830064827,
-    "avg_r": 1.7385620915032414,
-    "dollars_micro": 630.9999999999991
+    "total_r": 3.2029306346193893,
+    "avg_r": 0.6405861269238778,
+    "dollars_micro": 810.0
    },
    {
     "name": "MNQ",
-    "logged": 8,
+    "logged": 9,
     "filled": 4,
     "wins": 1,
     "losses": 2,
     "timed": 1,
-    "nofill": 4,
+    "nofill": 5,
     "open": 0,
     "total_r": 0.7375060895634253,
     "avg_r": 0.18437652239085633,
@@ -1540,6 +1725,60 @@
    }
   ],
   "recent": [
+   {
+    "contract": "MGC",
+    "tf": "1h",
+    "dir": 1,
+    "time": "2026-12-24T18:51:27.130160-06:00",
+    "entry": 3625.4,
+    "grade": "NO FILL",
+    "result_r": 0.0
+   },
+   {
+    "contract": "MNQ",
+    "tf": "1h",
+    "dir": 1,
+    "time": "2026-12-23T20:50:17.318052-06:00",
+    "entry": 27883.25,
+    "grade": "NO FILL",
+    "result_r": 0.0
+   },
+   {
+    "contract": "MGC",
+    "tf": "1h",
+    "dir": 1,
+    "time": "2026-12-23T17:44:44.920706-06:00",
+    "entry": 3625.4,
+    "grade": "TIME",
+    "result_r": 1.7258064516129068
+   },
+   {
+    "contract": "MGC",
+    "tf": "15m",
+    "dir": -1,
+    "time": "2026-12-22T23:48:22.968961-06:00",
+    "entry": 3608.2,
+    "grade": "LOSS",
+    "result_r": -1.0
+   },
+   {
+    "contract": "MES",
+    "tf": "1h",
+    "dir": -1,
+    "time": "2026-12-22T17:52:42.259228-06:00",
+    "entry": 7392.25,
+    "grade": "TIME",
+    "result_r": -0.029850746268656716
+   },
+   {
+    "contract": "MGC",
+    "tf": "15m",
+    "dir": -1,
+    "time": "2026-12-21T21:15:22.487750-06:00",
+    "entry": 3630.9,
+    "grade": "LOSS",
+    "result_r": -1.0
+   },
    {
     "contract": "MGC",
     "tf": "15m",
@@ -1771,62 +2010,7 @@
   "2026-12-24 pm",
   "2026-12-25 pm"
  ],
- "futures_pending": [
-  {
-   "contract": "MGC",
-   "tf": "1h",
-   "dir": 1,
-   "time": "2026-12-24T18:51:27.130160-06:00",
-   "entry": 3625.4,
-   "state": "extended",
-   "failed": ""
-  },
-  {
-   "contract": "MNQ",
-   "tf": "1h",
-   "dir": 1,
-   "time": "2026-12-23T20:50:17.318052-06:00",
-   "entry": 27883.25,
-   "state": "extended",
-   "failed": ""
-  },
-  {
-   "contract": "MGC",
-   "tf": "1h",
-   "dir": 1,
-   "time": "2026-12-23T17:44:44.920706-06:00",
-   "entry": 3625.4,
-   "state": "extended",
-   "failed": ""
-  },
-  {
-   "contract": "MGC",
-   "tf": "15m",
-   "dir": -1,
-   "time": "2026-12-22T23:48:22.968961-06:00",
-   "entry": 3608.2,
-   "state": "retest",
-   "failed": ""
-  },
-  {
-   "contract": "MES",
-   "tf": "1h",
-   "dir": -1,
-   "time": "2026-12-22T17:52:42.259228-06:00",
-   "entry": 7392.25,
-   "state": "retest",
-   "failed": ""
-  },
-  {
-   "contract": "MGC",
-   "tf": "15m",
-   "dir": -1,
-   "time": "2026-12-21T21:15:22.487750-06:00",
-   "entry": 3630.9,
-   "state": "retest",
-   "failed": "2026-12-21T21:30:00-06:00"
-  }
- ],
+ "futures_pending": [],
  "zenflow": {
   "time": "2026-12-25T15:25:32.905220-06:00",
   "recent": [
