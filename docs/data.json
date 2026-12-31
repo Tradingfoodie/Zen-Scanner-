@@ -2040,8 +2040,44 @@
   }
  ],
  "zenflow": {
-  "time": "2026-12-31T09:58:34.835144-06:00",
+  "time": "2026-12-31T15:43:13.575031-06:00",
   "recent": [
+   {
+    "contract": "MNQ",
+    "tf": "15m",
+    "time": "2026-12-31T09:30:00-06:00",
+    "dir": -1,
+    "entry": 27492.75,
+    "stop": 27801.25,
+    "tp1": 27184.25,
+    "tp2": 26875.75,
+    "tp3": 26567.25,
+    "risk_usd": 617.0,
+    "wide": true,
+    "adx": 25.5,
+    "result": "Open",
+    "tp": 0,
+    "r": null,
+    "usd": null
+   },
+   {
+    "contract": "MES",
+    "tf": "15m",
+    "time": "2026-12-31T09:30:00-06:00",
+    "dir": -1,
+    "entry": 7320.5,
+    "stop": 7380.0,
+    "tp1": 7261.0,
+    "tp2": 7201.5,
+    "tp3": 7142.0,
+    "risk_usd": 297.5,
+    "wide": true,
+    "adx": 29.5,
+    "result": "Open",
+    "tp": 0,
+    "r": null,
+    "usd": null
+   },
    {
     "contract": "MNQ",
     "tf": "5m",
@@ -2056,7 +2092,7 @@
     "wide": true,
     "adx": 31.9,
     "result": "Open",
-    "tp": 0,
+    "tp": 1,
     "r": null,
     "usd": null
    },
@@ -2074,7 +2110,7 @@
     "wide": true,
     "adx": 25.4,
     "result": "Open",
-    "tp": 0,
+    "tp": 1,
     "r": null,
     "usd": null
    },
@@ -2455,42 +2491,6 @@
     "tp": 0,
     "r": -1.0,
     "usd": -217.5
-   },
-   {
-    "contract": "MGC",
-    "tf": "15m",
-    "time": "2026-12-29T23:00:00-06:00",
-    "dir": 1,
-    "entry": 3574.8,
-    "stop": 3555.3,
-    "tp1": 3594.3,
-    "tp2": 3613.8,
-    "tp3": 3633.3,
-    "risk_usd": 195.0,
-    "wide": true,
-    "adx": 20.6,
-    "result": "Stopped",
-    "tp": 0,
-    "r": -1.0,
-    "usd": -195.0
-   },
-   {
-    "contract": "MNQ",
-    "tf": "15m",
-    "time": "2026-12-29T19:30:00-06:00",
-    "dir": 1,
-    "entry": 28092.75,
-    "stop": 27982.5,
-    "tp1": 28203.0,
-    "tp2": 28313.25,
-    "tp3": 28423.5,
-    "risk_usd": 220.5,
-    "wide": true,
-    "adx": 30.8,
-    "result": "Stopped",
-    "tp": 0,
-    "r": -1.0,
-    "usd": -220.5
    }
   ],
   "stats": [
