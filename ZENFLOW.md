@@ -1,24 +1,12 @@
 # ZenFlow signals (bot)
 
-Thu 12/31 03:18 AM Central
+Thu 12/31 03:48 AM Central
 
 ```
-MES 15m: 82 signals since 10/20 · 31W of 81 closed · PF 1.17 · net $1,068 at 1 micro
-MNQ 15m: 64 signals since 10/20 · 27W of 63 closed · PF 1.21 · net $2,644 at 1 micro
-MGC 15m: 74 signals since 10/20 · 31W of 74 closed · PF 1.33 · net $2,897 at 1 micro
-MES 5m: 167 signals since 10/20 · 55W of 166 closed · PF 1.56 · net $5,125 at 1 micro
-MNQ 5m: 141 signals since 10/20 · 44W of 140 closed · PF 1.28 · net $5,395 at 1 micro
-New signals this run: 3 fresh, 6 newly logged, 3 alert(s) sent.
-ZenFlow A+ SHORT MES 15m · bar closed 2:15 AM CT
-Entry 7,358.00  Stop 7,369.75
-TP1 7,346.25  TP2 7,334.50  TP3 7,322.75
-Risk $59/micro · ADX 28 · WIDE stop
-ZenFlow A+ SHORT MNQ 15m · bar closed 2:15 AM CT
-Entry 27,688.00  Stop 27,751.25
-TP1 27,624.75  TP2 27,561.50  TP3 27,498.25
-Risk $126/micro · ADX 27
-ZenFlow A+ SHORT MES 5m · bar closed 2:05 AM CT
-Entry 7,363.00  Stop 7,367.50
-TP1 7,358.50  TP2 7,354.00  TP3 7,349.50
-Risk $22/micro · ADX 47
+MES 15m: 81 signals since 10/20 · 32W of 80 closed · PF 1.22 · net $1,342 at 1 micro
+MNQ 15m: 64 signals since 10/20 · 27W of 63 closed · PF 1.23 · net $2,979 at 1 micro
+MGC 15m: 73 signals since 10/20 · 31W of 73 closed · PF 1.33 · net $2,876 at 1 micro
+MES 5m: 162 signals since 10/20 · 54W of 161 closed · PF 1.52 · net $4,828 at 1 micro
+MNQ 5m: 140 signals since 10/20 · 48W of 139 closed · PF 1.32 · net $6,506 at 1 micro
+New signals this run: 0 fresh, 0 newly logged, 0 alert(s) sent.
 ```
