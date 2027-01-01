@@ -17,3 +17,9 @@ date,time,list,symbol,price,move,list_median,qqq_move,red_day,alerted
 2026-12-29,10:12,Tech,SOUN,2.525,-1.56,-0.43,0.08,No,No
 2026-12-29,10:12,Memory,MU,728.4,-1.44,-0.33,0.08,No,No
 2026-12-29,10:12,Leveraged,LITX,8.12,-2.87,-0.2,0.08,No,No
+2027-01-01,10:21,Tech,SPCX,152.27,0.32,-0.87,-0.88,Yes,Yes
+2027-01-01,10:21,Tech,GOOGL,281.04,0.21,-0.87,-0.88,Yes,Yes
+2027-01-01,10:21,Tech,DELL,357.47,-0.1,-0.87,-0.88,Yes,Yes
+2027-01-01,10:21,Tech,META,703.04,-0.15,-0.87,-0.88,Yes,Yes
+2027-01-01,10:21,Memory,MRAM,11.44,0.18,-0.81,-0.88,Yes,Yes
+2027-01-01,10:21,Leveraged,TSLL,9.65,1.63,-0.92,-0.88,Yes,Yes
