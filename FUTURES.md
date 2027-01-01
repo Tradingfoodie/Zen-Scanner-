@@ -1,9 +1,9 @@
 # Zen Futures (Asia session)
 
-**asia mid** · Thu 12/31 08:59 PM Central
+**asia mid** · Thu 12/31 09:29 PM Central
 
 ```
-===== FUTURES · ASIA ASIA MID · Thu 12/31 08:59 PM Central =====
+===== FUTURES · ASIA ASIA MID · Thu 12/31 09:29 PM Central =====
 No box breakouts retesting right now.
 
 Box watch:
